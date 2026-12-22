@@ -9,15 +9,41 @@
 // FORWARD DECLARATIONS
 
 
-namespace ECharacterControllerUVSwitch { enum class ECharacterControllerUVSwitch : uint8; }
+namespace Ani_UiItem_AcquireIntro_Move { class USequenceDirector_C; }
 
 namespace GameplayAbilities { struct FServerAbilityRPCBatch; }
 
+namespace Ani_NPCActScroll_Start { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireIntro_Close { class USequenceDirector_C; }
+
+namespace ECharacterControllerUVSwitch { enum class ECharacterControllerUVSwitch : uint8; }
+
+namespace Ani_Ui_ItemBaseB_SelectedEnd { class USequenceDirector_C; }
+
+namespace Ani_UiItem_InteractionSpot_Loop_2_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_InteractionSpot_Setout_2_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_InteractionSpot_NorOut_2_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_InteractionSpot_Select_2_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_InteractionSpot_start_2_PC { class USequenceDirector_C; }
+
+namespace Ani_NPCActScroll_Close { class USequenceDirector_C; }
+
+namespace Ani_Ui_ItemBaseB_SelectedStart { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireFor_Start { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireFor_Golden { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireFor_Start_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireFor_Golden_PC { class USequenceDirector_C; }
+
+namespace Ani_UiItem_AcquireIntro_start { class USequenceDirector_C; }
+
 namespace KuroRenderingRuntimeBPPlugin { enum class ECharacterControllerUVSwitch : uint8; }
-
-namespace Ani_ErrSubmit_Close { class USequenceDirector_C; }
-
-namespace Ani_ErrSubmit_Start { class USequenceDirector_C; }
-
-namespace Ani_ErrSubmit_Loop { class USequenceDirector_C; }
 

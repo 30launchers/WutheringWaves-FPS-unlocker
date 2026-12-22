@@ -979,7 +979,8 @@ static bool FixSingleCharacter(UObject* ch)
         if (!ch || !IsObjectValid(ch)) {
             return false;
         }
-        auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(ch) + 0x0698);
+        // TsBaseCharacter_C.CharRenderingComponent (ÐÂSDKÆ«ÒÆ 0x06A8)
+        auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(ch) + 0x06A8);
         if (!crc || !IsObjectValid(crc)) {
             return false;
         }
@@ -1063,7 +1064,7 @@ static void FixPlayerCharacter(UWorld* w)
             return;
         }
 
-        auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(playerPawn) + 0x0698);
+        auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(playerPawn) + 0x06A8);
         if (!crc || !IsObjectValid(crc)) {
             return;
         }
@@ -1117,7 +1118,7 @@ static void RestoreDither()
         return; 
     }
 
-    auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(playerPawn) + 0x0698);
+    auto* crc = *reinterpret_cast<UObject**>(reinterpret_cast<uintptr_t>(playerPawn) + 0x06A8);
     if (!crc) { 
         return; 
     }

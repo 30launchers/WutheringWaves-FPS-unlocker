@@ -152,20 +152,6 @@ enum class ESendStage : uint8
 	ESS_MAX                                  = 5,
 };
 
-// ScriptStruct KuroUtility.XboxMultiplayerEvent
-// 0x0018 (0x0018 - 0x0000)
-struct FXboxMultiplayerEvent final
-{
-public:
-	bool                                          bValid;                                            // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         EventType;                                         // 0x0004(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Result;                                            // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         SessionType;                                       // 0x000C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int64                                         EventArgsHandle;                                   // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FXboxMultiplayerEvent;
-
 // ScriptStruct KuroUtility.TrophyDetailData
 // 0x0058 (0x0058 - 0x0000)
 struct FTrophyDetailData final
@@ -213,16 +199,16 @@ public:
 };
 DUMPER7_ASSERTS_FTrophyInfoData;
 
-// ScriptStruct KuroUtility.XboxUserIdResult
-// 0x0010 (0x0010 - 0x0000)
-struct FXboxUserIdResult final
+// ScriptStruct KuroUtility.XboxGamertagResult
+// 0x0018 (0x0018 - 0x0000)
+struct FXboxGamertagResult final
 {
 public:
 	bool                                          bSuccess;                                          // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	int64                                         UserId;                                            // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 Gamertag;                                          // 0x0008(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FXboxUserIdResult;
+DUMPER7_ASSERTS_FXboxGamertagResult;
 
 // ScriptStruct KuroUtility.XboxPermissionCheckResult
 // 0x0020 (0x0020 - 0x0000)
@@ -241,6 +227,18 @@ public:
 };
 DUMPER7_ASSERTS_FXboxPermissionCheckResult;
 
+// ScriptStruct KuroUtility.BasicPresenceData
+// 0x0018 (0x0018 - 0x0000)
+struct FBasicPresenceData final
+{
+public:
+	class FString                                 accountId;                                         // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         OnlineState;                                       // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Context;                                           // 0x0014(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FBasicPresenceData;
+
 // ScriptStruct KuroUtility.BlockUserData
 // 0x0018 (0x0018 - 0x0000)
 struct FBlockUserData final
@@ -251,6 +249,20 @@ public:
 	TArray<class FString>                         blockUsers;                                        // 0x0008(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FBlockUserData;
+
+// ScriptStruct KuroUtility.XboxMultiplayerEvent
+// 0x0018 (0x0018 - 0x0000)
+struct FXboxMultiplayerEvent final
+{
+public:
+	bool                                          bValid;                                            // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         EventType;                                         // 0x0004(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Result;                                            // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         SessionType;                                       // 0x000C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int64                                         EventArgsHandle;                                   // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FXboxMultiplayerEvent;
 
 // ScriptStruct KuroUtility.XboxAvoidListResult
 // 0x0018 (0x0018 - 0x0000)
@@ -275,15 +287,6 @@ public:
 };
 DUMPER7_ASSERTS_FXboxTokenAndSignatureResult;
 
-// ScriptStruct KuroUtility.PreloadObjectCollection
-// 0x0010 (0x0010 - 0x0000)
-struct FPreloadObjectCollection final
-{
-public:
-	TArray<class UObject*>                        Assets;                                            // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FPreloadObjectCollection;
-
 // ScriptStruct KuroUtility.XboxUserStoreIdResult
 // 0x0018 (0x0018 - 0x0000)
 struct FXboxUserStoreIdResult final
@@ -295,17 +298,16 @@ public:
 };
 DUMPER7_ASSERTS_FXboxUserStoreIdResult;
 
-// ScriptStruct KuroUtility.BasicPresenceData
-// 0x0018 (0x0018 - 0x0000)
-struct FBasicPresenceData final
+// ScriptStruct KuroUtility.XboxUserIdResult
+// 0x0010 (0x0010 - 0x0000)
+struct FXboxUserIdResult final
 {
 public:
-	class FString                                 accountId;                                         // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         OnlineState;                                       // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Context;                                           // 0x0014(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          bSuccess;                                          // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	int64                                         UserId;                                            // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FBasicPresenceData;
+DUMPER7_ASSERTS_FXboxUserIdResult;
 
 // ScriptStruct KuroUtility.XboxInviteInfo
 // 0x0058 (0x0058 - 0x0000)
@@ -334,6 +336,15 @@ public:
 	int32                                         ProgressState;                                     // 0x0014(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FXboxAchievementInfo;
+
+// ScriptStruct KuroUtility.PreloadObjectCollection
+// 0x0010 (0x0010 - 0x0000)
+struct FPreloadObjectCollection final
+{
+public:
+	TArray<class UObject*>                        Assets;                                            // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FPreloadObjectCollection;
 
 // ScriptStruct KuroUtility.PropertyPair
 // 0x0010 (0x0010 - 0x0000)
@@ -451,16 +462,5 @@ public:
 	int64                                         UserHandle;                                        // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FXboxUserHandleResult;
-
-// ScriptStruct KuroUtility.XboxGamertagResult
-// 0x0018 (0x0018 - 0x0000)
-struct FXboxGamertagResult final
-{
-public:
-	bool                                          bSuccess;                                          // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 Gamertag;                                          // 0x0008(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FXboxGamertagResult;
 
 SDK_NAMESPACE_END

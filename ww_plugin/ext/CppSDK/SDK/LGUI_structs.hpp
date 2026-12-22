@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "CoreUObject_structs.hpp"
-#include "SlateCore_structs.hpp"
 #include "Engine_structs.hpp"
 #include "MovieScene_structs.hpp"
+#include "SlateCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -770,6 +770,26 @@ enum class EUILayoutChangePositionAnimationType : uint8
 	EUILayoutChangePositionAnimationType_MAX = 2,
 };
 
+// Enum LGUI.ELGUIMultiTemplateVerticalAlignment
+// NumValues: 0x0004
+enum class ELGUIMultiTemplateVerticalAlignment : uint8
+{
+	Top                                      = 0,
+	Center                                   = 1,
+	Bottom                                   = 2,
+	ELGUIMultiTemplateVerticalAlignment_MAX  = 3,
+};
+
+// Enum LGUI.ELGUIMultiTemplateHorizontalAlignment
+// NumValues: 0x0004
+enum class ELGUIMultiTemplateHorizontalAlignment : uint8
+{
+	Left                                     = 0,
+	Center                                   = 1,
+	Right                                    = 2,
+	ELGUIMultiTemplateHorizontalAlignment_MAX = 3,
+};
+
 // Enum LGUI.ELGUILayoutDirectionType
 // NumValues: 0x0003
 enum class ELGUILayoutDirectionType : uint8
@@ -1014,7 +1034,7 @@ enum class EUISpriteFillMethod : uint8
 };
 
 // Enum LGUI.UISpriteType
-// NumValues: 0x000B
+// NumValues: 0x000C
 enum class EUISpriteType : uint8
 {
 	Normal                                   = 0,
@@ -1027,7 +1047,8 @@ enum class EUISpriteType : uint8
 	SliceEx                                  = 7,
 	FillStartEnd                             = 8,
 	FillStartEndEx                           = 9,
-	UISpriteType_MAX                         = 10,
+	FilledSlicedScaleCenter                  = 10,
+	UISpriteType_MAX                         = 11,
 };
 
 // Enum LGUI.UIStaticMeshVertexColorType
@@ -1146,18 +1167,6 @@ public:
 };
 DUMPER7_ASSERTS_FLGUIComponentReference;
 
-// ScriptStruct LGUI.SpineAudioControl
-// 0x0010 (0x0010 - 0x0000)
-struct FSpineAudioControl final
-{
-public:
-	class UAkAudioEvent*                          StartAkEvent;                                      // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bInterruptOnEnd;                                   // 0x0008(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         FadeOutMs;                                         // 0x000C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FSpineAudioControl;
-
 // ScriptStruct LGUI.UIItemInfo
 // 0x0001 (0x0001 - 0x0000)
 struct FUIItemInfo final
@@ -1200,19 +1209,14 @@ public:
 };
 DUMPER7_ASSERTS_FRegisteredComponents;
 
-// ScriptStruct LGUI.SequenceInfo
-// 0x0038 (0x0038 - 0x0000)
-struct FSequenceInfo final
+// ScriptStruct LGUI.LGUIDelegateHandleWrapper
+// 0x0008 (0x0008 - 0x0000)
+struct alignas(0x08) FLGUIDelegateHandleWrapper final
 {
 public:
-	struct FSoftObjectPath                        LevelSequence;                                     // 0x0000(0x0020)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseAsHardRef;                                     // 0x0020(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ChildrenInteractiveDuringPlaying;                  // 0x0021(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          BlockAllEventWhilePlaying;                         // 0x0022(0x0001)(Edit, BlueprintVisible, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_23[0x1];                                       // 0x0023(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMovieSceneSequencePlaybackSettings    PlaySetting;                                       // 0x0024(0x0014)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FSequenceInfo;
+DUMPER7_ASSERTS_FLGUIDelegateHandleWrapper;
 
 // ScriptStruct LGUI.LGUIDrawableEventData
 // 0x0080 (0x0080 - 0x0000)
@@ -1248,14 +1252,41 @@ public:
 };
 DUMPER7_ASSERTS_FLGUIDrawableEvent;
 
-// ScriptStruct LGUI.LGUIDrawableEvent_Vector2
+// ScriptStruct LGUI.LGUIDrawableEvent_Rotator
 // 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Vector2 final : public FLGUIDrawableEvent
+struct FLGUIDrawableEvent_Rotator final : public FLGUIDrawableEvent
 {
 public:
 	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Vector2;
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Rotator;
+
+// ScriptStruct LGUI.LGUIDrawableEvent_Class
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_Class final : public FLGUIDrawableEvent
+{
+public:
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Class;
+
+// ScriptStruct LGUI.LGUIDrawableEvent_PointerEvent
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_PointerEvent final : public FLGUIDrawableEvent
+{
+public:
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FLGUIDrawableEvent_PointerEvent;
+
+// ScriptStruct LGUI.LGUIDrawableEvent_Actor
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_Actor final : public FLGUIDrawableEvent
+{
+public:
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Actor;
 
 // ScriptStruct LGUI.SpriteSlot
 // 0x0018 (0x0018 - 0x0000)
@@ -1276,14 +1307,14 @@ public:
 };
 DUMPER7_ASSERTS_FSpriteCollection;
 
-// ScriptStruct LGUI.LGUIDelegateHandleWrapper
-// 0x0008 (0x0008 - 0x0000)
-struct alignas(0x08) FLGUIDelegateHandleWrapper final
+// ScriptStruct LGUI.LGUIDrawableEvent_Object
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_Object final : public FLGUIDrawableEvent
 {
 public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FLGUIDelegateHandleWrapper;
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Object;
 
 // ScriptStruct LGUI.LGUIDrawableEvent_String
 // 0x0018 (0x0030 - 0x0018)
@@ -1293,70 +1324,6 @@ public:
 	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FLGUIDrawableEvent_String;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_Rotator
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Rotator final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Rotator;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_Class
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Class final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Class;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_Vector4
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Vector4 final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Vector4;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_PointerEvent
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_PointerEvent final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_PointerEvent;
-
-// ScriptStruct LGUI.AudioPlayInfo
-// 0x0048 (0x0048 - 0x0000)
-struct FAudioPlayInfo final
-{
-public:
-	struct FSoftObjectPath                        AkAudioEvent;                                      // 0x0000(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x0020(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAudioPlayInfo;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_Actor
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Actor final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Actor;
-
-// ScriptStruct LGUI.LGUIDrawableEvent_Object
-// 0x0018 (0x0030 - 0x0018)
-struct FLGUIDrawableEvent_Object final : public FLGUIDrawableEvent
-{
-public:
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FLGUIDrawableEvent_Object;
 
 // ScriptStruct LGUI.LGUIDrawableEvent_Quaternion
 // 0x0018 (0x0030 - 0x0018)
@@ -1385,6 +1352,15 @@ public:
 };
 DUMPER7_ASSERTS_FLGUIDrawableEvent_Color;
 
+// ScriptStruct LGUI.LGUIDrawableEvent_Vector4
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_Vector4 final : public FLGUIDrawableEvent
+{
+public:
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Vector4;
+
 // ScriptStruct LGUI.LGUIDrawableEvent_Vector3
 // 0x0018 (0x0030 - 0x0018)
 struct FLGUIDrawableEvent_Vector3 final : public FLGUIDrawableEvent
@@ -1393,6 +1369,15 @@ public:
 	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FLGUIDrawableEvent_Vector3;
+
+// ScriptStruct LGUI.LGUIDrawableEvent_Vector2
+// 0x0018 (0x0030 - 0x0018)
+struct FLGUIDrawableEvent_Vector2 final : public FLGUIDrawableEvent
+{
+public:
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FLGUIDrawableEvent_Vector2;
 
 // ScriptStruct LGUI.LGUIDrawableEvent_UInt64
 // 0x0018 (0x0030 - 0x0018)
@@ -1484,6 +1469,47 @@ public:
 };
 DUMPER7_ASSERTS_FLGUIDrawableEvent_Float;
 
+// ScriptStruct LGUI.RenderableAdditionalInfo
+// 0x000C (0x000C - 0x0000)
+struct FRenderableAdditionalInfo final
+{
+public:
+	uint8                                         bIsGray : 1;                                       // 0x0000(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bIsColorRevert : 1;                                // 0x0000(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bUseChangeColor : 1;                               // 0x0000(0x0001)(BitIndex: 0x02, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 ChangeColor;                                       // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         SpriteRotation;                                    // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FRenderableAdditionalInfo;
+
+// ScriptStruct LGUI.SpriteTransitionOfState
+// 0x0020 (0x0020 - 0x0000)
+struct FSpriteTransitionOfState final
+{
+public:
+	class ULGUISpriteData_BaseObject*             Sprite;                                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FColor                                 Color;                                             // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         bSnapSize : 1;                                     // 0x000C(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bGradualChange : 1;                                // 0x000C(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         Pad_D[0x3];                                        // 0x000D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         GradualDuration;                                   // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FRenderableAdditionalInfo              AdditionInfo;                                      // 0x0014(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FSpriteTransitionOfState;
+
+// ScriptStruct LGUI.SpriteTransitionInfo
+// 0x0080 (0x0080 - 0x0000)
+struct FSpriteTransitionInfo final
+{
+public:
+	struct FSpriteTransitionOfState               NormalTransition;                                  // 0x0000(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FSpriteTransitionOfState               HighlightedTransition;                             // 0x0020(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FSpriteTransitionOfState               PressedTransition;                                 // 0x0040(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FSpriteTransitionOfState               DisabledTransition;                                // 0x0060(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FSpriteTransitionInfo;
+
 // ScriptStruct LGUI.LGUIDrawableEvent_Bool
 // 0x0018 (0x0030 - 0x0018)
 struct FLGUIDrawableEvent_Bool final : public FLGUIDrawableEvent
@@ -1538,6 +1564,35 @@ public:
 };
 DUMPER7_ASSERTS_FLGUICharData;
 
+// ScriptStruct LGUI.TextureTransitionOfState
+// 0x0028 (0x0028 - 0x0000)
+struct FTextureTransitionOfState final
+{
+public:
+	struct FColor                                 Color;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTexture*                               Texture;                                           // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSnapSize;                                         // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         bGradualChange : 1;                                // 0x0011(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         Pad_12[0x2];                                       // 0x0012(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         GradualDuration;                                   // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FRenderableAdditionalInfo              AdditionalInfo;                                    // 0x0018(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FTextureTransitionOfState;
+
+// ScriptStruct LGUI.TextureTransitionInfo
+// 0x00A0 (0x00A0 - 0x0000)
+struct FTextureTransitionInfo final
+{
+public:
+	struct FTextureTransitionOfState              NormalTransition;                                  // 0x0000(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FTextureTransitionOfState              HighlightedTransition;                             // 0x0028(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FTextureTransitionOfState              PressedTransition;                                 // 0x0050(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FTextureTransitionOfState              DisabledTransition;                                // 0x0078(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FTextureTransitionInfo;
+
 // ScriptStruct LGUI.LangTextureInfo
 // 0x0038 (0x0038 - 0x0000)
 struct FLangTextureInfo final
@@ -1550,13 +1605,41 @@ public:
 DUMPER7_ASSERTS_FLangTextureInfo;
 
 // ScriptStruct LGUI.UINiagaraPostTickFunction
-// 0x0010 (0x0038 - 0x0028)
+// 0x00B0 (0x00D8 - 0x0028)
 struct FUINiagaraPostTickFunction final : public FTickFunction
 {
 public:
-	TArray<class UUINiagara*>                     UINiagaras;                                        // 0x0028(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_28[0xB0];                                      // 0x0028(0x00B0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FUINiagaraPostTickFunction;
+
+// ScriptStruct LGUI.SequenceInfo
+// 0x0038 (0x0038 - 0x0000)
+struct FSequenceInfo final
+{
+public:
+	struct FSoftObjectPath                        LevelSequence;                                     // 0x0000(0x0020)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseAsHardRef;                                     // 0x0020(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ChildrenInteractiveDuringPlaying;                  // 0x0021(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          BlockAllEventWhilePlaying;                         // 0x0022(0x0001)(Edit, BlueprintVisible, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_23[0x1];                                       // 0x0023(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMovieSceneSequencePlaybackSettings    PlaySetting;                                       // 0x0024(0x0014)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FSequenceInfo;
+
+// ScriptStruct LGUI.AnimationPlayInfo
+// 0x0048 (0x0048 - 0x0000)
+struct FAnimationPlayInfo final
+{
+public:
+	EAnimationPlayMode                            PlayMode;                                          // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EStateTransferType                            ReverseType;                                       // 0x0001(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSequenceInfo                          Animation;                                         // 0x0008(0x0038)(Edit, NativeAccessSpecifierPublic)
+	float                                         PlayRate;                                          // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAnimationPlayInfo;
 
 // ScriptStruct LGUI.LGUIPostTickFunction
 // 0x0008 (0x0030 - 0x0028)
@@ -1733,20 +1816,6 @@ public:
 };
 DUMPER7_ASSERTS_FLGUIThaiWordRow;
 
-// ScriptStruct LGUI.LGUIThaiCharConfig
-// 0x0018 (0x0018 - 0x0000)
-struct FLGUIThaiCharConfig final
-{
-public:
-	float                                         DoubleAboveDiacriticFixYOffset;                    // 0x0000(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DoubleAboveDiacriticFixXOffset;                    // 0x0004(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DoubleAboveDiacriticFixWidthOffset;                // 0x0008(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DoubleAboveDiacriticFixHeightOffset;               // 0x000C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DoubleAboveDiacriticThaiMaiHanAKatAndThaiMaiTriFixXOffset; // 0x0010(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ThaiPaFaFixXOffset;                                // 0x0014(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FLGUIThaiCharConfig;
-
 // ScriptStruct LGUI.LevelSequencerActor
 // 0x0020 (0x0020 - 0x0000)
 struct FLevelSequencerActor final
@@ -1795,6 +1864,18 @@ public:
 };
 DUMPER7_ASSERTS_FAudioControl;
 
+// ScriptStruct LGUI.SpineAudioControl
+// 0x0010 (0x0010 - 0x0000)
+struct FSpineAudioControl final
+{
+public:
+	class UAkAudioEvent*                          StartAkEvent;                                      // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bInterruptOnEnd;                                   // 0x0008(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         FadeOutMs;                                         // 0x000C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FSpineAudioControl;
+
 // ScriptStruct LGUI.UIAudioDataAssetInfo
 // 0x0198 (0x0198 - 0x0000)
 struct FUIAudioDataAssetInfo final
@@ -1831,6 +1912,16 @@ public:
 	struct FVector                                tagent;                                            // 0x003C(0x000C)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FLGUIGeometryVertex;
+
+// ScriptStruct LGUI.AudioPlayInfo
+// 0x0048 (0x0048 - 0x0000)
+struct FAudioPlayInfo final
+{
+public:
+	struct FSoftObjectPath                        AkAudioEvent;                                      // 0x0000(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x0020(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAudioPlayInfo;
 
 // ScriptStruct LGUI.UIDropdownOptionData
 // 0x0030 (0x0030 - 0x0000)
@@ -1932,35 +2023,6 @@ public:
 };
 DUMPER7_ASSERTS_FToggleStateAnimation;
 
-// ScriptStruct LGUI.RenderableAdditionalInfo
-// 0x000C (0x000C - 0x0000)
-struct FRenderableAdditionalInfo final
-{
-public:
-	uint8                                         bIsGray : 1;                                       // 0x0000(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bIsColorRevert : 1;                                // 0x0000(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bUseChangeColor : 1;                               // 0x0000(0x0001)(BitIndex: 0x02, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 ChangeColor;                                       // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         SpriteRotation;                                    // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FRenderableAdditionalInfo;
-
-// ScriptStruct LGUI.SpriteTransitionOfState
-// 0x0020 (0x0020 - 0x0000)
-struct FSpriteTransitionOfState final
-{
-public:
-	class ULGUISpriteData_BaseObject*             Sprite;                                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FColor                                 Color;                                             // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         bSnapSize : 1;                                     // 0x000C(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bGradualChange : 1;                                // 0x000C(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         Pad_D[0x3];                                        // 0x000D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         GradualDuration;                                   // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FRenderableAdditionalInfo              AdditionInfo;                                      // 0x0014(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FSpriteTransitionOfState;
-
 // ScriptStruct LGUI.ExtendToggleSpriteTransitionState
 // 0x0127 (0x0128 - 0x0001)
 struct FExtendToggleSpriteTransitionState final : public FToggleTransitionEditSetting
@@ -2015,23 +2077,6 @@ public:
 	struct FTextTransitionInfoOfState             UnDeterminePressedState;                           // 0x00C4(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FExtendToggleTextTransitionState;
-
-// ScriptStruct LGUI.TextureTransitionOfState
-// 0x0028 (0x0028 - 0x0000)
-struct FTextureTransitionOfState final
-{
-public:
-	struct FColor                                 Color;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTexture*                               Texture;                                           // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bSnapSize;                                         // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         bGradualChange : 1;                                // 0x0011(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         Pad_12[0x2];                                       // 0x0012(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         GradualDuration;                                   // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FRenderableAdditionalInfo              AdditionalInfo;                                    // 0x0018(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FTextureTransitionOfState;
 
 // ScriptStruct LGUI.ExtendToggleTextureTransitionState
 // 0x016F (0x0170 - 0x0001)
@@ -2146,20 +2191,6 @@ public:
 };
 DUMPER7_ASSERTS_FFoldableMargins;
 
-// ScriptStruct LGUI.AnimationPlayInfo
-// 0x0048 (0x0048 - 0x0000)
-struct FAnimationPlayInfo final
-{
-public:
-	EAnimationPlayMode                            PlayMode;                                          // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EStateTransferType                            ReverseType;                                       // 0x0001(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSequenceInfo                          Animation;                                         // 0x0008(0x0038)(Edit, NativeAccessSpecifierPublic)
-	float                                         PlayRate;                                          // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAnimationPlayInfo;
-
 // ScriptStruct LGUI.AnchorInfo
 // 0x0020 (0x0020 - 0x0000)
 struct FAnchorInfo final
@@ -2170,18 +2201,6 @@ public:
 	struct FVector2D                              Offset;                                            // 0x0018(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAnchorInfo;
-
-// ScriptStruct LGUI.SpriteTransitionInfo
-// 0x0080 (0x0080 - 0x0000)
-struct FSpriteTransitionInfo final
-{
-public:
-	struct FSpriteTransitionOfState               NormalTransition;                                  // 0x0000(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FSpriteTransitionOfState               HighlightedTransition;                             // 0x0020(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FSpriteTransitionOfState               PressedTransition;                                 // 0x0040(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FSpriteTransitionOfState               DisabledTransition;                                // 0x0060(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FSpriteTransitionInfo;
 
 // ScriptStruct LGUI.CacheVertex
 // 0x0040 (0x0040 - 0x0000)
@@ -2224,18 +2243,6 @@ public:
 	struct FTextTransitionInfoOfState             DisabledTransition;                                // 0x0048(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FTextTransitionInfo;
-
-// ScriptStruct LGUI.TextureTransitionInfo
-// 0x00A0 (0x00A0 - 0x0000)
-struct FTextureTransitionInfo final
-{
-public:
-	struct FTextureTransitionOfState              NormalTransition;                                  // 0x0000(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FTextureTransitionOfState              HighlightedTransition;                             // 0x0028(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FTextureTransitionOfState              PressedTransition;                                 // 0x0050(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FTextureTransitionOfState              DisabledTransition;                                // 0x0078(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FTextureTransitionInfo;
 
 // ScriptStruct LGUI.UIWidget
 // 0x0054 (0x0054 - 0x0000)

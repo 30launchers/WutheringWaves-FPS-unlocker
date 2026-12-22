@@ -12,250 +12,27 @@
 
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "SlateCore_structs.hpp"
-#include "LGUI_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "LTween_structs.hpp"
+#include "SlateCore_structs.hpp"
+#include "LGUI_structs.hpp"
 #include "Niagara_classes.hpp"
 #include "InputCore_structs.hpp"
+#include "MovieScene_classes.hpp"
 #include "KuroCurve_structs.hpp"
 #include "Slate_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
-// Class LGUI.LGUIBehaviour
-// 0x0040 (0x0100 - 0x00C0)
-class ULGUIBehaviour : public UActorComponent
-{
-public:
-	bool                                          enable;                                            // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(float DeltaTime)>              OnLateUpdate;                                      // 0x00C8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F0[0x4];                                       // 0x00F0(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIItem>                 RootUIComp;                                        // 0x00F4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_FC[0x4];                                       // 0x00FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void AwakeBP();
-	class AActor* InstantiateActor(class AActor* OriginObject, class USceneComponent* Parent);
-	class AActor* InstantiatePrefab(class ULGUIPrefab* OriginObject, class USceneComponent* Parent);
-	class AActor* InstantiatePrefabWithTransform(class ULGUIPrefab* OriginObject, class USceneComponent* Parent, const struct FVector& Location, const struct FRotator& Rotation, const struct FVector& Scale);
-	void LateUpdateBP(float DeltaTime);
-	void OnDestroyBP();
-	void OnDisableBP();
-	void OnEnableBP();
-	void OnPreDestroyBP();
-	void OnUIActiveInHierarchyBP(bool activeOrInactive);
-	void OnUIAttachmentChangedBP();
-	void OnUIChildAcitveInHierarchyBP(class UUIItem* child, bool ativeOrInactive);
-	void OnUIChildAttachmentChangedBP(class UUIItem* child, bool attachOrDetach);
-	void OnUIChildHierarchyIndexChangedBP(class UUIItem* child);
-	void OnUIDimensionsChangedBP(bool positionChanged, bool sizeChanged);
-	void OnUIInteractionStateChangedBP(bool interactableOrNot);
-	void SetEnable(bool value);
-	void StartBP();
-	void UpdateBP(float DeltaTime);
-
-	bool CheckRootUIComponent() const;
-	bool GetEnable() const;
-	bool GetIsActiveAndEnable() const;
-	class UUIItem* GetRootComponent() const;
-	class USceneComponent* GetRootSceneComponent() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIBehaviour")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIBehaviour")
-	}
-	static class ULGUIBehaviour* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIBehaviour>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIBehaviour;
-
-// Class LGUI.UILayoutBase
-// 0x0070 (0x0170 - 0x0100)
-class UUILayoutBase : public ULGUIBehaviour
-{
-public:
-	uint8                                         Pad_100[0x20];                                     // 0x0100(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         GridAnimationStartTime;                            // 0x0120(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         GridAnimationInterval;                             // 0x0124(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          IsInAnimation;                                     // 0x0128(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIsScaleCalculated;                                // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bUseOriginalChildrenOrder;                         // 0x012A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_12B[0x1D];                                     // 0x012B(0x001D)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(class UUILayoutBase* Layout)>  OnRebuildLayoutDelegate;                           // 0x0148(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-
-public:
-	void SetGridAnimationInterval(float value);
-	void SetGridAnimationStartTime(float value);
-	void SetInAnimation(bool state);
-
-	float GetGridAnimationInterval() const;
-	float GetGridAnimationStartTime() const;
-	bool GetInAnimation() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UILayoutBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UILayoutBase")
-	}
-	static class UUILayoutBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUILayoutBase>();
-	}
-};
-DUMPER7_ASSERTS_UUILayoutBase;
-
-// Class LGUI.UILayoutWithAnimation
-// 0x0020 (0x0190 - 0x0170)
-class UUILayoutWithAnimation : public UUILayoutBase
-{
-public:
-	EUILayoutChangePositionAnimationType          AnimationType;                                     // 0x0170(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_171[0x3];                                      // 0x0171(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         AnimationDuration;                                 // 0x0174(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class ULTweener*>                      TweenerArray;                                      // 0x0178(0x0010)(ZeroConstructor, Transient, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_188[0x8];                                      // 0x0188(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void CancelAnimation(bool callComplete);
-	void SetAnimationDuration(float value);
-	void SetAnimationType(EUILayoutChangePositionAnimationType value);
-
-	float GetAnimationDuration() const;
-	EUILayoutChangePositionAnimationType GetAnimationType() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UILayoutWithAnimation")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UILayoutWithAnimation")
-	}
-	static class UUILayoutWithAnimation* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUILayoutWithAnimation>();
-	}
-};
-DUMPER7_ASSERTS_UUILayoutWithAnimation;
-
-// Class LGUI.UIHorizontalLayout
-// 0x0040 (0x01D0 - 0x0190)
-class UUIHorizontalLayout final : public UUILayoutWithAnimation
-{
-public:
-	struct FMargin                                Padding;                                           // 0x0190(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	float                                         Spacing;                                           // 0x01A0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAutoSpacing;                                      // 0x01A4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELGUILayoutAlignmentType                      Align;                                             // 0x01A5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          ExpendChildrenWidth;                               // 0x01A6(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bControlWidthCalculatedScale;                      // 0x01A7(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bExcludeWidthZeroSpace;                            // 0x01A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          ExpendChildrenHeight;                              // 0x01A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bControlHeightCalculatedScale;                     // 0x01AA(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          WidthFitToChildren;                                // 0x01AB(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          HeightFitToChildren;                               // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1AD[0x23];                                     // 0x01AD(0x0023)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAlign(ELGUILayoutAlignmentType value);
-	void SetExpendChildrenHeight(bool value);
-	void SetExpendChildrenWidth(bool value);
-	void SetHeightFitToChildren(bool value);
-	void SetPadding(const struct FMargin& value);
-	void SetSpacing(float value);
-	void SetWidthFitToChildren(bool value);
-
-	float GetActuralRange() const;
-	ELGUILayoutAlignmentType GetAlign() const;
-	bool GetExpendChildrenHeight() const;
-	bool GetExpendChildrenWidth() const;
-	bool GetHeightFitToChildren() const;
-	struct FMargin GetPadding() const;
-	float GetSpacing() const;
-	bool GetWidthFitToChildren() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIHorizontalLayout")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIHorizontalLayout")
-	}
-	static class UUIHorizontalLayout* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIHorizontalLayout>();
-	}
-};
-DUMPER7_ASSERTS_UUIHorizontalLayout;
-
-// Class LGUI.LGUIPrefabActor
-// 0x0008 (0x02B8 - 0x02B0)
-class ALGUIPrefabActor final : public AActor
-{
-public:
-	class ULGUIPrefabHelperComponent*             PrefabComponent;                                   // 0x02B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefabActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefabActor")
-	}
-	static class ALGUIPrefabActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ALGUIPrefabActor>();
-	}
-};
-DUMPER7_ASSERTS_ALGUIPrefabActor;
-
-// Class LGUI.GuideHookRegistry
-// 0x0050 (0x0110 - 0x00C0)
-class UGuideHookRegistry final : public UActorComponent
-{
-public:
-	TMap<class FString, TWeakObjectPtr<class AActor>> GuideHookComponents;                           // 0x00C0(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GuideHookRegistry")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GuideHookRegistry")
-	}
-	static class UGuideHookRegistry* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGuideHookRegistry>();
-	}
-};
-DUMPER7_ASSERTS_UGuideHookRegistry;
-
 // Class LGUI.LGUIPrefabCheckerInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPrefabCheckerInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPrefabCheckerInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -280,206 +57,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ILGUIPrefabCheckerInterface;
-
-// Class LGUI.LGUITextAnimationTarget
-// 0x0000 (0x0000 - 0x0000)
-class ILGUITextAnimationTarget final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUITextAnimationTarget")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUITextAnimationTarget")
-	}
-	static class ILGUITextAnimationTarget* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUITextAnimationTarget>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUITextAnimationTarget;
-
-// Class LGUI.UIMultiTemplateLayout
-// 0x0040 (0x01D0 - 0x0190)
-class UUIMultiTemplateLayout final : public UUILayoutWithAnimation
-{
-public:
-	ELGUILayoutDirectionType                      DirectionType;                                     // 0x0190(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_191[0x3];                                      // 0x0191(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMargin                                Padding;                                           // 0x0194(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FVector2D                              Spacing;                                           // 0x01A4(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          SizeFitToChildren;                                 // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAutoAdjustScale;                                  // 0x01AD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1AE[0x22];                                     // 0x01AE(0x0022)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAutoAdjustScale(bool Value);
-	void SetDirectionType(ELGUILayoutDirectionType NewDirectionType);
-	void SetPadding(const struct FMargin& value);
-	void SetSizeFitToChildren(bool Value);
-	void SetSpacing(const struct FVector2D& value);
-
-	bool GetAutoAdjustScale() const;
-	ELGUILayoutDirectionType GetDirectionType() const;
-	struct FMargin GetPadding() const;
-	bool GetSizeFitToChildren() const;
-	struct FVector2D GetSpacing() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIMultiTemplateLayout")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIMultiTemplateLayout")
-	}
-	static class UUIMultiTemplateLayout* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIMultiTemplateLayout>();
-	}
-};
-DUMPER7_ASSERTS_UUIMultiTemplateLayout;
-
-// Class LGUI.PrefabActorHierarchyData
-// 0x0000 (0x0030 - 0x0030)
-class UPrefabActorHierarchyData final : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PrefabActorHierarchyData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PrefabActorHierarchyData")
-	}
-	static class UPrefabActorHierarchyData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UPrefabActorHierarchyData>();
-	}
-};
-DUMPER7_ASSERTS_UPrefabActorHierarchyData;
-
-// Class LGUI.KuroWorldMapUIParams
-// 0x0020 (0x00E0 - 0x00C0)
-class UKuroWorldMapUIParams final : public UActorComponent
-{
-public:
-	int32                                         MarkMenuRectSize;                                  // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector2D                              FocusMark_AnchoredPosition;                        // 0x00C4(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         TweenTime;                                         // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ELTweenEase                                   TweenTypeEase;                                     // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D1[0x3];                                       // 0x00D1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         GamePadTweenTime;                                  // 0x00D4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GamePadMoveSpeed;                                  // 0x00D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_DC[0x4];                                       // 0x00DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("KuroWorldMapUIParams")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"KuroWorldMapUIParams")
-	}
-	static class UKuroWorldMapUIParams* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UKuroWorldMapUIParams>();
-	}
-};
-DUMPER7_ASSERTS_UKuroWorldMapUIParams;
-
-// Class LGUI.LGUIBaseRayEmitter
-// 0x0030 (0x00F0 - 0x00C0)
-class ULGUIBaseRayEmitter : public UActorComponent
-{
-public:
-	float                                         clickThreshold;                                    // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          holdToDrag;                                        // 0x00C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C5[0x3];                                       // 0x00C5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         holdToDragTime;                                    // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_CC[0x24];                                      // 0x00CC(0x0024)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	float GetClickThreshold();
-	void GetInitialValue(float* OutClickThreshold, bool* OutHoldToDrag, float* OutHoldToDragTime);
-	void SetClickThreshold(float value);
-	void SetInitialValue(float InClickThreshold, bool InHoldToDrag, float InHoldToDragTime);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIBaseRayEmitter")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIBaseRayEmitter")
-	}
-	static class ULGUIBaseRayEmitter* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIBaseRayEmitter>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIBaseRayEmitter;
-
-// Class LGUI.LGUI_CenterScreenRayemitter
-// 0x0008 (0x00F8 - 0x00F0)
-class ULGUI_CenterScreenRayemitter final : public ULGUIBaseRayEmitter
-{
-public:
-	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUI_CenterScreenRayemitter")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUI_CenterScreenRayemitter")
-	}
-	static class ULGUI_CenterScreenRayemitter* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUI_CenterScreenRayemitter>();
-	}
-};
-DUMPER7_ASSERTS_ULGUI_CenterScreenRayemitter;
-
-// Class LGUI.LGUI_MainViewportMouseRayEmitter
-// 0x0008 (0x00F8 - 0x00F0)
-class ULGUI_MainViewportMouseRayEmitter final : public ULGUIBaseRayEmitter
-{
-public:
-	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUI_MainViewportMouseRayEmitter")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUI_MainViewportMouseRayEmitter")
-	}
-	static class ULGUI_MainViewportMouseRayEmitter* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUI_MainViewportMouseRayEmitter>();
-	}
-};
-DUMPER7_ASSERTS_ULGUI_MainViewportMouseRayEmitter;
 
 // Class LGUI.LGUIBaseInputModule
 // 0x0000 (0x00C0 - 0x00C0)
@@ -542,22 +119,30 @@ public:
 };
 DUMPER7_ASSERTS_ULGUI_PointerInputModule;
 
-// Class LGUI.UILayoutInterface
-// 0x0000 (0x0000 - 0x0000)
-class IUILayoutInterface final
+// Class LGUI.LGUIPointerDragInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerDragInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UILayoutInterface")
+		STATIC_CLASS_IMPL("LGUIPointerDragInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UILayoutInterface")
+		STATIC_NAME_IMPL(L"LGUIPointerDragInterface")
 	}
-	static class IUILayoutInterface* GetDefaultObj()
+	static class ILGUIPointerDragInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<IUILayoutInterface>();
+		return GetDefaultObjImpl<ILGUIPointerDragInterface>();
 	}
 
 	class UObject* AsUObject()
@@ -569,7 +154,457 @@ public:
 		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_IUILayoutInterface;
+DUMPER7_ASSERTS_ILGUIPointerDragInterface;
+
+// Class LGUI.GuideHookRegistry
+// 0x0050 (0x0110 - 0x00C0)
+class UGuideHookRegistry final : public UActorComponent
+{
+public:
+	TMap<class FString, TWeakObjectPtr<class AActor>> GuideHookComponents;                           // 0x00C0(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GuideHookRegistry")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GuideHookRegistry")
+	}
+	static class UGuideHookRegistry* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGuideHookRegistry>();
+	}
+};
+DUMPER7_ASSERTS_UGuideHookRegistry;
+
+// Class LGUI.LGUIBaseEventData
+// 0x0010 (0x0040 - 0x0030)
+class ULGUIBaseEventData : public UObject
+{
+public:
+	class USceneComponent*                        selectedComponent;                                 // 0x0030(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EPointerEventType                             eventType;                                         // 0x0038(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	class FString ToString() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIBaseEventData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIBaseEventData")
+	}
+	static class ULGUIBaseEventData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIBaseEventData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIBaseEventData;
+
+// Class LGUI.LGUIPointerEventData
+// 0x01C0 (0x0200 - 0x0040)
+class ULGUIPointerEventData final : public ULGUIBaseEventData
+{
+public:
+	ELGUIPointerInputType                         inputType;                                         // 0x0040(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         pointerID;                                         // 0x0044(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                pointerPosition;                                   // 0x0048(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_54[0x4];                                       // 0x0054(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class USceneComponent*                        currentComponent;                                  // 0x0058(0x0008)(ExportObject, ZeroConstructor, InstancedReference, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class USceneComponent*                        enterComponent;                                    // 0x0060(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class USceneComponent*>                enterComponentStack;                               // 0x0068(0x0010)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	TArray<class USceneComponent*>                hoverComponentArray;                               // 0x0078(0x0010)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_88[0x50];                                      // 0x0088(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector                                worldPoint;                                        // 0x00D8(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                worldNormal;                                       // 0x00E4(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         faceIndex;                                         // 0x00F0(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         elementIndex;                                      // 0x00F4(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_F5[0x3];                                       // 0x00F5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         Item;                                              // 0x00F8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                moveDelta;                                         // 0x00FC(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                cumulativeMoveDelta;                               // 0x0108(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         scrollAxisValue;                                   // 0x0114(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                rayOrigin;                                         // 0x0118(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                rayDirection;                                      // 0x0124(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class ULGUIBaseRaycaster*                     raycaster;                                         // 0x0130(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EMouseButtonType                              mouseButtonType;                                   // 0x0138(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_139[0x7];                                      // 0x0139(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class USceneComponent*                        pressComponent;                                    // 0x0140(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                pressWorldPoint;                                   // 0x0148(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                pressWorldNormal;                                  // 0x0154(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         pressDistance;                                     // 0x0160(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                pressRayOrigin;                                    // 0x0164(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                pressRayDirection;                                 // 0x0170(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_17C[0x4];                                      // 0x017C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FTransform                             pressWorldToLocalTransform;                        // 0x0180(0x0030)(Edit, BlueprintVisible, BlueprintReadOnly, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	class ULGUIBaseRaycaster*                     pressRaycaster;                                    // 0x01B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         clickTime;                                         // 0x01B8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         pressTime;                                         // 0x01BC(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              prevMousePos;                                      // 0x01C0(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          isDragging;                                        // 0x01C8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C9[0x7];                                      // 0x01C9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class USceneComponent*                        dragComponent;                                     // 0x01D0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                dragRayOrigin;                                     // 0x01D8(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                dragRayDirection;                                  // 0x01E4(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1F0[0x8];                                      // 0x01F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          nowIsTriggerPressed;                               // 0x01F8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1F9[0x2];                                      // 0x01F9(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          dragDropTriggered;                                 // 0x01FB(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1FC[0x4];                                      // 0x01FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	struct FVector GetCumulativeMoveDelta() const;
+	struct FVector GetDragRayDirection() const;
+	struct FVector GetDragRayOrigin() const;
+	struct FVector GetLocalPointInPlane() const;
+	struct FVector GetWorldPointInPlane() const;
+	struct FVector GetWorldPointSpherical() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerEventData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerEventData")
+	}
+	static class ULGUIPointerEventData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPointerEventData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPointerEventData;
+
+// Class LGUI.LGUITextAnimationTarget
+// 0x0008 (0x0008 - 0x0000)
+class ILGUITextAnimationTarget
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUITextAnimationTarget")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUITextAnimationTarget")
+	}
+	static class ILGUITextAnimationTarget* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUITextAnimationTarget>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUITextAnimationTarget;
+
+// Class LGUI.LGUIPointerInterruptInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerInterruptInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool NeedInterrupt(class ULGUIBaseEventData* EventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerInterruptInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerInterruptInterface")
+	}
+	static class ILGUIPointerInterruptInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerInterruptInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerInterruptInterface;
+
+// Class LGUI.KuroWorldMapUIParams
+// 0x0020 (0x00E0 - 0x00C0)
+class UKuroWorldMapUIParams final : public UActorComponent
+{
+public:
+	int32                                         MarkMenuRectSize;                                  // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              FocusMark_AnchoredPosition;                        // 0x00C4(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         TweenTime;                                         // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ELTweenEase                                   TweenTypeEase;                                     // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D1[0x3];                                       // 0x00D1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         GamePadTweenTime;                                  // 0x00D4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GamePadMoveSpeed;                                  // 0x00D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_DC[0x4];                                       // 0x00DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("KuroWorldMapUIParams")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"KuroWorldMapUIParams")
+	}
+	static class UKuroWorldMapUIParams* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UKuroWorldMapUIParams>();
+	}
+};
+DUMPER7_ASSERTS_UKuroWorldMapUIParams;
+
+// Class LGUI.LGUIPointerScrollInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerScrollInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerScroll(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerScrollInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerScrollInterface")
+	}
+	static class ILGUIPointerScrollInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerScrollInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerScrollInterface;
+
+// Class LGUI.LGUIBaseRayEmitter
+// 0x0030 (0x00F0 - 0x00C0)
+class ULGUIBaseRayEmitter : public UActorComponent
+{
+public:
+	float                                         clickThreshold;                                    // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          holdToDrag;                                        // 0x00C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C5[0x3];                                       // 0x00C5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         holdToDragTime;                                    // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_CC[0x24];                                      // 0x00CC(0x0024)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	float GetClickThreshold();
+	void GetInitialValue(float* OutClickThreshold, bool* OutHoldToDrag, float* OutHoldToDragTime);
+	void SetClickThreshold(float value);
+	void SetInitialValue(float InClickThreshold, bool InHoldToDrag, float InHoldToDragTime);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIBaseRayEmitter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIBaseRayEmitter")
+	}
+	static class ULGUIBaseRayEmitter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIBaseRayEmitter>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIBaseRayEmitter;
+
+// Class LGUI.LGUIPointerSelectDeselectInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerSelectDeselectInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
+	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerSelectDeselectInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerSelectDeselectInterface")
+	}
+	static class ILGUIPointerSelectDeselectInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerSelectDeselectInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerSelectDeselectInterface;
+
+// Class LGUI.LGUI_CenterScreenRayemitter
+// 0x0008 (0x00F8 - 0x00F0)
+class ULGUI_CenterScreenRayemitter final : public ULGUIBaseRayEmitter
+{
+public:
+	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUI_CenterScreenRayemitter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUI_CenterScreenRayemitter")
+	}
+	static class ULGUI_CenterScreenRayemitter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUI_CenterScreenRayemitter>();
+	}
+};
+DUMPER7_ASSERTS_ULGUI_CenterScreenRayemitter;
+
+// Class LGUI.LGUIPrefab
+// 0x0078 (0x00A8 - 0x0030)
+class ULGUIPrefab final : public UObject
+{
+public:
+	TArray<class UObject*>                        ReferenceAssetList;                                // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FString>                         ReferenceStringList;                               // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ReferenceNameList;                                 // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FText>                           ReferenceTextList;                                 // 0x0060(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class UClass*>                         ReferenceClassList;                                // 0x0070(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FSoftObjectPath>                AllSoftObjectReferences;                           // 0x0080(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	uint16                                        PrefabVersion;                                     // 0x0090(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint16                                        EngineMajorVersion;                                // 0x0092(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint16                                        EngineMinorVersion;                                // 0x0094(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_96[0x2];                                       // 0x0096(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<uint8>                                 BinaryDataForBuild;                                // 0x0098(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefab")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefab")
+	}
+	static class ULGUIPrefab* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPrefab>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPrefab;
+
+// Class LGUI.LGUI_MainViewportMouseRayEmitter
+// 0x0008 (0x00F8 - 0x00F0)
+class ULGUI_MainViewportMouseRayEmitter final : public ULGUIBaseRayEmitter
+{
+public:
+	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUI_MainViewportMouseRayEmitter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUI_MainViewportMouseRayEmitter")
+	}
+	static class ULGUI_MainViewportMouseRayEmitter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUI_MainViewportMouseRayEmitter>();
+	}
+};
+DUMPER7_ASSERTS_ULGUI_MainViewportMouseRayEmitter;
+
+// Class LGUI.LGUIPrefabActor
+// 0x0008 (0x02B8 - 0x02B0)
+class ALGUIPrefabActor final : public AActor
+{
+public:
+	class ULGUIPrefabHelperComponent*             PrefabComponent;                                   // 0x02B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefabActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefabActor")
+	}
+	static class ALGUIPrefabActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ALGUIPrefabActor>();
+	}
+};
+DUMPER7_ASSERTS_ALGUIPrefabActor;
+
+// Class LGUI.PrefabActorHierarchyData
+// 0x0000 (0x0030 - 0x0030)
+class UPrefabActorHierarchyData final : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("PrefabActorHierarchyData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"PrefabActorHierarchyData")
+	}
+	static class UPrefabActorHierarchyData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UPrefabActorHierarchyData>();
+	}
+};
+DUMPER7_ASSERTS_UPrefabActorHierarchyData;
 
 // Class LGUI.LGUI_SceneCapture2DMouseRayEmitter
 // 0x0018 (0x0108 - 0x00F0)
@@ -636,37 +671,6 @@ public:
 };
 DUMPER7_ASSERTS_ULGUI_SceneComponentRayEmitter;
 
-// Class LGUI.UIGeometryModifierBase
-// 0x0020 (0x00E0 - 0x00C0)
-class UUIGeometryModifierBase : public UActorComponent
-{
-public:
-	int32                                         executeOrder;                                      // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FName                                   componentName;                                     // 0x00C4(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bModifierEnabled;                                  // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_D1[0xF];                                       // 0x00D1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetModifierEnable(bool bNewEnabled);
-
-	bool GetModifierEnable() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIGeometryModifierBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIGeometryModifierBase")
-	}
-	static class UUIGeometryModifierBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIGeometryModifierBase>();
-	}
-};
-DUMPER7_ASSERTS_UUIGeometryModifierBase;
-
 // Class LGUI.LGUI_ScreenSpaceUIMouseRayemitter
 // 0x0010 (0x0100 - 0x00F0)
 class ULGUI_ScreenSpaceUIMouseRayemitter final : public ULGUIBaseRayEmitter
@@ -725,38 +729,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULGUI_StandaloneInputModule;
-
-// Class LGUI.UINavigationBehaviour
-// 0x0008 (0x0108 - 0x0100)
-class UUINavigationBehaviour final : public ULGUIBehaviour
-{
-public:
-	int32                                         LoopScrollViewGridIndex;                           // 0x0100(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_104[0x4];                                      // 0x0104(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	bool OnCheckCanSetNavigationBP();
-	bool OnCheckLoopScrollChangeNavigationBP();
-	void OnNotifyInteractiveBP();
-	void OnNotifyNavigationEnterBP(class ULGUIPointerEventData* eventData);
-	void OnNotifyNavigationSelectBP(class ULGUIPointerEventData* eventData);
-	void OnNotifyNotInteractiveBP();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UINavigationBehaviour")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UINavigationBehaviour")
-	}
-	static class UUINavigationBehaviour* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUINavigationBehaviour>();
-	}
-};
-DUMPER7_ASSERTS_UUINavigationBehaviour;
 
 // Class LGUI.LGUI_TouchInputModule
 // 0x0000 (0x0120 - 0x0120)
@@ -817,35 +789,6 @@ public:
 };
 DUMPER7_ASSERTS_ULGUIBaseRaycaster;
 
-// Class LGUI.UILangToPrefabComp
-// 0x0060 (0x0120 - 0x00C0)
-class UUILangToPrefabComp final : public UActorComponent
-{
-public:
-	TMap<EUILanguageType, struct FSoftObjectPath> CultureToPrefabAssets;                             // 0x00C0(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	bool                                          bCopyComponentsRegistry;                           // 0x0110(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_111[0x7];                                      // 0x0111(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUIItem*                                RootItem;                                          // 0x0118(0x0008)(Edit, ExportObject, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	class UUIItem* GetRootItem() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UILangToPrefabComp")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UILangToPrefabComp")
-	}
-	static class UUILangToPrefabComp* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUILangToPrefabComp>();
-	}
-};
-DUMPER7_ASSERTS_UUILangToPrefabComp;
-
 // Class LGUI.LGUI_UIRaycaster
 // 0x0020 (0x0270 - 0x0250)
 #pragma pack(push, 0x1)
@@ -896,59 +839,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULGUI_WorldRaycaster;
-
-// Class LGUI.LGUISpriteData_BaseObject
-// 0x0000 (0x0030 - 0x0030)
-class ULGUISpriteData_BaseObject : public UObject
-{
-public:
-	class UTexture2D* GetAtlasTexture();
-	struct FLGUISpriteInfo GetSpriteInfo();
-
-	bool IsIndividual() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUISpriteData_BaseObject")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUISpriteData_BaseObject")
-	}
-	static class ULGUISpriteData_BaseObject* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUISpriteData_BaseObject>();
-	}
-};
-DUMPER7_ASSERTS_ULGUISpriteData_BaseObject;
-
-// Class LGUI.UIDynSpriteData
-// 0x00C0 (0x00F0 - 0x0030)
-class UUIDynSpriteData final : public ULGUISpriteData_BaseObject
-{
-public:
-	class UTexture2D*                             DynAtlasTexture;                                   // 0x0030(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUISpriteInfo                        SpriteInfo;                                        // 0x0038(0x0090)(Edit, EditConst, Protected, NativeAccessSpecifierProtected)
-	struct FSoftObjectPath                        OriginSpritePath;                                  // 0x00C8(0x0020)(Edit, ZeroConstructor, EditConst, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         CustomUVOffsetX;                                   // 0x00E8(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         CustomUVOffsetY;                                   // 0x00EC(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIDynSpriteData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIDynSpriteData")
-	}
-	static class UUIDynSpriteData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIDynSpriteData>();
-	}
-};
-DUMPER7_ASSERTS_UUIDynSpriteData;
 
 // Class LGUI.LGUIArtTextData
 // 0x0010 (0x0040 - 0x0030)
@@ -1003,105 +893,60 @@ public:
 };
 DUMPER7_ASSERTS_ULGUIAtlasManager;
 
-// Class LGUI.UIEffectTextAnimation_Selector
-// 0x0008 (0x0038 - 0x0030)
-class UUIEffectTextAnimation_Selector : public UObject
+// Class LGUI.LGUIBehaviour
+// 0x0040 (0x0100 - 0x00C0)
+class ULGUIBehaviour : public UActorComponent
 {
 public:
-	float                                         offset;                                            // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_34[0x4];                                       // 0x0034(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          enable;                                            // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(float DeltaTime)>              OnLateUpdate;                                      // 0x00C8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F0[0x4];                                       // 0x00F0(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUIItem>                 RootUIComp;                                        // 0x00F4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_FC[0x4];                                       // 0x00FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void SetOffset(float value);
+	void AwakeBP();
+	class AActor* InstantiateActor(class AActor* OriginObject, class USceneComponent* Parent);
+	class AActor* InstantiatePrefab(class ULGUIPrefab* OriginObject, class USceneComponent* Parent);
+	class AActor* InstantiatePrefabWithTransform(class ULGUIPrefab* OriginObject, class USceneComponent* Parent, const struct FVector& Location, const struct FRotator& Rotation, const struct FVector& Scale);
+	void LateUpdateBP(float DeltaTime);
+	void OnDestroyBP();
+	void OnDisableBP();
+	void OnEnableBP();
+	void OnPreDestroyBP();
+	void OnUIActiveInHierarchyBP(bool activeOrInactive);
+	void OnUIAttachmentChangedBP();
+	void OnUIChildAcitveInHierarchyBP(class UUIItem* child, bool ativeOrInactive);
+	void OnUIChildAttachmentChangedBP(class UUIItem* child, bool attachOrDetach);
+	void OnUIChildHierarchyIndexChangedBP(class UUIItem* child);
+	void OnUIDimensionsChangedBP(bool positionChanged, bool sizeChanged);
+	void OnUIInteractionStateChangedBP(bool interactableOrNot);
+	void SetEnable(bool value);
+	void StartBP();
+	void UpdateBP(float DeltaTime);
 
-	float GetOffset() const;
+	bool CheckRootUIComponent() const;
+	bool GetEnable() const;
+	bool GetIsActiveAndEnable() const;
+	class UUIItem* GetRootComponent() const;
+	class USceneComponent* GetRootSceneComponent() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_Selector")
+		STATIC_CLASS_IMPL("LGUIBehaviour")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_Selector")
+		STATIC_NAME_IMPL(L"LGUIBehaviour")
 	}
-	static class UUIEffectTextAnimation_Selector* GetDefaultObj()
+	static class ULGUIBehaviour* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_Selector>();
+		return GetDefaultObjImpl<ULGUIBehaviour>();
 	}
 };
-DUMPER7_ASSERTS_UUIEffectTextAnimation_Selector;
-
-// Class LGUI.LGUIBaseEventData
-// 0x0010 (0x0040 - 0x0030)
-class ULGUIBaseEventData : public UObject
-{
-public:
-	class USceneComponent*                        selectedComponent;                                 // 0x0030(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EPointerEventType                             eventType;                                         // 0x0038(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	class FString ToString() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIBaseEventData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIBaseEventData")
-	}
-	static class ULGUIBaseEventData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIBaseEventData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIBaseEventData;
-
-// Class LGUI.UIEffectLongShadow
-// 0x0020 (0x0100 - 0x00E0)
-class UUIEffectLongShadow final : public UUIGeometryModifierBase
-{
-public:
-	struct FColor                                 shadowColor;                                       // 0x00E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector                                shadowSize;                                        // 0x00E4(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         shadowSegment;                                     // 0x00F0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          useGradientColor;                                  // 0x00F1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F2[0x2];                                       // 0x00F2(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 gradientColor;                                     // 0x00F4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          multiplySourceAlpha;                               // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetGradientColor(const struct FColor& newColor);
-	void SetShadowColor(const struct FColor& newColor);
-	void SetShadowSegment(uint8 newSegment);
-	void SetShadowSize(const struct FVector& newSize);
-	void SetUseGradientColor(bool newBool);
-
-	struct FColor GetGradientColor() const;
-	struct FColor GetShadowColor() const;
-	uint8 GetShadowSegments() const;
-	struct FVector GetShadowSize() const;
-	bool GetUseGradientColor() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectLongShadow")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectLongShadow")
-	}
-	static class UUIEffectLongShadow* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectLongShadow>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectLongShadow;
+DUMPER7_ASSERTS_ULGUIBehaviour;
 
 // Class LGUI.LGUIBPLibrary
 // 0x0000 (0x0030 - 0x0030)
@@ -1138,6 +983,8 @@ public:
 	static TArray<class UActorComponent*> GetComponentsInChildrenWithHirerarchyIndex(class AUIBaseActor* InActor, TSubclassOf<class UActorComponent> ComponentClass, bool IncludeSelf);
 	static class UActorComponent* GetCorrespondingEditorComponent(class UActorComponent* PIEComponent, TSubclassOf<class UActorComponent> ComponentClass);
 	static bool GetFullPathOfActor(class UObject* WorldContextObject, class AActor* Actor, class FString* PathString);
+	static struct FSoftObjectPath GetNotInDynamicAtlasDiscreteAtlas(class ULGUISpriteData_BaseObject* SpriteData);
+	static TMap<struct FSoftObjectPath, class ULGUISpriteData_BaseObject*> GetPrefabRefDiscreteSpriteAtlases(class UPrefabAsset* PrefabAsset);
 	static class UUIItem* GetPrefabRoot(class UUIItem* InUiItem);
 	static class FString GetRelativePathWithRoot(class UUIItem* Target, class UUIItem* Root);
 	static class FName GetRootActorMemoryTag(class UUIItem* UIItem);
@@ -1238,8 +1085,12 @@ public:
 	static class AActor* LoadPrefabWithAsset(class UObject* WorldContextObject, class UPrefabAsset* PrefabAsset, class USceneComponent* InParent);
 	static class ULTweener* PivotTo(class UUIItem* target, const struct FVector2D& endValue, float duration, float delay, ELTweenEase ease);
 	static void PrintUIItemLog(const class FString& Content, class UUIItem* UIItem, int32 LogDepth);
+	static void ReleaseBatchDiscreteSpriteAtlasesExtraRef(const TArray<struct FSoftObjectPath>& InAtlasSprites);
+	static void ReleaseDiscreteSpriteAtlasesExtraRef(const struct FSoftObjectPath& SpriteAtlas);
 	static void RemoveInstanceComponent(class AActor* Actor, class UActorComponent* Component);
 	static void ResetGlobalBlurUIItem(class UWorld* World);
+	static bool RetainDiscreteSpriteAtlasesExtraRef(const struct FSoftObjectPath& AtlasPath, class ULGUISpriteData_BaseObject* Sprite);
+	static void RetainPrefabDiscreteSpriteAtlasesExtraRef(class UPrefabAsset* PrefabAsset, TArray<struct FSoftObjectPath>* InAtlasSprites, TArray<struct FSoftObjectPath>* NotInAtlasSprites);
 	static void SetAllTextFont(class UObject* WorldContext, class ULGUIFontData_BaseObject* FontData);
 	static void SetGlobalBlurUIItem(class UUIItem* UIItem, class UWorld* World);
 	static void SetIsFullScreenUIRendering(class UObject* WorldContextObject, bool Value);
@@ -1288,7 +1139,8 @@ public:
 	TWeakObjectPtr<class AActor>                  RootCanvasActor;                                   // 0x00E0(0x0008)(Edit, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_E8[0xA8];                                      // 0x00E8(0x00A8)(Fixing Size After Last Property [ Dumper-7 ])
 	ELGUIRenderMode                               renderMode;                                        // 0x0190(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_191[0x7];                                      // 0x0191(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bUseSharedGeometryBuffers;                         // 0x0191(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_192[0x6];                                      // 0x0192(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
 	class UTextureRenderTarget2D*                 renderTarget;                                      // 0x0198(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	bool                                          pixelPerfect;                                      // 0x01A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_1A1[0x3];                                      // 0x01A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
@@ -1385,6 +1237,7 @@ public:
 	void SetSortOrderToHighestOfHierarchy(bool propagateToChildrenCanvas);
 	void SetSubLayerOrder(int32 NewSubLayerOrder);
 	void SetUIRenderable(bool bNewRenderable);
+	void SetUseSharedGeometryBuffers(bool Value);
 
 	float GetCanvasScale() const;
 	struct FMargin GetClipFeather() const;
@@ -1400,6 +1253,7 @@ public:
 	ELGUIRenderMode GetRenderMode() const;
 	class UTextureRenderTarget2D* GetRenderTarget() const;
 	int32 GetSubLayerOrder() const;
+	bool GetUseSharedGeometryBuffers() const;
 	bool IsPostTickUpdate() const;
 	bool IsUIRenderable() const;
 
@@ -1418,154 +1272,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULGUICanvas;
-
-// Class LGUI.UIScrollViewComponent
-// 0x0180 (0x0280 - 0x0100)
-class UUIScrollViewComponent : public ULGUIBehaviour
-{
-public:
-	uint8                                         Pad_100[0x20];                                     // 0x0100(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUIBaseActor>            Content;                                           // 0x0120(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          Horizontal;                                        // 0x0128(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          Vertical;                                          // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_12A[0x2];                                      // 0x012A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         ScrollSensitivity;                                 // 0x012C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          AllowEventBubbleUp;                                // 0x0130(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_131[0x3];                                      // 0x0131(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         DecelerationRate;                                  // 0x0134(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELTweenEase                                   ScrollToEaseType;                                  // 0x0138(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_139[0x3];                                      // 0x0139(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         ScrollToDuration;                                  // 0x013C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         Elasticity;                                        // 0x0140(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         ScrollOutOfRangeModulus;                           // 0x0144(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bCallTweenerCompleteCallbackWhenKill;              // 0x0148(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bUnderSizeScrollEnabled;                           // 0x0149(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          CanScroll;                                         // 0x014A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          RayCastTargetForScrollView;                        // 0x014B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_14C[0x4];                                      // 0x014C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0150(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0178(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(class ULGUIPointerEventData* EventData)> OnScrollViewDownUpCallback;              // 0x01A0(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 ContentUIItem;                                     // 0x01C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 ContentParentUIItem;                               // 0x01D0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              Progress;                                          // 0x01D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1E0[0x68];                                     // 0x01E0(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULTweener*                              Tweener;                                           // 0x0248(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_250[0x8];                                      // 0x0250(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(const struct FVector2D& InVector2)> OnScrollValueChange;                          // 0x0258(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-
-public:
-	static float GetDecelerationRateDegbug();
-	static float GetElasticityDegbug();
-	static float GetScrollOutOfRangeModulusDebug();
-	static float GetScrollSensitivityDebug();
-	static bool GetScrollUseDebug();
-	static void SetDecelerationRateDebug(float value);
-	static void SetElasticityDebug(float value);
-	static void SetScrollOutOfRangeModulusDebug(float value);
-	static void SetScrollSensitivityDebug(float value);
-	static void SetScrollUseDebug(bool value);
-
-	void SetCanScroll(bool bCanScroll);
-	void SetHorizontal(bool Value);
-	void SetHorizontalVelocity(float Value);
-	void SetRayCastTargetForScrollView(bool newRayCastTarget);
-	void SetScrollProgress(float Value);
-	void SetScrollProgressIncrement(float Value);
-	void SetScrollValue(const struct FVector2D& Value);
-	void SetUnderSizeScrollEnabled(bool bEnabled);
-	void SetVelocity(float Value);
-	void SetVertical(bool Value);
-	void SetVerticalVelocity(float Value);
-	void StopMovement();
-	void TriggerScrollEventManually(class ULGUIPointerEventData* PointerEventData);
-
-	bool CheckContentUnderSize() const;
-	bool GetCanScroll() const;
-	class AUIBaseActor* GetContent() const;
-	bool GetHorizontal() const;
-	bool GetRayCastTargetForScrollView() const;
-	bool GetUnderSizeScrollEnabled() const;
-	struct FVector2D GetVelocity() const;
-	bool GetVertical() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIScrollViewComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIScrollViewComponent")
-	}
-	static class UUIScrollViewComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIScrollViewComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUIScrollViewComponent;
-
-// Class LGUI.UIScrollViewWithScrollbarComponent
-// 0x0048 (0x02C8 - 0x0280)
-class UUIScrollViewWithScrollbarComponent : public UUIScrollViewComponent
-{
-public:
-	TWeakObjectPtr<class AUIBaseActor>            Viewport;                                          // 0x0280(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            HorizontalScrollbar;                               // 0x0288(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EScrollViewScrollbarVisibility                HorizontalScrollbarVisibility;                     // 0x0290(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_291[0x3];                                      // 0x0291(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUIBaseActor>            VerticalScrollbar;                                 // 0x0294(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EScrollViewScrollbarVisibility                VerticalScrollbarVisibility;                       // 0x029C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_29D[0x3];                                      // 0x029D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIScrollbarComponent>   HorizontalScrollbarComp;                           // 0x02A0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIScrollbarComponent>   VerticalScrollbarComp;                             // 0x02A8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_2B0[0x2];                                      // 0x02B0(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          IsChangeNavigation;                                // 0x02B2(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_2B3[0x11];                                     // 0x02B3(0x0011)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          AllowScrollEventBubbleUp;                          // 0x02C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C5[0x3];                                      // 0x02C5(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void BindParentUIItem(class UUISelectableComponent* Component);
-	class UUISelectableComponent* FindNavigationComponent(class UUISelectableComponent* Component, const struct FVector& Direction, EUINavigationWrapMode Mode, bool bHasOtherNode);
-	void GetOutOfBottomBoundsType(class UUIItem* UIItem, EOutOfBoundsType* OutOfTopOrBottomType, EOutOfBoundsType* OutOfLeftOrRightType, float ErrorTolerance);
-	void ResetIsChangeNavigation();
-	void ScrollTo(class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToBottom(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToBottomLater(class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToEnd();
-	void ScrollToLeft(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToLeftLater(class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToRight(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToRightLater(class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToSelectableComponent(class UUISelectableComponent* Component);
-	void ScrollToTop(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
-	void ScrollToTopLater(class UUIItem* UIItem, bool bTweenAnim);
-	void SetHorizontalScrollbarVisibility(EScrollViewScrollbarVisibility value);
-	void SetVerticalScrollbarVisibility(EScrollViewScrollbarVisibility value);
-	void UnBindParentUIItem(class UUISelectableComponent* Component);
-
-	class AUIBaseActor* GetHorizontalScrollbar() const;
-	EScrollViewScrollbarVisibility GetHorizontalScrollbarVisibility() const;
-	class AUIBaseActor* GetVerticalScrollbar() const;
-	EScrollViewScrollbarVisibility GetVerticalScrollbarVisibility() const;
-	class AUIBaseActor* GetViewport() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIScrollViewWithScrollbarComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIScrollViewWithScrollbarComponent")
-	}
-	static class UUIScrollViewWithScrollbarComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIScrollViewWithScrollbarComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUIScrollViewWithScrollbarComponent;
 
 // Class LGUI.LGUICanvasScaler
 // 0x0090 (0x0150 - 0x00C0)
@@ -1658,14 +1364,1654 @@ public:
 };
 DUMPER7_ASSERTS_ULGUIComponentsRegistry;
 
+// Class LGUI.LGUIEditorLevelDataStorageActor
+// 0x0000 (0x02B0 - 0x02B0)
+class ALGUIEditorLevelDataStorageActor final : public AActor
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIEditorLevelDataStorageActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIEditorLevelDataStorageActor")
+	}
+	static class ALGUIEditorLevelDataStorageActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ALGUIEditorLevelDataStorageActor>();
+	}
+};
+DUMPER7_ASSERTS_ALGUIEditorLevelDataStorageActor;
+
+// Class LGUI.LGUIEditorManagerObject
+// 0x0008 (0x0038 - 0x0030)
+class ULGUIEditorManagerObject final : public UObject
+{
+public:
+	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIEditorManagerObject")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIEditorManagerObject")
+	}
+	static class ULGUIEditorManagerObject* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIEditorManagerObject>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIEditorManagerObject;
+
+// Class LGUI.LGUIEventSystem
+// 0x0198 (0x0258 - 0x00C0)
+class ULGUIEventSystem final : public UActorComponent
+{
+public:
+	TMulticastInlineDelegate<void(bool bIsConnected, int32 PlatformUserId, int32 ControllerId)> OnConnectionChanged; // 0x00C0(0x0010)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D0[0x1];                                       // 0x00D0(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bRayEventEnable;                                   // 0x00D1(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          HighlightWhenMouseMoveOut;                         // 0x00D2(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D3[0x5];                                       // 0x00D3(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<int32, class ULGUIPointerEventData*>     pointerEventDataMap;                               // 0x00D8(0x0050)(Edit, EditConst, NativeAccessSpecifierPublic)
+	uint8                                         Pad_128[0x30];                                     // 0x0128(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(ENavigationComponentState State, class USceneComponent* CursorComponent, ELGUIPointerInputType InputType, bool bForceNavigation)> NavigationChangeDelegate; // 0x0158(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(ELGUINavigationDirection direction)> FindDefaultNavigationDelegate;               // 0x0180(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(ELGUINavigationDirection direction, class UUISelectableComponent* SelectableComponent)> TryFindNavigationDelegate; // 0x01A8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	ELGUIPointerInputType                         defaultInputType;                                  // 0x01D0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ELGUIEventFireType                            eventFireTypeForNavigation;                        // 0x01D1(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1D2[0x2];                                      // 0x01D2(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         navigateInputInterval;                             // 0x01D4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         navigateInputIntervalForFirstTime;                 // 0x01D8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1DC[0x4];                                      // 0x01DC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class USceneComponent*                        selectedComponent;                                 // 0x01E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class USceneComponent*                        navigationComponent;                               // 0x01E8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1F0[0x10];                                     // 0x01F0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class USceneComponent*                        preSelectedComponent;                              // 0x0200(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_208[0x28];                                     // 0x0208(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnScrollTriggeredDelegate;               // 0x0230(0x0028)(Edit, ZeroConstructor, EditConst, InstancedReference, NativeAccessSpecifierPublic)
+
+public:
+	static class ULGUIEventSystem* GetLGUIEventSystemInstance(class UObject* WorldContextObject);
+
+	void ClearEvent();
+	class ULGUIBaseInputModule* GetCurrentInputModule();
+	class USceneComponent* GetCurrentSelectedComponent();
+	void InputNavigationBegin();
+	void InputNavigationDown();
+	void InputNavigationEnd();
+	void InputNavigationLeft();
+	void InputNavigationNext();
+	void InputNavigationPrev();
+	void InputNavigationRight();
+	void InputNavigationUp();
+	void InputScroll(const float& inAxisValue);
+	void InputTrigger(bool inTriggerPress, EMouseButtonType inMouseButtonType);
+	bool IsRaycastEnable();
+	class USceneComponent* Navigate(ELGUINavigationDirection direction, class UUISelectableComponent* Selectable);
+	struct FLGUIDelegateHandleWrapper RegisterGlobalListener(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterHitEvent(const TDelegate<void(bool isHit, const struct FHitResult& hitResult, class USceneComponent* hitComponent)>& InDelegate);
+	void RegisterPointerEnterExitEvent(const TDelegate<void(bool bEnter)>& PointerEnterExitDelegate);
+	void SetRaycastEnable(bool enable, bool clearEvent);
+	void SetSelectComponent(class USceneComponent* InSelectComp, class ULGUIBaseEventData* eventData, ELGUIEventFireType eventFireType);
+	void SetSelectComponentWithDefault(class USceneComponent* InSelectComp);
+	void UnregisterGlobalListener(const struct FLGUIDelegateHandleWrapper& InHandle);
+	void UnregisterHitEvent(const struct FLGUIDelegateHandleWrapper& InHandle);
+	void UnRegisterPointerEnterExitEvent();
+
+	bool IsNavigationActive() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIEventSystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIEventSystem")
+	}
+	static class ULGUIEventSystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIEventSystem>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIEventSystem;
+
+// Class LGUI.LGUIEventSystemActor
+// 0x0008 (0x02B8 - 0x02B0)
+class ALGUIEventSystemActor : public AActor
+{
+public:
+	class ULGUIEventSystem*                       EventSystem;                                       // 0x02B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	void PreDestroy();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIEventSystemActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIEventSystemActor")
+	}
+	static class ALGUIEventSystemActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ALGUIEventSystemActor>();
+	}
+};
+DUMPER7_ASSERTS_ALGUIEventSystemActor;
+
+// Class LGUI.LGUIMobileFontAtlasTextureSizeWhiteList
+// 0x0050 (0x0088 - 0x0038)
+class ULGUIMobileFontAtlasTextureSizeWhiteList final : public UDataAsset
+{
+public:
+	TSet<class FString>                           CustomDevice;                                      // 0x0038(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIMobileFontAtlasTextureSizeWhiteList")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIMobileFontAtlasTextureSizeWhiteList")
+	}
+	static class ULGUIMobileFontAtlasTextureSizeWhiteList* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIMobileFontAtlasTextureSizeWhiteList>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIMobileFontAtlasTextureSizeWhiteList;
+
+// Class LGUI.LGUIFontData_BaseObject
+// 0x0050 (0x0080 - 0x0030)
+class ULGUIFontData_BaseObject : public UObject
+{
+public:
+	uint8                                         Pad_30[0x50];                                      // 0x0030(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIFontData_BaseObject")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIFontData_BaseObject")
+	}
+	static class ULGUIFontData_BaseObject* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIFontData_BaseObject>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIFontData_BaseObject;
+
+// Class LGUI.LGUIFontData
+// 0x0478 (0x04F8 - 0x0080)
+class ULGUIFontData final : public ULGUIFontData_BaseObject
+{
+public:
+	uint8                                         Pad_80[0x4];                                       // 0x0080(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	ECulture                                      CurrentMainCulture;                                // 0x0084(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	ELGUIDynamicFontDataType                      fontType;                                          // 0x0085(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_86[0x2];                                       // 0x0086(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 fontFilePath;                                      // 0x0088(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          useRelativeFilePath;                               // 0x0098(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          useExternalFileOrEmbedInToUAsset;                  // 0x0099(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_9A[0x6];                                       // 0x009A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	class UFontFace*                              unrealFont;                                        // 0x00A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         fontFace;                                          // 0x00A8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         fixedVerticalOffset;                               // 0x00AC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         italicAngle;                                       // 0x00B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         boldRatio;                                         // 0x00B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         boldDrawNum;                                       // 0x00B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class FName                                   packingTag;                                        // 0x00BC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UTexture2D*                             texture;                                           // 0x00C8(0x0008)(Edit, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	ELGUIAtlasTextureSizeType                     initialSize;                                       // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_D1[0x7];                                       // 0x00D1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FLGUISubFontData>               SubFonts;                                          // 0x00D8(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	class UDataTable*                             ThDict;                                            // 0x00E8(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UDataTable*                             CachedThDict;                                      // 0x00F0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class ULGUIMobileFontAtlasTextureSizeWhiteList* MobileFontAtlasTextureSizeWhiteList;             // 0x00F8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bMMapMode;                                         // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_101[0x7];                                      // 0x0101(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TWeakObjectPtr<class UUIText>>         renderTextArray;                                   // 0x0108(0x0010)(Edit, ExportObject, ZeroConstructor, Transient, EditConst, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
+	TArray<uint8>                                 fontBinaryArray;                                   // 0x0118(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<uint8>                                 tempFontBinaryArray;                               // 0x0128(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_138[0x3C0];                                    // 0x0138(0x03C0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static EUILanguageType GetCurrentLanguageType();
+	static class ULGUIFontData* GetDefaultFont();
+	static TArray<class ULGUIFontData*> GetFonts();
+	static void RebuildAllFontText();
+	static void SetAllFontCurrentCulture(ECulture newCulture);
+
+	int32 GetCharMapSize();
+	class FString GetFontPath();
+	class UTexture2D* GetFontTexture();
+	int32 GetFreeRectNum();
+	int32 GetTobeClearNum();
+	int32 GetUsedRectNum();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIFontData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIFontData")
+	}
+	static class ULGUIFontData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIFontData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIFontData;
+
+// Class LGUI.LGUIGridAnimationInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIGridAnimationInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIGridAnimationInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIGridAnimationInterface")
+	}
+	static class ILGUIGridAnimationInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIGridAnimationInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIGridAnimationInterface;
+
+// Class LGUI.LGUIImageSequencePlayer
+// 0x0020 (0x00E0 - 0x00C0)
+class ULGUIImageSequencePlayer : public UActorComponent
+{
+public:
+	float                                         fps;                                               // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          loop;                                              // 0x00C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          playOnStart;                                       // 0x00C5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C6[0x1A];                                      // 0x00C6(0x001A)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void Pause();
+	void Play();
+	void SeekFrame(int32 frameNumber);
+	void SeekTime(float time);
+	void SetFps(float value);
+	void SetLoop(bool value);
+	void Stop();
+
+	float GetDuration() const;
+	float GetFps() const;
+	bool GetIsPlaying() const;
+	bool GetLoop() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIImageSequencePlayer")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIImageSequencePlayer")
+	}
+	static class ULGUIImageSequencePlayer* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIImageSequencePlayer>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIImageSequencePlayer;
+
+// Class LGUI.LGUILangTextureData
+// 0x0018 (0x0048 - 0x0030)
+class ULGUILangTextureData final : public UObject
+{
+public:
+	EUILanguageType                               DefaultLanguage;                                   // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FLangTextureInfo>               LangTextureList;                                   // 0x0038(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUILangTextureData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUILangTextureData")
+	}
+	static class ULGUILangTextureData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUILangTextureData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUILangTextureData;
+
+// Class LGUI.LGUIManagerActor
+// 0x0490 (0x0740 - 0x02B0)
+class alignas(0x10) ALGUIManagerActor final : public AActor
+{
+public:
+	uint8                                         Pad_2B0[0x68];                                     // 0x02B0(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class ULGUICanvas*>                    AllCanvas;                                         // 0x0318(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	TArray<class ULGUICanvas*>                    PostTickCanvas;                                    // 0x0328(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	TArray<class ULGUIBaseRaycaster*>             raycasterArray;                                    // 0x0338(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	class ULGUIBaseInputModule*                   currentInputModule;                                // 0x0348(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class UUISelectableComponent*>         allSelectableArray;                                // 0x0350(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	class USequencerManager*                      SequencerManager;                                  // 0x0360(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUISpineManager*                        UISpineManager;                                    // 0x0368(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUIDynmaicTextureAtlasMgr*              DynmaicTextureAtlasMgr;                            // 0x0370(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUIDynamicSpriteAtlasMgr*               DynamicSpriteAtlasMgr;                             // 0x0378(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<TWeakObjectPtr<class UUIItem>>         AllRaycastTarget;                                  // 0x0380(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	uint8                                         Pad_390[0x50];                                     // 0x0390(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TWeakObjectPtr<class ULGUIBehaviour>>  LGUIBehavioursForUpdate;                           // 0x03E0(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	TArray<TWeakObjectPtr<class ULGUIBehaviour>>  LGUIBehavioursUpdateAfterGeometryUp;               // 0x03F0(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	TArray<class UUINiagara*>                     allUINiagara;                                      // 0x0400(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class ULGUICanvas>             ScreenRootPtr;                                     // 0x0410(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_418[0x128];                                    // 0x0418(0x0128)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FLGUIBehaviourArrayContainer>   LGUIBehaviours_PrefabSystemProcessing;             // 0x0540(0x0010)(Edit, ZeroConstructor, EditConst, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_550[0x4];                                      // 0x0550(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUIItem>                 DebugRootLayer;                                    // 0x0554(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_55C[0x5C];                                     // 0x055C(0x005C)(Fixing Size After Last Property [ Dumper-7 ])
+	TSet<class UUIItem*>                          DirtyHierarchyRootSet;                             // 0x05B8(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TArray<class UUILayoutBase*>                  AutoLayoutRebuildList_ParentFirst;                 // 0x0608(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TArray<class UUILayoutBase*>                  AutoLayoutRebuildList_ChildrenFirst;               // 0x0618(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TSet<class UUILayoutBase*>                    AutoLayoutPostRebuildList;                         // 0x0628(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TSet<class UUILayoutBase*>                    AutoLayoutPostHasRebuildThisFrame;                 // 0x0678(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_6C8[0x18];                                     // 0x06C8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class ULGUICanvas*>                    InternalHierarchyDirtyCanvases;                    // 0x06E0(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TSet<class ULGUICanvas*>                      DirtyRootCanvasSet;                                // 0x06F0(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+
+public:
+	static void ForceClearBatchDestroyUIBaseActors();
+	static class UUIDynamicSpriteAtlasMgr* GetDynamicSpriteAtlasMgr(class UObject* WorldContextObject);
+	static int32 GetGlobalUiBlurIndex(class UObject* WorldContextObject);
+	static class USequencerManager* GetSequencerManager(const class UObject* WorldContext);
+	static class UUISpineManager* GetUISpineManager(const class UObject* WorldContext);
+	static void SetDebugRootLayer(class UObject* WorldContextObj, class UUIItem* LayerItem);
+	static void SetGlobalPlayRate(const class UObject* WorldContext, float PlayRate);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIManagerActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIManagerActor")
+	}
+	static class ALGUIManagerActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ALGUIManagerActor>();
+	}
+};
+DUMPER7_ASSERTS_ALGUIManagerActor;
+
+// Class LGUI.LGUIMeshComponent
+// 0x0070 (0x0680 - 0x0610)
+class ULGUIMeshComponent : public UMeshComponent
+{
+public:
+	uint8                                         Pad_610[0x70];                                     // 0x0610(0x0070)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIMeshComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIMeshComponent")
+	}
+	static class ULGUIMeshComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIMeshComponent>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIMeshComponent;
+
+// Class LGUI.LGUINiagaraComponent
+// 0x0030 (0x0830 - 0x0800)
+class ULGUINiagaraComponent final : public UNiagaraComponent
+{
+public:
+	bool                                          IsUIDrawCallVisible;                               // 0x0800(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          IsSupportWorldSpace;                               // 0x0801(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_802[0x2E];                                     // 0x0802(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUINiagaraComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUINiagaraComponent")
+	}
+	static class ULGUINiagaraComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUINiagaraComponent>();
+	}
+};
+DUMPER7_ASSERTS_ULGUINiagaraComponent;
+
+// Class LGUI.LGUIPlayTween
+// 0x0090 (0x00C0 - 0x0030)
+class ULGUIPlayTween : public UObject
+{
+public:
+	ELTweenLoop                                   loopType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_31[0x3];                                       // 0x0031(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         loopCount;                                         // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELTweenEase                                   easeType;                                          // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCurveFloat*                            easeCurve;                                         // 0x0040(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         duration;                                          // 0x0048(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         startDelay;                                        // 0x004C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         speed;                                             // 0x0050(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_54[0x4];                                       // 0x0054(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     onStart;                                           // 0x0058(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateProgress;                                  // 0x0070(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onComplete;                                        // 0x0088(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	class ULTweener*                              tweener;                                           // 0x00A0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_A8[0x18];                                      // 0x00A8(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void Pause();
+	struct FLGUIDelegateHandleWrapper RegisterOnComplete(const TDelegate<void()>& InDelegate);
+	void Resume();
+	void Start();
+	void Stop();
+	void UnregisterOnComplete(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+
+	class ULTweener* GetTweener() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween")
+	}
+	static class ULGUIPlayTween* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween;
+
+// Class LGUI.LGUIPlayTween_Float
+// 0x0020 (0x00E0 - 0x00C0)
+class ULGUIPlayTween_Float final : public ULGUIPlayTween
+{
+public:
+	float                                         from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Float")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Float")
+	}
+	static class ULGUIPlayTween_Float* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Float>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Float;
+
+// Class LGUI.LGUIPlayTween_Color
+// 0x0020 (0x00E0 - 0x00C0)
+class ULGUIPlayTween_Color final : public ULGUIPlayTween
+{
+public:
+	struct FColor                                 from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Color")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Color")
+	}
+	static class ULGUIPlayTween_Color* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Color>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Color;
+
+// Class LGUI.LGUIPlayTween_Int
+// 0x0020 (0x00E0 - 0x00C0)
+class ULGUIPlayTween_Int final : public ULGUIPlayTween
+{
+public:
+	int32                                         from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Int")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Int")
+	}
+	static class ULGUIPlayTween_Int* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Int>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Int;
+
+// Class LGUI.LGUIPlayTween_LinearColor
+// 0x0038 (0x00F8 - 0x00C0)
+class ULGUIPlayTween_LinearColor final : public ULGUIPlayTween
+{
+public:
+	struct FLinearColor                           from;                                              // 0x00C0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLinearColor                           to;                                                // 0x00D0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_LinearColor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_LinearColor")
+	}
+	static class ULGUIPlayTween_LinearColor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_LinearColor>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_LinearColor;
+
+// Class LGUI.LGUIPlayTween_Quaternion
+// 0x0040 (0x0100 - 0x00C0)
+class ULGUIPlayTween_Quaternion final : public ULGUIPlayTween
+{
+public:
+	struct FQuat                                  from;                                              // 0x00C0(0x0010)(Edit, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FQuat                                  to;                                                // 0x00D0(0x0010)(Edit, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Quaternion")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Quaternion")
+	}
+	static class ULGUIPlayTween_Quaternion* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Quaternion>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Quaternion;
+
+// Class LGUI.LGUIPlayTween_Rotator
+// 0x0030 (0x00F0 - 0x00C0)
+class ULGUIPlayTween_Rotator final : public ULGUIPlayTween
+{
+public:
+	struct FRotator                               from;                                              // 0x00C0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FRotator                               to;                                                // 0x00CC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Rotator")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Rotator")
+	}
+	static class ULGUIPlayTween_Rotator* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Rotator>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Rotator;
+
+// Class LGUI.LGUIPlayTween_Vector2
+// 0x0028 (0x00E8 - 0x00C0)
+class ULGUIPlayTween_Vector2 final : public ULGUIPlayTween
+{
+public:
+	struct FVector2D                              from;                                              // 0x00C0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              to;                                                // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Vector2")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector2")
+	}
+	static class ULGUIPlayTween_Vector2* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Vector2>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Vector2;
+
+// Class LGUI.LGUIPlayTween_Vector3
+// 0x0030 (0x00F0 - 0x00C0)
+class ULGUIPlayTween_Vector3 final : public ULGUIPlayTween
+{
+public:
+	struct FVector                                from;                                              // 0x00C0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector                                to;                                                // 0x00CC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Vector3")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector3")
+	}
+	static class ULGUIPlayTween_Vector3* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Vector3>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Vector3;
+
+// Class LGUI.LGUIPlayTween_Vector4
+// 0x0040 (0x0100 - 0x00C0)
+class ULGUIPlayTween_Vector4 final : public ULGUIPlayTween
+{
+public:
+	struct FVector4                               from;                                              // 0x00C0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector4                               to;                                                // 0x00D0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTween_Vector4")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector4")
+	}
+	static class ULGUIPlayTween_Vector4* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTween_Vector4>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTween_Vector4;
+
+// Class LGUI.LGUIPlayTweenComponent
+// 0x0020 (0x00E0 - 0x00C0)
+class ULGUIPlayTweenComponent final : public UActorComponent
+{
+public:
+	bool                                          playOnStart;                                       // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULGUIPlayTween*                         playTween;                                         // 0x00C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, Protected, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          activeOptimized;                                   // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_D1[0x3];                                       // 0x00D1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UPlayTweenActiveOpt>     ControllerComp;                                    // 0x00D4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_DC[0x4];                                       // 0x00DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void Pause();
+	void Play();
+	void Resume();
+	void Stop();
+
+	class ULGUIPlayTween* GetPlayTween() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTweenComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTweenComponent")
+	}
+	static class ULGUIPlayTweenComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTweenComponent>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTweenComponent;
+
+// Class LGUI.PlayTweenActiveOpt
+// 0x0008 (0x0108 - 0x0100)
+class UPlayTweenActiveOpt final : public ULGUIBehaviour
+{
+public:
+	class ULGUIPlayTweenComponent*                PlayTweenComponent;                                // 0x0100(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("PlayTweenActiveOpt")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"PlayTweenActiveOpt")
+	}
+	static class UPlayTweenActiveOpt* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UPlayTweenActiveOpt>();
+	}
+};
+DUMPER7_ASSERTS_UPlayTweenActiveOpt;
+
+// Class LGUI.LGUIPlayTweenSequenceComponent
+// 0x0038 (0x00F8 - 0x00C0)
+class ULGUIPlayTweenSequenceComponent final : public UActorComponent
+{
+public:
+	bool                                          playOnStart;                                       // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class ULGUIPlayTween*>                 playTweenArray;                                    // 0x00C8(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     onComplete;                                        // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void Play();
+	void Stop();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPlayTweenSequenceComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPlayTweenSequenceComponent")
+	}
+	static class ULGUIPlayTweenSequenceComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPlayTweenSequenceComponent>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPlayTweenSequenceComponent;
+
+// Class LGUI.LGUIPointerClickInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerClickInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerClickInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerClickInterface")
+	}
+	static class ILGUIPointerClickInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerClickInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerClickInterface;
+
+// Class LGUI.LGUIPointerDownUpInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerDownUpInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerDown(class ULGUIPointerEventData* eventData);
+	bool OnPointerUp(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerDownUpInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerDownUpInterface")
+	}
+	static class ILGUIPointerDownUpInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerDownUpInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerDownUpInterface;
+
+// Class LGUI.LGUIPointerDragDropInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerDragDropInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerDragDrop(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerDragDropInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerDragDropInterface")
+	}
+	static class ILGUIPointerDragDropInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerDragDropInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerDragDropInterface;
+
+// Class LGUI.LGUIPointerDragEnterExitInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerDragEnterExitInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool OnPointerDragEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerDragExit(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerDragEnterExitInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerDragEnterExitInterface")
+	}
+	static class ILGUIPointerDragEnterExitInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerDragEnterExitInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerDragEnterExitInterface;
+
+// Class LGUI.LGUIPointerEnterExitInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILGUIPointerEnterExitInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPointerEnterExitInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPointerEnterExitInterface")
+	}
+	static class ILGUIPointerEnterExitInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILGUIPointerEnterExitInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILGUIPointerEnterExitInterface;
+
+// Class LGUI.LGUIPrefabHelperObject
+// 0x0000 (0x0030 - 0x0030)
+class ULGUIPrefabHelperObject final : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefabHelperObject")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefabHelperObject")
+	}
+	static class ULGUIPrefabHelperObject* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPrefabHelperObject>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPrefabHelperObject;
+
+// Class LGUI.LGUIPrefabHelperActor
+// 0x0000 (0x02B0 - 0x02B0)
+class ALGUIPrefabHelperActor final : public AActor
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefabHelperActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefabHelperActor")
+	}
+	static class ALGUIPrefabHelperActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ALGUIPrefabHelperActor>();
+	}
+};
+DUMPER7_ASSERTS_ALGUIPrefabHelperActor;
+
+// Class LGUI.LGUIPrefabHelperComponent
+// 0x0000 (0x0220 - 0x0220)
+class ULGUIPrefabHelperComponent final : public USceneComponent
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefabHelperComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefabHelperComponent")
+	}
+	static class ULGUIPrefabHelperComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPrefabHelperComponent>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPrefabHelperComponent;
+
+// Class LGUI.LGUIPrefabV2
+// 0x0058 (0x0088 - 0x0030)
+class ULGUIPrefabV2 final : public UObject
+{
+public:
+	TArray<class UObject*>                        ReferenceAssetListForBuild;                        // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class UClass*>                         ReferenceClassListForBuild;                        // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ReferenceNameListForBuild;                         // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	EPrefabVersion                                PrefabVersion;                                     // 0x0060(0x0001)(Edit, BlueprintVisible, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_61[0x3];                                       // 0x0061(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGuid                                  Guid;                                              // 0x0064(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_74[0x4];                                       // 0x0074(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<uint8>                                 BinaryDataForBuild;                                // 0x0078(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+
+public:
+	class AActor* LoadPrefab(class UObject* WorldContextObject, class USceneComponent* InParent, bool bForceUseRuntimeData, bool SetRelativeTransformToIdentity);
+	class AActor* LoadPrefabWithTransform(class UObject* WorldContextObject, class USceneComponent* InParent, bool bForceUseRuntimeData, const struct FVector& Location, const struct FRotator& Rotation, const struct FVector& Scale);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIPrefabV2")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIPrefabV2")
+	}
+	static class ULGUIPrefabV2* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIPrefabV2>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIPrefabV2;
+
+// Class LGUI.LGUIScaleAdaptation
+// 0x0008 (0x0108 - 0x0100)
+class ULGUIScaleAdaptation final : public ULGUIBehaviour
+{
+public:
+	float                                         ScaleAdapatationPercent;                           // 0x0100(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         StartRadio;                                        // 0x0104(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIScaleAdaptation")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIScaleAdaptation")
+	}
+	static class ULGUIScaleAdaptation* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIScaleAdaptation>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIScaleAdaptation;
+
+// Class LGUI.LGUIScreenSpaceInteraction
+// 0x0010 (0x0280 - 0x0270)
+class ULGUIScreenSpaceInteraction final : public ULGUI_UIRaycaster
+{
+public:
+	float                                         clickThreshold;                                    // 0x0268(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          holdToDrag;                                        // 0x026C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         holdToDragTime;                                    // 0x0270(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_274[0xC];                                      // 0x0274(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetClickThreshold(float value);
+	void SetHoldToDrag(bool value);
+	void SetHoldToDragTime(float value);
+
+	float GetClickThreshold() const;
+	bool GetHoldToDrag() const;
+	float GetHoldToDragTime() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIScreenSpaceInteraction")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIScreenSpaceInteraction")
+	}
+	static class ULGUIScreenSpaceInteraction* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIScreenSpaceInteraction>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIScreenSpaceInteraction;
+
+// Class LGUI.LGUIScreenSpaceInteractionForNoneUI
+// 0x0010 (0x0270 - 0x0260)
+class ULGUIScreenSpaceInteractionForNoneUI final : public ULGUI_WorldRaycaster
+{
+public:
+	float                                         clickThreshold;                                    // 0x0260(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          holdToDrag;                                        // 0x0264(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_265[0x3];                                      // 0x0265(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         holdToDragTime;                                    // 0x0268(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_26C[0x4];                                      // 0x026C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetClickThreshold(float value);
+	void SetHoldToDrag(bool value);
+	void SetHoldToDragTime(float value);
+
+	float GetClickThreshold() const;
+	bool GetHoldToDrag() const;
+	float GetHoldToDragTime() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIScreenSpaceInteractionForNoneUI")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIScreenSpaceInteractionForNoneUI")
+	}
+	static class ULGUIScreenSpaceInteractionForNoneUI* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIScreenSpaceInteractionForNoneUI>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIScreenSpaceInteractionForNoneUI;
+
+// Class LGUI.LGUISequenceBindingMgr
+// 0x0058 (0x0088 - 0x0030)
+class ULGUISequenceBindingMgr final : public UObject
+{
+public:
+	TMap<class UMovieSceneSequence*, struct FActorBindings> BindingMaps;                             // 0x0030(0x0050)(Protected, NativeAccessSpecifierProtected)
+	class UMovieSceneSequence*                    CurFocusSequence;                                  // 0x0080(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUISequenceBindingMgr")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUISequenceBindingMgr")
+	}
+	static class ULGUISequenceBindingMgr* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUISequenceBindingMgr>();
+	}
+};
+DUMPER7_ASSERTS_ULGUISequenceBindingMgr;
+
+// Class LGUI.LGUISettings
+// 0x01E0 (0x0210 - 0x0030)
+class ULGUISettings final : public UObject
+{
+public:
+	struct FLGUIAtlasSettings                     defaultAtlasSetting;                               // 0x0030(0x0008)(Edit, Config, NoDestructor, NativeAccessSpecifierPublic)
+	TMap<class FName, struct FLGUIAtlasSettings>  atlasSettingForSpecificPackingTag;                 // 0x0038(0x0050)(Edit, Config, NativeAccessSpecifierPublic)
+	ETraceTypeQuery                               defaultTraceChannel;                               // 0x0088(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ELGUIScreenSpaceUIAntiAliasing                antiAliasing;                                      // 0x0089(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8A[0x2];                                       // 0x008A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIFixedInfo                         fixedInfo;                                         // 0x008C(0x0020)(Edit, Config, NoDestructor, NativeAccessSpecifierPublic)
+	int32                                         niagaraSortOrderBias;                              // 0x00AC(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         needTidyUpRatio;                                   // 0x00B0(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_B4[0x4];                                       // 0x00B4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 DefaultWhiteTexturePath;                           // 0x00B8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultWhiteSpritePath;                            // 0x00C8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultEventPrefabPath;                            // 0x00D8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultScreenRootPath;                             // 0x00E8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultWorldRootPath;                              // 0x00F8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultChildPath;                                  // 0x0108(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 DefaultFontPath;                                   // 0x0118(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        MaxTextInput;                                      // 0x0128(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_12C[0x4];                                      // 0x012C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 ThDict;                                            // 0x0130(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PcPrefix;                                          // 0x0140(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 MobilePrefix;                                      // 0x0150(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BasePrefabItemName;                                // 0x0160(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PlatformReplacePath;                               // 0x0170(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PlatformSequenceReplacePath;                       // 0x0180(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PcDirectory;                                       // 0x0190(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PcSequenceDirectory;                               // 0x01A0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FSoftObjectPath                        PcSequenceTmpPath;                                 // 0x01B0(0x0020)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 PcSequencePostfix;                                 // 0x01D0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 MobileDirectory;                                   // 0x01E0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         MaxSequenceActorTriggerCollect;                    // 0x01F0(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         SequenceActorTriggerCollectInterval;               // 0x01F4(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              MaxDiscreteTextureSize;                            // 0x01F8(0x0008)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         DynamicAtlasFailAttemptSecs;                       // 0x0200(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        DynamicAtlasNum;                                   // 0x0204(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        MaxAttemptInsertTime;                              // 0x0208(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseNewSequenceBinding;                            // 0x020C(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_20D[0x3];                                      // 0x020D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUISettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUISettings")
+	}
+	static class ULGUISettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUISettings>();
+	}
+};
+DUMPER7_ASSERTS_ULGUISettings;
+
+// Class LGUI.LGUIEditorSettings
+// 0x0000 (0x0030 - 0x0030)
+class ULGUIEditorSettings final : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIEditorSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIEditorSettings")
+	}
+	static class ULGUIEditorSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIEditorSettings>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIEditorSettings;
+
+// Class LGUI.LGUISpriteData_BaseObject
+// 0x0000 (0x0030 - 0x0030)
+class ULGUISpriteData_BaseObject : public UObject
+{
+public:
+	class UTexture2D* GetAtlasTexture();
+	struct FLGUISpriteInfo GetSpriteInfo();
+
+	bool IsIndividual() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUISpriteData_BaseObject")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUISpriteData_BaseObject")
+	}
+	static class ULGUISpriteData_BaseObject* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUISpriteData_BaseObject>();
+	}
+};
+DUMPER7_ASSERTS_ULGUISpriteData_BaseObject;
+
+// Class LGUI.LGUISpriteData
+// 0x00B0 (0x00E0 - 0x0030)
+class ULGUISpriteData final : public ULGUISpriteData_BaseObject
+{
+public:
+	class UTexture2D*                             spriteTexture;                                     // 0x0030(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FLGUISpriteInfo                        spriteInfo;                                        // 0x0038(0x0090)(Edit, NativeAccessSpecifierPrivate)
+	class FName                                   packingTag;                                        // 0x00C8(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_D4[0x4];                                       // 0x00D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTexture2D*                             atlasTexture;                                      // 0x00D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class ULGUISpriteData* CreateLGUISpriteData(class UObject* Outer_0, class UTexture2D* inSpriteTexture, const struct FVector2D& inHorizontalBorder, const struct FVector2D& inVerticalBorder, class FName inPackingTag);
+
+	const class FName GetPackingTag() const;
+	class UTexture2D* GetSpriteTexture() const;
+	bool HavePackingTag() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUISpriteData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUISpriteData")
+	}
+	static class ULGUISpriteData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUISpriteData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUISpriteData;
+
+// Class LGUI.LGUISpriteData_BaseImporter
+// 0x0000 (0x0030 - 0x0030)
+class ULGUISpriteData_BaseImporter : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUISpriteData_BaseImporter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUISpriteData_BaseImporter")
+	}
+	static class ULGUISpriteData_BaseImporter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUISpriteData_BaseImporter>();
+	}
+};
+DUMPER7_ASSERTS_ULGUISpriteData_BaseImporter;
+
+// Class LGUI.LGUITextureData
+// 0x0098 (0x00C8 - 0x0030)
+class ULGUITextureData final : public UObject
+{
+public:
+	class UTexture2D*                             Texture;                                           // 0x0030(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FLGUISpriteInfo                        SpriteInfo;                                        // 0x0038(0x0090)(Edit, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUITextureData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUITextureData")
+	}
+	static class ULGUITextureData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUITextureData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUITextureData;
+
+// Class LGUI.LGUIVertsData
+// 0x0018 (0x0048 - 0x0030)
+class ULGUIVertsData final : public UObject
+{
+public:
+	TArray<struct FVector2D>                      Points;                                            // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	class UObject*                                SourceAsset;                                       // 0x0040(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+public:
+	const TArray<struct FVector2D> GetPoints() const;
+	TSoftObjectPtr<class UObject> GetSourceAsset() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIVertsData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIVertsData")
+	}
+	static class ULGUIVertsData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIVertsData>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIVertsData;
+
+// Class LGUI.LGUIWorldSpaceInteraction
+// 0x0010 (0x0280 - 0x0270)
+class ULGUIWorldSpaceInteraction final : public ULGUI_UIRaycaster
+{
+public:
+	float                                         clickThreshold;                                    // 0x0268(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          holdToDrag;                                        // 0x026C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         holdToDragTime;                                    // 0x0270(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUIWorldSpaceInteractionSource              interactionSource;                                 // 0x0274(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_275[0xB];                                      // 0x0275(0x000B)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetClickThreshold(float value);
+	void SetHoldToDrag(bool value);
+	void SetHoldToDragTime(float value);
+	void SetInteractionSource(ELGUIWorldSpaceInteractionSource value);
+
+	float GetClickThreshold() const;
+	bool GetHoldToDrag() const;
+	float GetHoldToDragTime() const;
+	ELGUIWorldSpaceInteractionSource GetInteractionSource() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIWorldSpaceInteraction")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIWorldSpaceInteraction")
+	}
+	static class ULGUIWorldSpaceInteraction* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIWorldSpaceInteraction>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIWorldSpaceInteraction;
+
+// Class LGUI.LGUIWorldSpaceInteractionForNoneUI
+// 0x0010 (0x0270 - 0x0260)
+class ULGUIWorldSpaceInteractionForNoneUI final : public ULGUI_WorldRaycaster
+{
+public:
+	float                                         clickThreshold;                                    // 0x0260(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          holdToDrag;                                        // 0x0264(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_265[0x3];                                      // 0x0265(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         holdToDragTime;                                    // 0x0268(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUIWorldSpaceInteractionSource              interactionSource;                                 // 0x026C(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetClickThreshold(float value);
+	void SetHoldToDrag(bool value);
+	void SetHoldToDragTime(float value);
+	void SetInteractionSource(ELGUIWorldSpaceInteractionSource value);
+
+	float GetClickThreshold() const;
+	bool GetHoldToDrag() const;
+	float GetHoldToDragTime() const;
+	ELGUIWorldSpaceInteractionSource GetInteractionSource() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIWorldSpaceInteractionForNoneUI")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIWorldSpaceInteractionForNoneUI")
+	}
+	static class ULGUIWorldSpaceInteractionForNoneUI* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIWorldSpaceInteractionForNoneUI>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIWorldSpaceInteractionForNoneUI;
+
+// Class LGUI.RootTextItemMapDataV2
+// 0x0100 (0x01C0 - 0x00C0)
+class URootTextItemMapDataV2 final : public UActorComponent
+{
+public:
+	TMap<uint32, TWeakObjectPtr<class AUITextActor>> TextActorMap;                                   // 0x00C0(0x0050)(Edit, EditConst, UObjectWrapper, NativeAccessSpecifierPublic)
+	TMap<uint32, TWeakObjectPtr<class AUITextActor>> DirtyTextActorMap;                              // 0x0110(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPublic)
+	TMap<uint32, uint32>                          TransitionTextIdMap;                               // 0x0160(0x0050)(Edit, EditConst, NativeAccessSpecifierPublic)
+	bool                                          bUnpackAllText;                                    // 0x01B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsPartOfNested;                                   // 0x01B1(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1B2[0xE];                                      // 0x01B2(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("RootTextItemMapDataV2")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"RootTextItemMapDataV2")
+	}
+	static class URootTextItemMapDataV2* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<URootTextItemMapDataV2>();
+	}
+};
+DUMPER7_ASSERTS_URootTextItemMapDataV2;
+
+// Class LGUI.SequencePlayContext
+// 0x0178 (0x01A8 - 0x0030)
+class USequencePlayContext final : public UObject
+{
+public:
+	struct FSequenceInfo                          PlayInfo;                                          // 0x0030(0x0038)(NativeAccessSpecifierPublic)
+	bool                                          bReverse;                                          // 0x0068(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bJumpToLastFrame;                                  // 0x0069(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsAsync;                                          // 0x006A(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_6B[0x5];                                       // 0x006B(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void()>                             OnLoaded;                                          // 0x0070(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPlay;                                            // 0x0098(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnFinish;                                          // 0x00C0(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPlayReverse;                                     // 0x00E8(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnStop;                                            // 0x0110(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPause;                                           // 0x0138(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnInterrupt;                                       // 0x0160(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_188[0x10];                                     // 0x0188(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class AUIBaseActor*>                   Roots;                                             // 0x0198(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+
+public:
+	void ExecutePlay();
+	void SetBatchRoots(const TArray<class AUIBaseActor*>& BatchRoots);
+	void TryStop();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SequencePlayContext")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SequencePlayContext")
+	}
+	static class USequencePlayContext* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USequencePlayContext>();
+	}
+};
+DUMPER7_ASSERTS_USequencePlayContext;
+
+// Class LGUI.SequencerManager
+// 0x0180 (0x01B0 - 0x0030)
+class USequencerManager final : public UObject
+{
+public:
+	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FLevelSequencerActor>           AllLvlSequencerActors;                             // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_48[0x138];                                     // 0x0048(0x0138)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class USequencePlayContext*>           BatchPlayContexts;                                 // 0x0180(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
+	class USequencePlayContext*                   TransientSyncParamContext;                         // 0x0190(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_198[0x18];                                     // 0x0198(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class ALevelSequenceActor* BatchPlaySequenceOnActors(class UObject* Context, const struct FSoftObjectPath& SequencePath, const TArray<class AUIBaseActor*>& BatchRoots, const struct FMovieSceneSequencePlaybackSettings& PlaySetting);
+	static class USequencePlayContext* GetBatchPlayContext(class UObject* Context);
+	static ESequenceLoadState GetSequenceLoadState(const class UObject* Context, const struct FSoftObjectPath& Path);
+	static void LoadSequenceAssetAsync(const class UObject* Context, const struct FSoftObjectPath& Path, const TDelegate<void(class ULevelSequence* Sequence)>& OnLoad);
+
+	void ClearInvalidBind(class ALevelSequenceActor* SeqActor);
+	void SetGlobalPlayRate(float NewPlayRate);
+
+	float GetGlobalPlayRate() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SequencerManager")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SequencerManager")
+	}
+	static class USequencerManager* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USequencerManager>();
+	}
+};
+DUMPER7_ASSERTS_USequencerManager;
+
+// Class LGUI.SpineRenderBufferCache
+// 0x01C0 (0x01F0 - 0x0030)
+class USpineRenderBufferCache final : public UObject
+{
+public:
+	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSpineRenderBuffer                     Buffers[0x2];                                      // 0x0038(0x00D8)(Edit, EditConst, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_1E8[0x8];                                      // 0x01E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SpineRenderBufferCache")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SpineRenderBufferCache")
+	}
+	static class USpineRenderBufferCache* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USpineRenderBufferCache>();
+	}
+};
+DUMPER7_ASSERTS_USpineRenderBufferCache;
+
 // Class LGUI.UIItem
 // 0x0350 (0x0570 - 0x0220)
 class UUIItem : public USceneComponent
 {
 public:
 	uint8                                         Pad_218[0xD8];                                     // 0x0218(0x00D8)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FUIWidget                              widget;                                            // 0x02F0(0x0054)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_344[0x1C];                                     // 0x0344(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bAllowInactiveParentTransformDeferral;             // 0x02F0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2F1[0x3];                                      // 0x02F1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FUIWidget                              widget;                                            // 0x02F4(0x0054)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_348[0x18];                                     // 0x0348(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<class UUIItem*>                        UIChildren;                                        // 0x0360(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
 	bool                                          inheritAlpha;                                      // 0x0370(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	bool                                          bInheritColor;                                     // 0x0371(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -1933,3071 +3279,6 @@ public:
 #pragma pack(pop)
 DUMPER7_ASSERTS_UUIBatchGeometryRenderable;
 
-// Class LGUI.UIEffectRenderable
-// 0x0000 (0x07C0 - 0x07C0)
-class UUIEffectRenderable final : public UUIBatchGeometryRenderable
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectRenderable")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectRenderable")
-	}
-	static class UUIEffectRenderable* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectRenderable>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectRenderable;
-
-// Class LGUI.LGUIEditorLevelDataStorageActor
-// 0x0000 (0x02B0 - 0x02B0)
-class ALGUIEditorLevelDataStorageActor final : public AActor
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIEditorLevelDataStorageActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIEditorLevelDataStorageActor")
-	}
-	static class ALGUIEditorLevelDataStorageActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ALGUIEditorLevelDataStorageActor>();
-	}
-};
-DUMPER7_ASSERTS_ALGUIEditorLevelDataStorageActor;
-
-// Class LGUI.LGUIEditorManagerObject
-// 0x0008 (0x0038 - 0x0030)
-class ULGUIEditorManagerObject final : public UObject
-{
-public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIEditorManagerObject")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIEditorManagerObject")
-	}
-	static class ULGUIEditorManagerObject* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIEditorManagerObject>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIEditorManagerObject;
-
-// Class LGUI.UIEffectTextAnimation_Property
-// 0x0000 (0x0030 - 0x0030)
-class UUIEffectTextAnimation_Property : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_Property")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_Property")
-	}
-	static class UUIEffectTextAnimation_Property* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_Property>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_Property;
-
-// Class LGUI.UIEffectTextAnimation_PropertyWithEase
-// 0x0020 (0x0050 - 0x0030)
-class UUIEffectTextAnimation_PropertyWithEase : public UUIEffectTextAnimation_Property
-{
-public:
-	ELTweenEase                                   easeType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCurveFloat*                            easeCurve;                                         // 0x0038(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_40[0x10];                                      // 0x0040(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetEaseCurve(class UCurveFloat* value);
-	void SetEaseType(ELTweenEase value);
-
-	class UCurveFloat* GetCurveFloat() const;
-	ELTweenEase GetEaseType() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_PropertyWithEase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PropertyWithEase")
-	}
-	static class UUIEffectTextAnimation_PropertyWithEase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_PropertyWithEase>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_PropertyWithEase;
-
-// Class LGUI.UIEffectTextAnimation_ScaleProperty
-// 0x0018 (0x0068 - 0x0050)
-class UUIEffectTextAnimation_ScaleProperty final : public UUIEffectTextAnimation_PropertyWithEase
-{
-public:
-	struct FVector                                scale;                                             // 0x0050(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FVector                                initialScale;                                      // 0x005C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	void SetScale(const struct FVector& value);
-
-	struct FVector GetScale() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_ScaleProperty")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_ScaleProperty")
-	}
-	static class UUIEffectTextAnimation_ScaleProperty* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_ScaleProperty>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_ScaleProperty;
-
-// Class LGUI.LGUIEventSystem
-// 0x0198 (0x0258 - 0x00C0)
-class ULGUIEventSystem final : public UActorComponent
-{
-public:
-	TMulticastInlineDelegate<void(bool bIsConnected, int32 PlatformUserId, int32 ControllerId)> OnConnectionChanged; // 0x00C0(0x0010)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D0[0x1];                                       // 0x00D0(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bRayEventEnable;                                   // 0x00D1(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          HighlightWhenMouseMoveOut;                         // 0x00D2(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D3[0x5];                                       // 0x00D3(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<int32, class ULGUIPointerEventData*>     pointerEventDataMap;                               // 0x00D8(0x0050)(Edit, EditConst, NativeAccessSpecifierPublic)
-	uint8                                         Pad_128[0x30];                                     // 0x0128(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(ENavigationComponentState State, class USceneComponent* CursorComponent, ELGUIPointerInputType InputType, bool bForceNavigation)> NavigationChangeDelegate; // 0x0158(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(ELGUINavigationDirection direction)> FindDefaultNavigationDelegate;               // 0x0180(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(ELGUINavigationDirection direction, class UUISelectableComponent* SelectableComponent)> TryFindNavigationDelegate; // 0x01A8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	ELGUIPointerInputType                         defaultInputType;                                  // 0x01D0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ELGUIEventFireType                            eventFireTypeForNavigation;                        // 0x01D1(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1D2[0x2];                                      // 0x01D2(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         navigateInputInterval;                             // 0x01D4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         navigateInputIntervalForFirstTime;                 // 0x01D8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1DC[0x4];                                      // 0x01DC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class USceneComponent*                        selectedComponent;                                 // 0x01E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class USceneComponent*                        navigationComponent;                               // 0x01E8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1F0[0x10];                                     // 0x01F0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class USceneComponent*                        preSelectedComponent;                              // 0x0200(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_208[0x28];                                     // 0x0208(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnScrollTriggeredDelegate;               // 0x0230(0x0028)(Edit, ZeroConstructor, EditConst, InstancedReference, NativeAccessSpecifierPublic)
-
-public:
-	static class ULGUIEventSystem* GetLGUIEventSystemInstance(class UObject* WorldContextObject);
-
-	void ClearEvent();
-	class ULGUIBaseInputModule* GetCurrentInputModule();
-	class USceneComponent* GetCurrentSelectedComponent();
-	void InputNavigationBegin();
-	void InputNavigationDown();
-	void InputNavigationEnd();
-	void InputNavigationLeft();
-	void InputNavigationNext();
-	void InputNavigationPrev();
-	void InputNavigationRight();
-	void InputNavigationUp();
-	void InputScroll(const float& inAxisValue);
-	void InputTrigger(bool inTriggerPress, EMouseButtonType inMouseButtonType);
-	bool IsRaycastEnable();
-	class USceneComponent* Navigate(ELGUINavigationDirection direction, class UUISelectableComponent* Selectable);
-	struct FLGUIDelegateHandleWrapper RegisterGlobalListener(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterHitEvent(const TDelegate<void(bool isHit, const struct FHitResult& hitResult, class USceneComponent* hitComponent)>& InDelegate);
-	void RegisterPointerEnterExitEvent(const TDelegate<void(bool bEnter)>& PointerEnterExitDelegate);
-	void SetRaycastEnable(bool enable, bool clearEvent);
-	void SetSelectComponent(class USceneComponent* InSelectComp, class ULGUIBaseEventData* eventData, ELGUIEventFireType eventFireType);
-	void SetSelectComponentWithDefault(class USceneComponent* InSelectComp);
-	void UnregisterGlobalListener(const struct FLGUIDelegateHandleWrapper& InHandle);
-	void UnregisterHitEvent(const struct FLGUIDelegateHandleWrapper& InHandle);
-	void UnRegisterPointerEnterExitEvent();
-
-	bool IsNavigationActive() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIEventSystem")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIEventSystem")
-	}
-	static class ULGUIEventSystem* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIEventSystem>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIEventSystem;
-
-// Class LGUI.LGUIEventSystemActor
-// 0x0008 (0x02B8 - 0x02B0)
-class ALGUIEventSystemActor : public AActor
-{
-public:
-	class ULGUIEventSystem*                       EventSystem;                                       // 0x02B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	void PreDestroy();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIEventSystemActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIEventSystemActor")
-	}
-	static class ALGUIEventSystemActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ALGUIEventSystemActor>();
-	}
-};
-DUMPER7_ASSERTS_ALGUIEventSystemActor;
-
-// Class LGUI.UIEffectTextAnimation
-// 0x0048 (0x0128 - 0x00E0)
-class UUIEffectTextAnimation final : public UUIGeometryModifierBase
-{
-public:
-	class UUIEffectTextAnimation_Selector*        selector;                                          // 0x00E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, Protected, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class UUIEffectTextAnimation_Property*> properties;                                       // 0x00E8(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	class UUIItem*                                textTargetObject;                                  // 0x00F8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_100[0x28];                                     // 0x0100(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetProperties(const TArray<class UUIEffectTextAnimation_Property*>& value);
-	void SetProperty(int32 index, class UUIEffectTextAnimation_Property* value);
-	void SetSelector(class UUIEffectTextAnimation_Selector* value);
-	void SetSelectorOffset(float value);
-
-	const TArray<class UUIEffectTextAnimation_Property*> GetProperties() const;
-	class UUIEffectTextAnimation_Property* GetProperty(int32 index) const;
-	class UUIEffectTextAnimation_Selector* GetSelector() const;
-	float GetSelectorOffset() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation")
-	}
-	static class UUIEffectTextAnimation* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation;
-
-// Class LGUI.LGUIMobileFontAtlasTextureSizeWhiteList
-// 0x0050 (0x0088 - 0x0038)
-class ULGUIMobileFontAtlasTextureSizeWhiteList final : public UDataAsset
-{
-public:
-	TSet<class FString>                           CustomDevice;                                      // 0x0038(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIMobileFontAtlasTextureSizeWhiteList")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIMobileFontAtlasTextureSizeWhiteList")
-	}
-	static class ULGUIMobileFontAtlasTextureSizeWhiteList* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIMobileFontAtlasTextureSizeWhiteList>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIMobileFontAtlasTextureSizeWhiteList;
-
-// Class LGUI.LGUIFontData_BaseObject
-// 0x0050 (0x0080 - 0x0030)
-class ULGUIFontData_BaseObject : public UObject
-{
-public:
-	uint8                                         Pad_30[0x50];                                      // 0x0030(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIFontData_BaseObject")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIFontData_BaseObject")
-	}
-	static class ULGUIFontData_BaseObject* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIFontData_BaseObject>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIFontData_BaseObject;
-
-// Class LGUI.UIGeometryModifierWithRenderableBase
-// 0x0020 (0x0100 - 0x00E0)
-class UUIGeometryModifierWithRenderableBase : public UUIGeometryModifierBase
-{
-public:
-	bool                                          bUseCustomMaterial;                                // 0x00E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_E1[0x7];                                       // 0x00E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UMaterialInterface*                     customMaterial;                                    // 0x00E8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUIEffectRenderable*                    effectRenderable;                                  // 0x00F0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetCustomMaterial(class UMaterialInterface* newMaterial);
-	void SetUseCustomMaterial(bool newValue);
-
-	class UMaterialInterface* GetCustomMaterial() const;
-	bool GetUseCustomMaterial() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIGeometryModifierWithRenderableBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIGeometryModifierWithRenderableBase")
-	}
-	static class UUIGeometryModifierWithRenderableBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIGeometryModifierWithRenderableBase>();
-	}
-};
-DUMPER7_ASSERTS_UUIGeometryModifierWithRenderableBase;
-
-// Class LGUI.UIEffectOutline
-// 0x0010 (0x0110 - 0x0100)
-class UUIEffectOutline final : public UUIGeometryModifierWithRenderableBase
-{
-public:
-	struct FColor                                 outlineColor;                                      // 0x0100(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              outlineSize;                                       // 0x0104(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          multiplySourceAlpha;                               // 0x010C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          use8Direction;                                     // 0x010D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_10E[0x2];                                      // 0x010E(0x0002)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetOutlineColor(const struct FColor& newColor);
-	void SetOutlineSize(const struct FVector2D& newSize);
-	void SetUse8Direction(bool newValue);
-
-	struct FColor GetOutlineColor() const;
-	struct FVector2D GetOutlineSize() const;
-	bool GetUse8Direction() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectOutline")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectOutline")
-	}
-	static class UUIEffectOutline* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectOutline>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectOutline;
-
-// Class LGUI.LGUIFontData
-// 0x0478 (0x04F8 - 0x0080)
-class ULGUIFontData final : public ULGUIFontData_BaseObject
-{
-public:
-	uint8                                         Pad_80[0x4];                                       // 0x0080(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	ECulture                                      CurrentMainCulture;                                // 0x0084(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	ELGUIDynamicFontDataType                      fontType;                                          // 0x0085(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_86[0x2];                                       // 0x0086(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 fontFilePath;                                      // 0x0088(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          useRelativeFilePath;                               // 0x0098(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          useExternalFileOrEmbedInToUAsset;                  // 0x0099(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_9A[0x6];                                       // 0x009A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	class UFontFace*                              unrealFont;                                        // 0x00A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         fontFace;                                          // 0x00A8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         fixedVerticalOffset;                               // 0x00AC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         italicAngle;                                       // 0x00B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         boldRatio;                                         // 0x00B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         boldDrawNum;                                       // 0x00B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class FName                                   packingTag;                                        // 0x00BC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UTexture2D*                             texture;                                           // 0x00C8(0x0008)(Edit, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	ELGUIAtlasTextureSizeType                     initialSize;                                       // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_D1[0x7];                                       // 0x00D1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FLGUISubFontData>               SubFonts;                                          // 0x00D8(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	class UDataAsset*                             ThConfig;                                          // 0x00E8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UDataTable*                             ThDict;                                            // 0x00F0(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UDataTable*                             CachedThDict;                                      // 0x00F8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class ULGUIMobileFontAtlasTextureSizeWhiteList* MobileFontAtlasTextureSizeWhiteList;             // 0x0100(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_108[0x8];                                      // 0x0108(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<TWeakObjectPtr<class UUIText>>         renderTextArray;                                   // 0x0110(0x0010)(Edit, ExportObject, ZeroConstructor, Transient, EditConst, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
-	TArray<uint8>                                 fontBinaryArray;                                   // 0x0120(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<uint8>                                 tempFontBinaryArray;                               // 0x0130(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_140[0x3B8];                                    // 0x0140(0x03B8)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static EUILanguageType GetCurrentLanguageType();
-	static class ULGUIFontData* GetDefaultFont();
-	static TArray<class ULGUIFontData*> GetFonts();
-	static void RebuildAllFontText();
-	static void SetAllFontCurrentCulture(ECulture newCulture);
-
-	int32 GetCharMapSize();
-	class FString GetFontPath();
-	class UTexture2D* GetFontTexture();
-	int32 GetFreeRectNum();
-	int32 GetTobeClearNum();
-	int32 GetUsedRectNum();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIFontData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIFontData")
-	}
-	static class ULGUIFontData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIFontData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIFontData;
-
-// Class LGUI.LGUIGridAnimationInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIGridAnimationInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIGridAnimationInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIGridAnimationInterface")
-	}
-	static class ILGUIGridAnimationInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIGridAnimationInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIGridAnimationInterface;
-
-// Class LGUI.UIEffectTextAnimation_RotationProperty
-// 0x0010 (0x0060 - 0x0050)
-class UUIEffectTextAnimation_RotationProperty final : public UUIEffectTextAnimation_PropertyWithEase
-{
-public:
-	struct FRotator                               rotator;                                           // 0x0050(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetRotator(const struct FRotator& value);
-
-	struct FRotator GetRotator() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_RotationProperty")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_RotationProperty")
-	}
-	static class UUIEffectTextAnimation_RotationProperty* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_RotationProperty>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_RotationProperty;
-
-// Class LGUI.LGUIImageSequencePlayer
-// 0x0020 (0x00E0 - 0x00C0)
-class ULGUIImageSequencePlayer : public UActorComponent
-{
-public:
-	float                                         fps;                                               // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          loop;                                              // 0x00C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          playOnStart;                                       // 0x00C5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C6[0x1A];                                      // 0x00C6(0x001A)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void Pause();
-	void Play();
-	void SeekFrame(int32 frameNumber);
-	void SeekTime(float time);
-	void SetFps(float value);
-	void SetLoop(bool value);
-	void Stop();
-
-	float GetDuration() const;
-	float GetFps() const;
-	bool GetIsPlaying() const;
-	bool GetLoop() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIImageSequencePlayer")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIImageSequencePlayer")
-	}
-	static class ULGUIImageSequencePlayer* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIImageSequencePlayer>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIImageSequencePlayer;
-
-// Class LGUI.LGUILangTextureData
-// 0x0018 (0x0048 - 0x0030)
-class ULGUILangTextureData final : public UObject
-{
-public:
-	EUILanguageType                               DefaultLanguage;                                   // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FLangTextureInfo>               LangTextureList;                                   // 0x0038(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUILangTextureData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUILangTextureData")
-	}
-	static class ULGUILangTextureData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUILangTextureData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUILangTextureData;
-
-// Class LGUI.UIEffectTextAnimation_PropertyWithWave
-// 0x0028 (0x0058 - 0x0030)
-class UUIEffectTextAnimation_PropertyWithWave : public UUIEffectTextAnimation_Property
-{
-public:
-	float                                         frequency;                                         // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         speed;                                             // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          flipDirection;                                     // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_39[0xF];                                       // 0x0039(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUIItem*                                targetObject;                                      // 0x0048(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_50[0x8];                                       // 0x0050(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetFrequency(float value);
-
-	float GetFrequency() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_PropertyWithWave")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PropertyWithWave")
-	}
-	static class UUIEffectTextAnimation_PropertyWithWave* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_PropertyWithWave>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_PropertyWithWave;
-
-// Class LGUI.UIEffectTextAnimation_ScaleWaveProperty
-// 0x0010 (0x0068 - 0x0058)
-class UUIEffectTextAnimation_ScaleWaveProperty final : public UUIEffectTextAnimation_PropertyWithWave
-{
-public:
-	struct FVector                                scale;                                             // 0x0058(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetScale(const struct FVector& value);
-
-	struct FVector GetScale() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_ScaleWaveProperty")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_ScaleWaveProperty")
-	}
-	static class UUIEffectTextAnimation_ScaleWaveProperty* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_ScaleWaveProperty>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_ScaleWaveProperty;
-
-// Class LGUI.LGUIManagerActor
-// 0x03B0 (0x0660 - 0x02B0)
-class alignas(0x10) ALGUIManagerActor final : public AActor
-{
-public:
-	uint8                                         Pad_2B0[0x68];                                     // 0x02B0(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<TWeakObjectPtr<class UUIItem>>         AllUIItem;                                         // 0x0318(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TArray<class ULGUICanvas*>                    AllCanvas;                                         // 0x0328(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	TArray<class ULGUICanvas*>                    PostTickCanvas;                                    // 0x0338(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	TArray<class ULGUIBaseRaycaster*>             raycasterArray;                                    // 0x0348(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	class ULGUIBaseInputModule*                   currentInputModule;                                // 0x0358(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class UUISelectableComponent*>         allSelectableArray;                                // 0x0360(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	class USequencerManager*                      SequencerManager;                                  // 0x0370(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUISpineManager*                        UISpineManager;                                    // 0x0378(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUIDynmaicTextureAtlasMgr*              DynmaicTextureAtlasMgr;                            // 0x0380(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUIDynamicSpriteAtlasMgr*               DynamicSpriteAtlasMgr;                             // 0x0388(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<TWeakObjectPtr<class UUIItem>>         AllRaycastTarget;                                  // 0x0390(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TArray<TWeakObjectPtr<class ULGUIBehaviour>>  LGUIBehavioursForUpdate;                           // 0x03A0(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TArray<TWeakObjectPtr<class ULGUIBehaviour>>  LGUIBehavioursUpdateAfterGeometryUp;               // 0x03B0(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TArray<class UUINiagara*>                     allUINiagara;                                      // 0x03C0(0x0010)(Edit, ExportObject, ZeroConstructor, EditConst, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class ULGUICanvas>             ScreenRootPtr;                                     // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3D8[0x88];                                     // 0x03D8(0x0088)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FLGUIBehaviourArrayContainer>   LGUIBehaviours_PrefabSystemProcessing;             // 0x0460(0x0010)(Edit, ZeroConstructor, EditConst, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_470[0x4];                                      // 0x0470(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIItem>                 DebugRootLayer;                                    // 0x0474(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_47C[0x5C];                                     // 0x047C(0x005C)(Fixing Size After Last Property [ Dumper-7 ])
-	TSet<class UUIItem*>                          DirtyHierarchyRootSet;                             // 0x04D8(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TArray<class UUILayoutBase*>                  AutoLayoutRebuildList_ParentFirst;                 // 0x0528(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TArray<class UUILayoutBase*>                  AutoLayoutRebuildList_ChildrenFirst;               // 0x0538(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TSet<class UUILayoutBase*>                    AutoLayoutPostRebuildList;                         // 0x0548(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TSet<class UUILayoutBase*>                    AutoLayoutPostHasRebuildThisFrame;                 // 0x0598(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_5E8[0x18];                                     // 0x05E8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class ULGUICanvas*>                    InternalHierarchyDirtyCanvases;                    // 0x0600(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TSet<class ULGUICanvas*>                      DirtyRootCanvasSet;                                // 0x0610(0x0050)(ExportObject, Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-
-public:
-	static void ForceClearBatchDestroyUIBaseActors();
-	static class UUIDynamicSpriteAtlasMgr* GetDynamicSpriteAtlasMgr(class UObject* WorldContextObject);
-	static int32 GetGlobalUiBlurIndex(class UObject* WorldContextObject);
-	static class USequencerManager* GetSequencerManager(const class UObject* WorldContext);
-	static class UUISpineManager* GetUISpineManager(const class UObject* WorldContext);
-	static void SetDebugRootLayer(class UObject* WorldContextObj, class UUIItem* LayerItem);
-	static void SetGlobalPlayRate(const class UObject* WorldContext, float PlayRate);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIManagerActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIManagerActor")
-	}
-	static class ALGUIManagerActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ALGUIManagerActor>();
-	}
-};
-DUMPER7_ASSERTS_ALGUIManagerActor;
-
-// Class LGUI.LGUIMeshComponent
-// 0x0060 (0x0630 - 0x05D0)
-class ULGUIMeshComponent : public UMeshComponent
-{
-public:
-	uint8                                         Pad_5C8[0x68];                                     // 0x05C8(0x0068)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIMeshComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIMeshComponent")
-	}
-	static class ULGUIMeshComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIMeshComponent>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIMeshComponent;
-
-// Class LGUI.LGUINiagaraComponent
-// 0x0020 (0x07D0 - 0x07B0)
-class ULGUINiagaraComponent final : public UNiagaraComponent
-{
-public:
-	bool                                          IsUIDrawCallVisible;                               // 0x07A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          IsSupportWorldSpace;                               // 0x07A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_7AA[0x26];                                     // 0x07AA(0x0026)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUINiagaraComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUINiagaraComponent")
-	}
-	static class ULGUINiagaraComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUINiagaraComponent>();
-	}
-};
-DUMPER7_ASSERTS_ULGUINiagaraComponent;
-
-// Class LGUI.LGUIPlayTween
-// 0x0090 (0x00C0 - 0x0030)
-class ULGUIPlayTween : public UObject
-{
-public:
-	ELTweenLoop                                   loopType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_31[0x3];                                       // 0x0031(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         loopCount;                                         // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELTweenEase                                   easeType;                                          // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCurveFloat*                            easeCurve;                                         // 0x0040(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         duration;                                          // 0x0048(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         startDelay;                                        // 0x004C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         speed;                                             // 0x0050(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_54[0x4];                                       // 0x0054(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     onStart;                                           // 0x0058(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateProgress;                                  // 0x0070(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onComplete;                                        // 0x0088(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	class ULTweener*                              tweener;                                           // 0x00A0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_A8[0x18];                                      // 0x00A8(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void Pause();
-	struct FLGUIDelegateHandleWrapper RegisterOnComplete(const TDelegate<void()>& InDelegate);
-	void Resume();
-	void Start();
-	void Stop();
-	void UnregisterOnComplete(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-
-	class ULTweener* GetTweener() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween")
-	}
-	static class ULGUIPlayTween* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween;
-
-// Class LGUI.LGUIPlayTween_Float
-// 0x0020 (0x00E0 - 0x00C0)
-class ULGUIPlayTween_Float final : public ULGUIPlayTween
-{
-public:
-	float                                         from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Float")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Float")
-	}
-	static class ULGUIPlayTween_Float* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Float>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Float;
-
-// Class LGUI.UIExtendToggleTransitionBase
-// 0x0058 (0x0158 - 0x0100)
-class UUIExtendToggleTransitionBase : public ULGUIBehaviour
-{
-public:
-	struct FUIWidget                              UnCkeckUnHoverWidget;                              // 0x0100(0x0054)(NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_154[0x4];                                      // 0x0154(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIExtendToggleTransitionBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIExtendToggleTransitionBase")
-	}
-	static class UUIExtendToggleTransitionBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIExtendToggleTransitionBase>();
-	}
-};
-DUMPER7_ASSERTS_UUIExtendToggleTransitionBase;
-
-// Class LGUI.LGUIPlayTween_Color
-// 0x0020 (0x00E0 - 0x00C0)
-class ULGUIPlayTween_Color final : public ULGUIPlayTween
-{
-public:
-	struct FColor                                 from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Color")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Color")
-	}
-	static class ULGUIPlayTween_Color* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Color>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Color;
-
-// Class LGUI.LGUIPlayTween_Int
-// 0x0020 (0x00E0 - 0x00C0)
-class ULGUIPlayTween_Int final : public ULGUIPlayTween
-{
-public:
-	int32                                         from;                                              // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         to;                                                // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00C8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Int")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Int")
-	}
-	static class ULGUIPlayTween_Int* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Int>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Int;
-
-// Class LGUI.LGUIPlayTween_LinearColor
-// 0x0038 (0x00F8 - 0x00C0)
-class ULGUIPlayTween_LinearColor final : public ULGUIPlayTween
-{
-public:
-	struct FLinearColor                           from;                                              // 0x00C0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLinearColor                           to;                                                // 0x00D0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_LinearColor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_LinearColor")
-	}
-	static class ULGUIPlayTween_LinearColor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_LinearColor>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_LinearColor;
-
-// Class LGUI.LGUIPlayTween_Quaternion
-// 0x0040 (0x0100 - 0x00C0)
-class ULGUIPlayTween_Quaternion final : public ULGUIPlayTween
-{
-public:
-	struct FQuat                                  from;                                              // 0x00C0(0x0010)(Edit, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FQuat                                  to;                                                // 0x00D0(0x0010)(Edit, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Quaternion")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Quaternion")
-	}
-	static class ULGUIPlayTween_Quaternion* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Quaternion>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Quaternion;
-
-// Class LGUI.LGUIPlayTween_Rotator
-// 0x0030 (0x00F0 - 0x00C0)
-class ULGUIPlayTween_Rotator final : public ULGUIPlayTween
-{
-public:
-	struct FRotator                               from;                                              // 0x00C0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FRotator                               to;                                                // 0x00CC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Rotator")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Rotator")
-	}
-	static class ULGUIPlayTween_Rotator* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Rotator>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Rotator;
-
-// Class LGUI.LGUIPlayTween_Vector2
-// 0x0028 (0x00E8 - 0x00C0)
-class ULGUIPlayTween_Vector2 final : public ULGUIPlayTween
-{
-public:
-	struct FVector2D                              from;                                              // 0x00C0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              to;                                                // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Vector2")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector2")
-	}
-	static class ULGUIPlayTween_Vector2* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Vector2>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Vector2;
-
-// Class LGUI.UIEventTriggerComponent
-// 0x02C8 (0x0388 - 0x00C0)
-class UUIEventTriggerComponent final : public UActorComponent
-{
-public:
-	uint8                                         Pad_C0[0x38];                                      // 0x00C0(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          AllowEventBubbleUp;                                // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnPointerEnter;                                    // 0x0100(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerExit;                                     // 0x0118(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDown;                                     // 0x0130(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerUp;                                       // 0x0148(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerCancel;                                   // 0x0160(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerClick;                                    // 0x0178(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerBeginDrag;                                // 0x0190(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDrag;                                     // 0x01A8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerEndDrag;                                  // 0x01C0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDragEnter;                                // 0x01D8(0x0018)(Deprecated, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDragExit;                                 // 0x01F0(0x0018)(Deprecated, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDragDrop;                                 // 0x0208(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerScroll;                                   // 0x0220(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerSelect;                                   // 0x0238(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     OnPointerDeselect;                                 // 0x0250(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_268[0x120];                                    // 0x0268(0x0120)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerBeginDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerClick(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDeselect(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDown(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragDrop(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragEnter(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragExit(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerEndDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerEnter(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerExit(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerScroll(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerSelect(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
-	struct FLGUIDelegateHandleWrapper RegisterOnPointerUp(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
-	void UnregisterOnPointerBeginDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerClick(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDeselect(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDown(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDragDrop(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDragEnter(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerDragExit(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerEndDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerEnter(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerExit(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerScroll(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerSelect(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-	void UnregisterOnPointerUp(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEventTriggerComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEventTriggerComponent")
-	}
-	static class UUIEventTriggerComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEventTriggerComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUIEventTriggerComponent;
-
-// Class LGUI.LGUIPlayTween_Vector3
-// 0x0030 (0x00F0 - 0x00C0)
-class ULGUIPlayTween_Vector3 final : public ULGUIPlayTween
-{
-public:
-	struct FVector                                from;                                              // 0x00C0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector                                to;                                                // 0x00CC(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Vector3")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector3")
-	}
-	static class ULGUIPlayTween_Vector3* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Vector3>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Vector3;
-
-// Class LGUI.LGUIPlayTween_Vector4
-// 0x0040 (0x0100 - 0x00C0)
-class ULGUIPlayTween_Vector4 final : public ULGUIPlayTween
-{
-public:
-	struct FVector4                               from;                                              // 0x00C0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector4                               to;                                                // 0x00D0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onUpdateValue;                                     // 0x00E0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTween_Vector4")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTween_Vector4")
-	}
-	static class ULGUIPlayTween_Vector4* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTween_Vector4>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTween_Vector4;
-
-// Class LGUI.UIForcesCursor
-// 0x00F0 (0x0310 - 0x0220)
-class UUIForcesCursor final : public USceneComponent
-{
-public:
-	bool                                          IsOrthographic;                                    // 0x0218(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_219[0x3];                                      // 0x0219(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         ScreenSizeX;                                       // 0x021C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ScreenSizeY;                                       // 0x0220(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FRotator                               RotatorInfo;                                       // 0x0224(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	struct FVector                                MoveVector;                                        // 0x0230(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                OriginPos;                                         // 0x023C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         FrameStepping;                                     // 0x0248(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxAngleX;                                         // 0x024C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxAngleY;                                         // 0x0250(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MouseX;                                            // 0x0254(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MouseY;                                            // 0x0258(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                OffsetVector;                                      // 0x025C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                AroundPoint;                                       // 0x0268(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GamepadRightX;                                     // 0x0274(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GamepadRightY;                                     // 0x0278(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Tilt;                                              // 0x027C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Gravity;                                           // 0x0288(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                RotationRate;                                      // 0x0294(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Acceleration;                                      // 0x02A0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2AC[0x64];                                     // 0x02AC(0x0064)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIForcesCursor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIForcesCursor")
-	}
-	static class UUIForcesCursor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIForcesCursor>();
-	}
-};
-DUMPER7_ASSERTS_UUIForcesCursor;
-
-// Class LGUI.LGUIPlayTweenComponent
-// 0x0020 (0x00E0 - 0x00C0)
-class ULGUIPlayTweenComponent final : public UActorComponent
-{
-public:
-	bool                                          playOnStart;                                       // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULGUIPlayTween*                         playTween;                                         // 0x00C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, Protected, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          activeOptimized;                                   // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_D1[0x3];                                       // 0x00D1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UPlayTweenActiveOpt>     ControllerComp;                                    // 0x00D4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_DC[0x4];                                       // 0x00DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void Pause();
-	void Play();
-	void Resume();
-	void Stop();
-
-	class ULGUIPlayTween* GetPlayTween() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTweenComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTweenComponent")
-	}
-	static class ULGUIPlayTweenComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTweenComponent>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTweenComponent;
-
-// Class LGUI.PlayTweenActiveOpt
-// 0x0008 (0x0108 - 0x0100)
-class UPlayTweenActiveOpt final : public ULGUIBehaviour
-{
-public:
-	class ULGUIPlayTweenComponent*                PlayTweenComponent;                                // 0x0100(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PlayTweenActiveOpt")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PlayTweenActiveOpt")
-	}
-	static class UPlayTweenActiveOpt* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UPlayTweenActiveOpt>();
-	}
-};
-DUMPER7_ASSERTS_UPlayTweenActiveOpt;
-
-// Class LGUI.UIExtendToggleGroup
-// 0x0048 (0x0108 - 0x00C0)
-class UUIExtendToggleGroup final : public UActorComponent
-{
-public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(class UUIExtendToggle* Toggle)> OnToggleGroupActivationChanged;    // 0x00C8(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	bool                                          bGroupToggleOnSelect;                              // 0x00D8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D9[0xF];                                       // 0x00D9(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<TWeakObjectPtr<class UUIExtendToggle>> ToggleCollection;                                  // 0x00E8(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	bool                                          bAllowNoneSelect;                                  // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bEnable;                                           // 0x00F9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_FA[0xE];                                       // 0x00FA(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static void BindOnExtendToggleGroupActive(const TDelegate<void(class UUIExtendToggleGroup* ExtendToggleGroup, bool bCreate)>& Delegate);
-	static void UnBindOnExtendToggleGroupActive();
-
-	bool GetAllowNoneSelect();
-	void SetAllowNoneSelect(bool bAllowNoneSelection);
-	void SetGroupEnable(bool bInEnable);
-
-	class UUIExtendToggle* GetCurSelection() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIExtendToggleGroup")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIExtendToggleGroup")
-	}
-	static class UUIExtendToggleGroup* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIExtendToggleGroup>();
-	}
-};
-DUMPER7_ASSERTS_UUIExtendToggleGroup;
-
-// Class LGUI.LGUIPlayTweenSequenceComponent
-// 0x0038 (0x00F8 - 0x00C0)
-class ULGUIPlayTweenSequenceComponent final : public UActorComponent
-{
-public:
-	bool                                          playOnStart;                                       // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C1[0x7];                                       // 0x00C1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class ULGUIPlayTween*>                 playTweenArray;                                    // 0x00C8(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	struct FLGUIDrawableEvent                     onComplete;                                        // 0x00D8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void Play();
-	void Stop();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPlayTweenSequenceComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPlayTweenSequenceComponent")
-	}
-	static class ULGUIPlayTweenSequenceComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPlayTweenSequenceComponent>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPlayTweenSequenceComponent;
-
-// Class LGUI.LGUIPointerClickInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerClickInterface final
-{
-public:
-	bool OnPointerClick(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerClickInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerClickInterface")
-	}
-	static class ILGUIPointerClickInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerClickInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerClickInterface;
-
-// Class LGUI.UIBaseActor
-// 0x0140 (0x03F0 - 0x02B0)
-class AUIBaseActor : public AActor
-{
-public:
-	uint8                                         Pad_2B0[0x8];                                      // 0x02B0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<struct FSoftObjectPath, class ALevelSequenceActor*> CurBindingSeqActors;                    // 0x02B8(0x0050)(Transient, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& sequenceName, const class FString& eventName)> OnSequencePlayEvent; // 0x0308(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	FMulticastSparseDelegateProperty_             OnPreDestroyed;                                    // 0x0330(0x0001)(InstancedReference, BlueprintAssignable, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_331[0x3];                                      // 0x0331(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGuid                                  LGUIGuid;                                          // 0x0334(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_344[0x4];                                      // 0x0344(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<struct FSoftObjectPath, class USequencePlayContext*> AllSequencePlayContexts;               // 0x0348(0x0050)(Transient, NativeAccessSpecifierPrivate)
-	TMap<class FString, class USequencePlayContext*> PlayContextsByKey;                              // 0x0398(0x0050)(Transient, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3E8[0x8];                                      // 0x03E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ActivateAllChildrenInteraction();
-	void CleanIdleAnimSeqActorCache();
-	void ClearAllSequence();
-	ESequenceLoadState GetLoadStateOfSequenceByKey(const class FString& Key);
-	struct FSequenceInfo GetSeqInfoByKey(const class FString& Key);
-	class USequencePlayContext* GetSequencePlayContextOfKey(const class FString& Key);
-	class ALevelSequenceActor* GetSequencePlayerByKey(const class FString& Name_0);
-	void LoadSequenceAssetAsyncByKey(const class FString& Key, const TDelegate<void(class ULevelSequence* Sequence)>& OnLoaded);
-	void PauseSequenceByKey(const class FString& Name_0);
-	void PlayLevelSequenceByKey(const class FString& Name_0);
-	void ReplaySequenceByKey(const class FString& Name_0);
-	void ResumeSequenceByKey(const class FString& Name_0);
-	void SequenceJumpToEnd(const struct FSoftObjectPath& SoftPath);
-	void SequenceJumpToSecondByKey(const class FString& Name_0, const struct FFrameTime& Time);
-	void SequencePlayReverseByKey(const class FString& Name_0);
-	void StopSequenceByKey(const class FString& Name_0);
-
-	void ExecuteSequencePlayEvent(const class FString& sequenceName, const class FString& eventName) const;
-	class UUIItem* GetUIItem() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIBaseActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIBaseActor")
-	}
-	static class AUIBaseActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIBaseActor>();
-	}
-};
-DUMPER7_ASSERTS_AUIBaseActor;
-
-// Class LGUI.UIContainerActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUIContainerActor : public AUIBaseActor
-{
-public:
-	class UUIItem*                                UIItem;                                            // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIContainerActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIContainerActor")
-	}
-	static class AUIContainerActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIContainerActor>();
-	}
-};
-DUMPER7_ASSERTS_AUIContainerActor;
-
-// Class LGUI.UIEventBlocker
-// 0x0010 (0x0408 - 0x03F8)
-class AUIEventBlocker final : public AUIContainerActor
-{
-public:
-	uint8                                         Pad_3F8[0x10];                                     // 0x03F8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEventBlocker")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEventBlocker")
-	}
-	static class AUIEventBlocker* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIEventBlocker>();
-	}
-};
-DUMPER7_ASSERTS_AUIEventBlocker;
-
-// Class LGUI.LGUIPointerDownUpInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerDownUpInterface final
-{
-public:
-	bool OnPointerDown(class ULGUIPointerEventData* eventData);
-	bool OnPointerUp(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerDownUpInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerDownUpInterface")
-	}
-	static class ILGUIPointerDownUpInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerDownUpInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerDownUpInterface;
-
-// Class LGUI.LGUIPointerDragDropInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerDragDropInterface final
-{
-public:
-	bool OnPointerDragDrop(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerDragDropInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerDragDropInterface")
-	}
-	static class ILGUIPointerDragDropInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerDragDropInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerDragDropInterface;
-
-// Class LGUI.UIFlyoutMenu
-// 0x0038 (0x00F8 - 0x00C0)
-class UUIFlyoutMenu final : public UActorComponent
-{
-public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class AUIBaseActor*                           _RootUIActor;                                      // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class AUIBaseActor*                           _SrcItemActor;                                     // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class UUIFlyoutMenuItem*>              _CreatedItemArray;                                 // 0x00D8(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_E8[0x10];                                      // 0x00E8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UUIFlyoutMenu* CreateFlyoutMenuFromArray(const TArray<class FString>& InItemNameArray, const TDelegate<void(int32 InSelectIndex, const class FString& InSelectItem)>& InCallback, class AUIBaseActor* InParentActor, int32 InWidth, EFlyoutMenuVerticalPosition InVerticalPosition, EFlyoutMenuHorizontalAlignment InHorizontalAlign);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIFlyoutMenu")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIFlyoutMenu")
-	}
-	static class UUIFlyoutMenu* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIFlyoutMenu>();
-	}
-};
-DUMPER7_ASSERTS_UUIFlyoutMenu;
-
-// Class LGUI.LGUIPointerDragEnterExitInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerDragEnterExitInterface final
-{
-public:
-	bool OnPointerDragEnter(class ULGUIPointerEventData* eventData);
-	bool OnPointerDragExit(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerDragEnterExitInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerDragEnterExitInterface")
-	}
-	static class ILGUIPointerDragEnterExitInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerDragEnterExitInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerDragEnterExitInterface;
-
-// Class LGUI.LGUIPointerDragInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerDragInterface final
-{
-public:
-	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
-	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
-	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerDragInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerDragInterface")
-	}
-	static class ILGUIPointerDragInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerDragInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerDragInterface;
-
-// Class LGUI.UIInteractionGroup
-// 0x0010 (0x00D0 - 0x00C0)
-class UUIInteractionGroup final : public UActorComponent
-{
-public:
-	bool                                          bInteractable;                                     // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIgnoreParentGroup;                                // 0x00C1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bGroupEnabled;                                     // 0x00C2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C3[0x5];                                       // 0x00C3(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUIItem*                                CacheUIItem;                                       // 0x00C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	void SetIgnoreParentGroup(bool value);
-	void SetInteractable(bool value);
-
-	bool GetIgnoreParentGroup() const;
-	bool GetInteractable() const;
-	bool IsGroupEnabled() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIInteractionGroup")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIInteractionGroup")
-	}
-	static class UUIInteractionGroup* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIInteractionGroup>();
-	}
-};
-DUMPER7_ASSERTS_UUIInteractionGroup;
-
-// Class LGUI.LGUIPointerEnterExitInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerEnterExitInterface final
-{
-public:
-	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
-	bool OnPointerExit(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerEnterExitInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerEnterExitInterface")
-	}
-	static class ILGUIPointerEnterExitInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerEnterExitInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerEnterExitInterface;
-
-// Class LGUI.LGUIPointerEventData
-// 0x01C0 (0x0200 - 0x0040)
-class ULGUIPointerEventData final : public ULGUIBaseEventData
-{
-public:
-	ELGUIPointerInputType                         inputType;                                         // 0x0040(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         pointerID;                                         // 0x0044(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                pointerPosition;                                   // 0x0048(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_54[0x4];                                       // 0x0054(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class USceneComponent*                        currentComponent;                                  // 0x0058(0x0008)(ExportObject, ZeroConstructor, InstancedReference, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class USceneComponent*                        enterComponent;                                    // 0x0060(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class USceneComponent*>                enterComponentStack;                               // 0x0068(0x0010)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	TArray<class USceneComponent*>                hoverComponentArray;                               // 0x0078(0x0010)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	uint8                                         Pad_88[0x50];                                      // 0x0088(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                worldPoint;                                        // 0x00D8(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                worldNormal;                                       // 0x00E4(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         faceIndex;                                         // 0x00F0(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         elementIndex;                                      // 0x00F4(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_F5[0x3];                                       // 0x00F5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         Item;                                              // 0x00F8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                moveDelta;                                         // 0x00FC(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                cumulativeMoveDelta;                               // 0x0108(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         scrollAxisValue;                                   // 0x0114(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                rayOrigin;                                         // 0x0118(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                rayDirection;                                      // 0x0124(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class ULGUIBaseRaycaster*                     raycaster;                                         // 0x0130(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EMouseButtonType                              mouseButtonType;                                   // 0x0138(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_139[0x7];                                      // 0x0139(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class USceneComponent*                        pressComponent;                                    // 0x0140(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                pressWorldPoint;                                   // 0x0148(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                pressWorldNormal;                                  // 0x0154(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         pressDistance;                                     // 0x0160(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                pressRayOrigin;                                    // 0x0164(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                pressRayDirection;                                 // 0x0170(0x000C)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_17C[0x4];                                      // 0x017C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FTransform                             pressWorldToLocalTransform;                        // 0x0180(0x0030)(Edit, BlueprintVisible, BlueprintReadOnly, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	class ULGUIBaseRaycaster*                     pressRaycaster;                                    // 0x01B0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         clickTime;                                         // 0x01B8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         pressTime;                                         // 0x01BC(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector2D                              prevMousePos;                                      // 0x01C0(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          isDragging;                                        // 0x01C8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C9[0x7];                                      // 0x01C9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class USceneComponent*                        dragComponent;                                     // 0x01D0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                dragRayOrigin;                                     // 0x01D8(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                dragRayDirection;                                  // 0x01E4(0x000C)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1F0[0x8];                                      // 0x01F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          nowIsTriggerPressed;                               // 0x01F8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1F9[0x2];                                      // 0x01F9(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          dragDropTriggered;                                 // 0x01FB(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1FC[0x4];                                      // 0x01FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	struct FVector GetCumulativeMoveDelta() const;
-	struct FVector GetDragRayDirection() const;
-	struct FVector GetDragRayOrigin() const;
-	struct FVector GetLocalPointInPlane() const;
-	struct FVector GetWorldPointInPlane() const;
-	struct FVector GetWorldPointSpherical() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerEventData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerEventData")
-	}
-	static class ULGUIPointerEventData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPointerEventData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPointerEventData;
-
-// Class LGUI.LGUIPointerInterruptInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerInterruptInterface final
-{
-public:
-	bool NeedInterrupt(class ULGUIBaseEventData* EventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerInterruptInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerInterruptInterface")
-	}
-	static class ILGUIPointerInterruptInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerInterruptInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerInterruptInterface;
-
-// Class LGUI.LGUIPointerScrollInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerScrollInterface final
-{
-public:
-	bool OnPointerScroll(class ULGUIPointerEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerScrollInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerScrollInterface")
-	}
-	static class ILGUIPointerScrollInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerScrollInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerScrollInterface;
-
-// Class LGUI.UIExtendToggleTextTransition
-// 0x00F0 (0x0248 - 0x0158)
-class UUIExtendToggleTextTransition final : public UUIExtendToggleTransitionBase
-{
-public:
-	struct FExtendToggleTextTransitionState       TransitionState;                                   // 0x0158(0x00DC)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_234[0x4];                                      // 0x0234(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULTweener*                              ColorTweener;                                      // 0x0238(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class ULTweener*                              OutlineColorTweener;                               // 0x0240(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIExtendToggleTextTransition")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIExtendToggleTextTransition")
-	}
-	static class UUIExtendToggleTextTransition* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIExtendToggleTextTransition>();
-	}
-};
-DUMPER7_ASSERTS_UUIExtendToggleTextTransition;
-
-// Class LGUI.LGUIPointerSelectDeselectInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILGUIPointerSelectDeselectInterface final
-{
-public:
-	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
-	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPointerSelectDeselectInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPointerSelectDeselectInterface")
-	}
-	static class ILGUIPointerSelectDeselectInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILGUIPointerSelectDeselectInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILGUIPointerSelectDeselectInterface;
-
-// Class LGUI.LGUIPrefab
-// 0x0078 (0x00A8 - 0x0030)
-class ULGUIPrefab final : public UObject
-{
-public:
-	TArray<class UObject*>                        ReferenceAssetList;                                // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FString>                         ReferenceStringList;                               // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ReferenceNameList;                                 // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FText>                           ReferenceTextList;                                 // 0x0060(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class UClass*>                         ReferenceClassList;                                // 0x0070(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FSoftObjectPath>                AllSoftObjectReferences;                           // 0x0080(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	uint16                                        PrefabVersion;                                     // 0x0090(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint16                                        EngineMajorVersion;                                // 0x0092(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint16                                        EngineMinorVersion;                                // 0x0094(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_96[0x2];                                       // 0x0096(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<uint8>                                 BinaryDataForBuild;                                // 0x0098(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefab")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefab")
-	}
-	static class ULGUIPrefab* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPrefab>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPrefab;
-
-// Class LGUI.LGUIPrefabHelperObject
-// 0x0000 (0x0030 - 0x0030)
-class ULGUIPrefabHelperObject final : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefabHelperObject")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefabHelperObject")
-	}
-	static class ULGUIPrefabHelperObject* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPrefabHelperObject>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPrefabHelperObject;
-
-// Class LGUI.UIItemEditorHelperComp
-// 0x0010 (0x05A0 - 0x0590)
-class UUIItemEditorHelperComp final : public UPrimitiveComponent
-{
-public:
-	class UUIItem*                                Parent;                                            // 0x0590(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UBodySetup*                             BodySetup;                                         // 0x0598(0x0008)(ZeroConstructor, Transient, DuplicateTransient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIItemEditorHelperComp")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIItemEditorHelperComp")
-	}
-	static class UUIItemEditorHelperComp* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIItemEditorHelperComp>();
-	}
-};
-DUMPER7_ASSERTS_UUIItemEditorHelperComp;
-
-// Class LGUI.LGUIPrefabHelperActor
-// 0x0000 (0x02B0 - 0x02B0)
-class ALGUIPrefabHelperActor final : public AActor
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefabHelperActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefabHelperActor")
-	}
-	static class ALGUIPrefabHelperActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ALGUIPrefabHelperActor>();
-	}
-};
-DUMPER7_ASSERTS_ALGUIPrefabHelperActor;
-
-// Class LGUI.LGUIPrefabHelperComponent
-// 0x0000 (0x0220 - 0x0220)
-class ULGUIPrefabHelperComponent final : public USceneComponent
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefabHelperComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefabHelperComponent")
-	}
-	static class ULGUIPrefabHelperComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPrefabHelperComponent>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPrefabHelperComponent;
-
-// Class LGUI.UIGridLayout
-// 0x0040 (0x01D0 - 0x0190)
-class UUIGridLayout final : public UUILayoutWithAnimation
-{
-public:
-	struct FMargin                                Padding;                                           // 0x0190(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FVector2D                              Spacing;                                           // 0x01A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELGUILayoutAlignmentType                      Align;                                             // 0x01A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          LastLineCanAlign;                                  // 0x01A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          HorizontalOrVertical;                              // 0x01AA(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUIGridLayoutStartCorner                      StartCorner;                                       // 0x01AB(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          DependOnSizeOrCount;                               // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          ExpendChildSize;                                   // 0x01AD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1AE[0x2];                                      // 0x01AE(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector2D                              CellSize;                                          // 0x01B0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint32                                        LineCount;                                         // 0x01B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          WidthFitToChildren;                                // 0x01BC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          HeightFitToChildren;                               // 0x01BD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EGridFitType                                  FitType;                                           // 0x01BE(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1BF[0x1];                                      // 0x01BF(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector2D                              CellScale;                                         // 0x01C0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1C8[0x8];                                      // 0x01C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAlign(ELGUILayoutAlignmentType value);
-	void SetCellScale(const struct FVector2D& value);
-	void SetCellSize(const struct FVector2D& value);
-	void SetDependOnSizeOrCount(bool value);
-	void SetExpendChildSize(bool value);
-	void SetHeightFitToChildren(bool value);
-	void SetHorizontalOrVertical(bool value, EUIGridLayoutStartCorner startCorner);
-	void SetLastLineCanAlign(bool value);
-	void SetLineCount(int32 value);
-	void SetMaxItemCountInOneLine(int32 value);
-	void SetPadding(const struct FMargin& value);
-	void SetSpacing(const struct FVector2D& value);
-	void SetWidthFitToChildren(bool value);
-
-	struct FVector2D GetActuralRange() const;
-	ELGUILayoutAlignmentType GetAlign() const;
-	struct FVector2D GetCellSize() const;
-	bool GetDependOnSizeOrCount() const;
-	bool GetExpendChildSize() const;
-	bool GetHeightFitToChildren() const;
-	bool GetHorizontalOrVertical() const;
-	bool GetLastLineCanAlign() const;
-	int32 GetLineCount() const;
-	int32 GetMaxItemCountInOneLine() const;
-	struct FMargin GetPadding() const;
-	struct FVector2D GetSpacing() const;
-	bool GetWidthFitToChildren() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIGridLayout")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIGridLayout")
-	}
-	static class UUIGridLayout* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIGridLayout>();
-	}
-};
-DUMPER7_ASSERTS_UUIGridLayout;
-
-// Class LGUI.LGUIPrefabV2
-// 0x0058 (0x0088 - 0x0030)
-class ULGUIPrefabV2 final : public UObject
-{
-public:
-	TArray<class UObject*>                        ReferenceAssetListForBuild;                        // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class UClass*>                         ReferenceClassListForBuild;                        // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ReferenceNameListForBuild;                         // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	EPrefabVersion                                PrefabVersion;                                     // 0x0060(0x0001)(Edit, BlueprintVisible, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_61[0x3];                                       // 0x0061(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGuid                                  Guid;                                              // 0x0064(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_74[0x4];                                       // 0x0074(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<uint8>                                 BinaryDataForBuild;                                // 0x0078(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-
-public:
-	class AActor* LoadPrefab(class UObject* WorldContextObject, class USceneComponent* InParent, bool bForceUseRuntimeData, bool SetRelativeTransformToIdentity);
-	class AActor* LoadPrefabWithTransform(class UObject* WorldContextObject, class USceneComponent* InParent, bool bForceUseRuntimeData, const struct FVector& Location, const struct FRotator& Rotation, const struct FVector& Scale);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIPrefabV2")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIPrefabV2")
-	}
-	static class ULGUIPrefabV2* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIPrefabV2>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIPrefabV2;
-
-// Class LGUI.LGUIScaleAdaptation
-// 0x0008 (0x0108 - 0x0100)
-class ULGUIScaleAdaptation final : public ULGUIBehaviour
-{
-public:
-	float                                         ScaleAdapatationPercent;                           // 0x0100(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         StartRadio;                                        // 0x0104(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIScaleAdaptation")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIScaleAdaptation")
-	}
-	static class ULGUIScaleAdaptation* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIScaleAdaptation>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIScaleAdaptation;
-
-// Class LGUI.TextureTransitionUtil
-// 0x0000 (0x0030 - 0x0030)
-class UTextureTransitionUtil final : public UBlueprintFunctionLibrary
-{
-public:
-	static void SetTextureByTransitionInfo(class UUITexture* Texture, const struct FTextureTransitionOfState& Info);
-	static void SetTextureSize(class UUITexture* Texture, bool bIsSnapSize, float Width, float Height);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("TextureTransitionUtil")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"TextureTransitionUtil")
-	}
-	static class UTextureTransitionUtil* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UTextureTransitionUtil>();
-	}
-};
-DUMPER7_ASSERTS_UTextureTransitionUtil;
-
-// Class LGUI.LGUIScreenSpaceInteraction
-// 0x0010 (0x0280 - 0x0270)
-class ULGUIScreenSpaceInteraction final : public ULGUI_UIRaycaster
-{
-public:
-	float                                         clickThreshold;                                    // 0x0268(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          holdToDrag;                                        // 0x026C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         holdToDragTime;                                    // 0x0270(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_274[0xC];                                      // 0x0274(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetClickThreshold(float value);
-	void SetHoldToDrag(bool value);
-	void SetHoldToDragTime(float value);
-
-	float GetClickThreshold() const;
-	bool GetHoldToDrag() const;
-	float GetHoldToDragTime() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIScreenSpaceInteraction")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIScreenSpaceInteraction")
-	}
-	static class ULGUIScreenSpaceInteraction* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIScreenSpaceInteraction>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIScreenSpaceInteraction;
-
-// Class LGUI.LGUIScreenSpaceInteractionForNoneUI
-// 0x0010 (0x0270 - 0x0260)
-class ULGUIScreenSpaceInteractionForNoneUI final : public ULGUI_WorldRaycaster
-{
-public:
-	float                                         clickThreshold;                                    // 0x0260(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          holdToDrag;                                        // 0x0264(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_265[0x3];                                      // 0x0265(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         holdToDragTime;                                    // 0x0268(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_26C[0x4];                                      // 0x026C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetClickThreshold(float value);
-	void SetHoldToDrag(bool value);
-	void SetHoldToDragTime(float value);
-
-	float GetClickThreshold() const;
-	bool GetHoldToDrag() const;
-	float GetHoldToDragTime() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIScreenSpaceInteractionForNoneUI")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIScreenSpaceInteractionForNoneUI")
-	}
-	static class ULGUIScreenSpaceInteractionForNoneUI* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIScreenSpaceInteractionForNoneUI>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIScreenSpaceInteractionForNoneUI;
-
-// Class LGUI.UISelectableTransitionComponent
-// 0x0010 (0x0110 - 0x0100)
-class UUISelectableTransitionComponent : public ULGUIBehaviour
-{
-public:
-	TArray<class ULTweener*>                      TweenerCollection;                                 // 0x0100(0x0010)(Edit, BlueprintVisible, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
-
-public:
-	void CollectTweener(class ULTweener* InItem);
-	void CollectTweeners(const TSet<class ULTweener*>& InItems);
-	void OnDisabledBP(bool InImmediateSet);
-	void OnHighlightedBP(bool InImmediateSet);
-	void OnNormalBP(bool InImmediateSet);
-	void OnPressedBP(bool InImmediateSet);
-	void OnStartCustomTransitionBP(class FName InTransitionName, bool InImmediateSet);
-	void StopTransition();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISelectableTransitionComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISelectableTransitionComponent")
-	}
-	static class UUISelectableTransitionComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISelectableTransitionComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUISelectableTransitionComponent;
-
-// Class LGUI.UITransitionBase
-// 0x01C0 (0x02D0 - 0x0110)
-class UUITransitionBase : public UUISelectableTransitionComponent
-{
-public:
-	struct FWidgetTransitionInfo                  WidgetTransitionInfo;                              // 0x0110(0x0154)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_264[0x6C];                                     // 0x0264(0x006C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UITransitionBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UITransitionBase")
-	}
-	static class UUITransitionBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUITransitionBase>();
-	}
-};
-DUMPER7_ASSERTS_UUITransitionBase;
-
-// Class LGUI.LGUISequenceBindingMgr
-// 0x0050 (0x0080 - 0x0030)
-class ULGUISequenceBindingMgr final : public UObject
-{
-public:
-	TMap<class UMovieSceneSequence*, struct FActorBindings> BindingMaps;                             // 0x0030(0x0050)(Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUISequenceBindingMgr")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUISequenceBindingMgr")
-	}
-	static class ULGUISequenceBindingMgr* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUISequenceBindingMgr>();
-	}
-};
-DUMPER7_ASSERTS_ULGUISequenceBindingMgr;
-
-// Class LGUI.LGUISettings
-// 0x01F0 (0x0220 - 0x0030)
-class ULGUISettings final : public UObject
-{
-public:
-	struct FLGUIAtlasSettings                     defaultAtlasSetting;                               // 0x0030(0x0008)(Edit, Config, NoDestructor, NativeAccessSpecifierPublic)
-	TMap<class FName, struct FLGUIAtlasSettings>  atlasSettingForSpecificPackingTag;                 // 0x0038(0x0050)(Edit, Config, NativeAccessSpecifierPublic)
-	ETraceTypeQuery                               defaultTraceChannel;                               // 0x0088(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ELGUIScreenSpaceUIAntiAliasing                antiAliasing;                                      // 0x0089(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8A[0x2];                                       // 0x008A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIFixedInfo                         fixedInfo;                                         // 0x008C(0x0020)(Edit, Config, NoDestructor, NativeAccessSpecifierPublic)
-	int32                                         niagaraSortOrderBias;                              // 0x00AC(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         needTidyUpRatio;                                   // 0x00B0(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_B4[0x4];                                       // 0x00B4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 DefaultWhiteTexturePath;                           // 0x00B8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultWhiteSpritePath;                            // 0x00C8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultEventPrefabPath;                            // 0x00D8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultScreenRootPath;                             // 0x00E8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultWorldRootPath;                              // 0x00F8(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultChildPath;                                  // 0x0108(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 DefaultFontPath;                                   // 0x0118(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        MaxTextInput;                                      // 0x0128(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_12C[0x4];                                      // 0x012C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 ThDict;                                            // 0x0130(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 ThFontSetting;                                     // 0x0140(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PcPrefix;                                          // 0x0150(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 MobilePrefix;                                      // 0x0160(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BasePrefabItemName;                                // 0x0170(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PlatformReplacePath;                               // 0x0180(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PlatformSequenceReplacePath;                       // 0x0190(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PcDirectory;                                       // 0x01A0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PcSequenceDirectory;                               // 0x01B0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FSoftObjectPath                        PcSequenceTmpPath;                                 // 0x01C0(0x0020)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 PcSequencePostfix;                                 // 0x01E0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 MobileDirectory;                                   // 0x01F0(0x0010)(Edit, ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         MaxSequenceActorTriggerCollect;                    // 0x0200(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         SequenceActorTriggerCollectInterval;               // 0x0204(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector2D                              MaxDiscreteTextureSize;                            // 0x0208(0x0008)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DynamicAtlasFailAttemptSecs;                       // 0x0210(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        DynamicAtlasNum;                                   // 0x0214(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        MaxAttemptInsertTime;                              // 0x0218(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseNewSequenceBinding;                            // 0x021C(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21D[0x3];                                      // 0x021D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUISettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUISettings")
-	}
-	static class ULGUISettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUISettings>();
-	}
-};
-DUMPER7_ASSERTS_ULGUISettings;
-
-// Class LGUI.UIViewAudioEffectComponent
-// 0x0010 (0x00D0 - 0x00C0)
-class UUIViewAudioEffectComponent final : public UActorComponent
-{
-public:
-	bool                                          bAudioCoverEnable;                                 // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C1[0x3];                                       // 0x00C1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         AudioUiAlpha;                                      // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         AudioUiCover;                                      // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_CC[0x4];                                       // 0x00CC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIViewAudioEffectComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIViewAudioEffectComponent")
-	}
-	static class UUIViewAudioEffectComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIViewAudioEffectComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUIViewAudioEffectComponent;
-
-// Class LGUI.LGUIEditorSettings
-// 0x0000 (0x0030 - 0x0030)
-class ULGUIEditorSettings final : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIEditorSettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIEditorSettings")
-	}
-	static class ULGUIEditorSettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIEditorSettings>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIEditorSettings;
-
-// Class LGUI.UITextureBoxActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUITextureBoxActor final : public AUIBaseActor
-{
-public:
-	class UUITextureBox*                          UITextureBox;                                      // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UITextureBoxActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UITextureBoxActor")
-	}
-	static class AUITextureBoxActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUITextureBoxActor>();
-	}
-};
-DUMPER7_ASSERTS_AUITextureBoxActor;
-
-// Class LGUI.LGUISpriteData
-// 0x00B0 (0x00E0 - 0x0030)
-class ULGUISpriteData final : public ULGUISpriteData_BaseObject
-{
-public:
-	class UTexture2D*                             spriteTexture;                                     // 0x0030(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FLGUISpriteInfo                        spriteInfo;                                        // 0x0038(0x0090)(Edit, NativeAccessSpecifierPrivate)
-	class FName                                   packingTag;                                        // 0x00C8(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_D4[0x4];                                       // 0x00D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTexture2D*                             atlasTexture;                                      // 0x00D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class ULGUISpriteData* CreateLGUISpriteData(class UObject* Outer_0, class UTexture2D* inSpriteTexture, const struct FVector2D& inHorizontalBorder, const struct FVector2D& inVerticalBorder, class FName inPackingTag);
-
-	const class FName GetPackingTag() const;
-	class UTexture2D* GetSpriteTexture() const;
-	bool HavePackingTag() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUISpriteData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUISpriteData")
-	}
-	static class ULGUISpriteData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUISpriteData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUISpriteData;
-
-// Class LGUI.LGUISpriteData_BaseImporter
-// 0x0000 (0x0030 - 0x0030)
-class ULGUISpriteData_BaseImporter : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUISpriteData_BaseImporter")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUISpriteData_BaseImporter")
-	}
-	static class ULGUISpriteData_BaseImporter* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUISpriteData_BaseImporter>();
-	}
-};
-DUMPER7_ASSERTS_ULGUISpriteData_BaseImporter;
-
-// Class LGUI.UINiagaraActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUINiagaraActor final : public AUIBaseActor
-{
-public:
-	class UUINiagara*                             UINiagara;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	void ActivateSystem();
-	void DeactivateSystem();
-	void SwitchToStop();
-
-	class UUINiagara* GetUINiagara() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UINiagaraActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UINiagaraActor")
-	}
-	static class AUINiagaraActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUINiagaraActor>();
-	}
-};
-DUMPER7_ASSERTS_AUINiagaraActor;
-
-// Class LGUI.LGUITextureData
-// 0x0098 (0x00C8 - 0x0030)
-class ULGUITextureData final : public UObject
-{
-public:
-	class UTexture2D*                             Texture;                                           // 0x0030(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FLGUISpriteInfo                        SpriteInfo;                                        // 0x0038(0x0090)(Edit, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUITextureData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUITextureData")
-	}
-	static class ULGUITextureData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUITextureData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUITextureData;
-
-// Class LGUI.LGUIThaiCharConfigAsset
-// 0x0018 (0x0050 - 0x0038)
-class ULGUIThaiCharConfigAsset final : public UDataAsset
-{
-public:
-	struct FLGUIThaiCharConfig                    Config;                                            // 0x0038(0x0018)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIThaiCharConfigAsset")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIThaiCharConfigAsset")
-	}
-	static class ULGUIThaiCharConfigAsset* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIThaiCharConfigAsset>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIThaiCharConfigAsset;
-
-// Class LGUI.UIRenderableMask
-// 0x0080 (0x0180 - 0x0100)
-class UUIRenderableMask final : public ULGUIBehaviour
-{
-public:
-	ELGUICanvasClipType                           ClipType;                                          // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_101[0x3];                                      // 0x0101(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMargin                                ClipFeatherNew;                                    // 0x0104(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FMargin                                ClipRectOffset;                                    // 0x0114(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_124[0x4];                                      // 0x0124(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTexture*                               ClipTexture;                                       // 0x0128(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         ClipTextureAlpha;                                  // 0x0130(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bInheritRectClip;                                  // 0x0134(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bInheritRectClipFull;                              // 0x0135(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bFlipClipArea;                                     // 0x0136(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bEnableSliceBorder;                                // 0x0137(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_138[0x8];                                      // 0x0138(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector4                               SliceBorder;                                       // 0x0140(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bScreenSpaceRectClip;                              // 0x0150(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bEnableRotationClip;                               // 0x0151(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_152[0x2E];                                     // 0x0152(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetClipTexture(class UTexture* NewClipTexture);
-
-	class UTexture* GetClipTexture() const;
-	ELGUICanvasClipType GetClipType() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIRenderableMask")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIRenderableMask")
-	}
-	static class UUIRenderableMask* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIRenderableMask>();
-	}
-};
-DUMPER7_ASSERTS_UUIRenderableMask;
-
-// Class LGUI.LGUIVertsData
-// 0x0018 (0x0048 - 0x0030)
-class ULGUIVertsData final : public UObject
-{
-public:
-	TArray<struct FVector2D>                      Points;                                            // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	class UObject*                                SourceAsset;                                       // 0x0040(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	const TArray<struct FVector2D> GetPoints() const;
-	TSoftObjectPtr<class UObject> GetSourceAsset() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIVertsData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIVertsData")
-	}
-	static class ULGUIVertsData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIVertsData>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIVertsData;
-
-// Class LGUI.LGUIWorldSpaceInteraction
-// 0x0010 (0x0280 - 0x0270)
-class ULGUIWorldSpaceInteraction final : public ULGUI_UIRaycaster
-{
-public:
-	float                                         clickThreshold;                                    // 0x0268(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          holdToDrag;                                        // 0x026C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         holdToDragTime;                                    // 0x0270(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELGUIWorldSpaceInteractionSource              interactionSource;                                 // 0x0274(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_275[0xB];                                      // 0x0275(0x000B)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetClickThreshold(float value);
-	void SetHoldToDrag(bool value);
-	void SetHoldToDragTime(float value);
-	void SetInteractionSource(ELGUIWorldSpaceInteractionSource value);
-
-	float GetClickThreshold() const;
-	bool GetHoldToDrag() const;
-	float GetHoldToDragTime() const;
-	ELGUIWorldSpaceInteractionSource GetInteractionSource() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIWorldSpaceInteraction")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIWorldSpaceInteraction")
-	}
-	static class ULGUIWorldSpaceInteraction* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIWorldSpaceInteraction>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIWorldSpaceInteraction;
-
-// Class LGUI.UINumberLerpComponent
-// 0x0038 (0x00F8 - 0x00C0)
-class UUINumberLerpComponent final : public UActorComponent
-{
-public:
-	float                                         Value;                                             // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_C4[0x4];                                       // 0x00C4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 PrefixContent;                                     // 0x00C8(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FString                                 PostfixContent;                                    // 0x00D8(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ENumberShowType                               NumberShowType;                                    // 0x00E8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_E9[0x7];                                       // 0x00E9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUIText*                                UIText;                                            // 0x00F0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	void SetNumberShowType(ENumberShowType InNumberShowType);
-	void SetPostfixContent(const class FString& InPostfixContent);
-	void SetPrefixContent(const class FString& InPrefixContent);
-	void SetValue(float InValue);
-
-	ENumberShowType GetNumberShowType() const;
-	float GetValue() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UINumberLerpComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UINumberLerpComponent")
-	}
-	static class UUINumberLerpComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUINumberLerpComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUINumberLerpComponent;
-
-// Class LGUI.LGUIWorldSpaceInteractionForNoneUI
-// 0x0010 (0x0270 - 0x0260)
-class ULGUIWorldSpaceInteractionForNoneUI final : public ULGUI_WorldRaycaster
-{
-public:
-	float                                         clickThreshold;                                    // 0x0260(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          holdToDrag;                                        // 0x0264(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_265[0x3];                                      // 0x0265(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         holdToDragTime;                                    // 0x0268(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELGUIWorldSpaceInteractionSource              interactionSource;                                 // 0x026C(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_26D[0x3];                                      // 0x026D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetClickThreshold(float value);
-	void SetHoldToDrag(bool value);
-	void SetHoldToDragTime(float value);
-	void SetInteractionSource(ELGUIWorldSpaceInteractionSource value);
-
-	float GetClickThreshold() const;
-	bool GetHoldToDrag() const;
-	float GetHoldToDragTime() const;
-	ELGUIWorldSpaceInteractionSource GetInteractionSource() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIWorldSpaceInteractionForNoneUI")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIWorldSpaceInteractionForNoneUI")
-	}
-	static class ULGUIWorldSpaceInteractionForNoneUI* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIWorldSpaceInteractionForNoneUI>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIWorldSpaceInteractionForNoneUI;
-
-// Class LGUI.RootTextItemMapDataV2
-// 0x0100 (0x01C0 - 0x00C0)
-class URootTextItemMapDataV2 final : public UActorComponent
-{
-public:
-	TMap<uint32, TWeakObjectPtr<class AUITextActor>> TextActorMap;                                   // 0x00C0(0x0050)(Edit, EditConst, UObjectWrapper, NativeAccessSpecifierPublic)
-	TMap<uint32, TWeakObjectPtr<class AUITextActor>> DirtyTextActorMap;                              // 0x0110(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPublic)
-	TMap<uint32, uint32>                          TransitionTextIdMap;                               // 0x0160(0x0050)(Edit, EditConst, NativeAccessSpecifierPublic)
-	bool                                          bUnpackAllText;                                    // 0x01B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsPartOfNested;                                   // 0x01B1(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1B2[0xE];                                      // 0x01B2(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("RootTextItemMapDataV2")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"RootTextItemMapDataV2")
-	}
-	static class URootTextItemMapDataV2* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<URootTextItemMapDataV2>();
-	}
-};
-DUMPER7_ASSERTS_URootTextItemMapDataV2;
-
-// Class LGUI.UINavigationTextChangeListener
-// 0x0008 (0x0108 - 0x0100)
-class UUINavigationTextChangeListener final : public ULGUIBehaviour
-{
-public:
-	class AActor*                                 TextActor;                                         // 0x0100(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	void OnNotifyTextChangeBP(const class FString& NotifyText);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UINavigationTextChangeListener")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UINavigationTextChangeListener")
-	}
-	static class UUINavigationTextChangeListener* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUINavigationTextChangeListener>();
-	}
-};
-DUMPER7_ASSERTS_UUINavigationTextChangeListener;
-
-// Class LGUI.SequencePlayContext
-// 0x0178 (0x01A8 - 0x0030)
-class USequencePlayContext final : public UObject
-{
-public:
-	struct FSequenceInfo                          PlayInfo;                                          // 0x0030(0x0038)(NativeAccessSpecifierPublic)
-	bool                                          bReverse;                                          // 0x0068(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bJumpToLastFrame;                                  // 0x0069(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsAsync;                                          // 0x006A(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_6B[0x5];                                       // 0x006B(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void()>                             OnLoaded;                                          // 0x0070(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPlay;                                            // 0x0098(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnFinish;                                          // 0x00C0(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPlayReverse;                                     // 0x00E8(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnStop;                                            // 0x0110(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPause;                                           // 0x0138(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnInterrupt;                                       // 0x0160(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	uint8                                         Pad_188[0x10];                                     // 0x0188(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class AUIBaseActor*>                   Roots;                                             // 0x0198(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-
-public:
-	void ExecutePlay();
-	void SetBatchRoots(const TArray<class AUIBaseActor*>& BatchRoots);
-	void TryStop();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SequencePlayContext")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SequencePlayContext")
-	}
-	static class USequencePlayContext* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USequencePlayContext>();
-	}
-};
-DUMPER7_ASSERTS_USequencePlayContext;
-
-// Class LGUI.SequencerManager
-// 0x0180 (0x01B0 - 0x0030)
-class USequencerManager final : public UObject
-{
-public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FLevelSequencerActor>           AllLvlSequencerActors;                             // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_48[0x138];                                     // 0x0048(0x0138)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class USequencePlayContext*>           BatchPlayContexts;                                 // 0x0180(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
-	class USequencePlayContext*                   TransientSyncParamContext;                         // 0x0190(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_198[0x18];                                     // 0x0198(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class ALevelSequenceActor* BatchPlaySequenceOnActors(class UObject* Context, const struct FSoftObjectPath& SequencePath, const TArray<class AUIBaseActor*>& BatchRoots, const struct FMovieSceneSequencePlaybackSettings& PlaySetting);
-	static class USequencePlayContext* GetBatchPlayContext(class UObject* Context);
-	static ESequenceLoadState GetSequenceLoadState(const class UObject* Context, const struct FSoftObjectPath& Path);
-	static void LoadSequenceAssetAsync(const class UObject* Context, const struct FSoftObjectPath& Path, const TDelegate<void(class ULevelSequence* Sequence)>& OnLoad);
-
-	void ClearInvalidBind(class ALevelSequenceActor* SeqActor);
-	void SetGlobalPlayRate(float NewPlayRate);
-
-	float GetGlobalPlayRate() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SequencerManager")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SequencerManager")
-	}
-	static class USequencerManager* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USequencerManager>();
-	}
-};
-DUMPER7_ASSERTS_USequencerManager;
-
-// Class LGUI.UIPolygonLineActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUIPolygonLineActor final : public AUIBaseActor
-{
-public:
-	class UUIPolygonLine*                         UIPolygonLine;                                     // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIPolygonLineActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIPolygonLineActor")
-	}
-	static class AUIPolygonLineActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIPolygonLineActor>();
-	}
-};
-DUMPER7_ASSERTS_AUIPolygonLineActor;
-
-// Class LGUI.SpineRenderBufferCache
-// 0x01C0 (0x01F0 - 0x0030)
-class USpineRenderBufferCache final : public UObject
-{
-public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSpineRenderBuffer                     Buffers[0x2];                                      // 0x0038(0x00D8)(Edit, EditConst, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_1E8[0x8];                                      // 0x01E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SpineRenderBufferCache")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SpineRenderBufferCache")
-	}
-	static class USpineRenderBufferCache* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USpineRenderBufferCache>();
-	}
-};
-DUMPER7_ASSERTS_USpineRenderBufferCache;
-
-// Class LGUI.UITextureBase
-// 0x0040 (0x0800 - 0x07C0)
-#pragma pack(push, 0x1)
-class SDK_ALIGN(0x10) UUITextureBase : public UUIBatchGeometryRenderable
-{
-public:
-	class UTexture*                               texture;                                           // 0x07B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_7C0[0x38];                                     // 0x07C0(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnDynamicAtlasSlotBuilt(const struct FDynamicAtlasSlotManagedHandle& ManagedHandle);
-	void SetDynamicAtlasTextureAsync(const class FString& InAtlasTag, const struct FSoftObjectPath& InSoftObjectPath);
-	void SetSizeFromTexture();
-	void SetTexture(class UTexture* newTexture);
-
-	class UTexture* GetTexture() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UITextureBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UITextureBase")
-	}
-	static class UUITextureBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUITextureBase>();
-	}
-};
-#pragma pack(pop)
-DUMPER7_ASSERTS_UUITextureBase;
-
-// Class LGUI.UITexture
-// 0x0110 (0x0910 - 0x0800)
-class UUITexture : public UUITextureBase
-{
-public:
-	EUITextureType                                type;                                              // 0x07F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_7F9[0x7];                                      // 0x07F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUISpriteInfo                        spriteData;                                        // 0x0800(0x0090)(Edit, Protected, NativeAccessSpecifierProtected)
-	class ULGUITextureData*                       textureData;                                       // 0x0890(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_898[0x8];                                      // 0x0898(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector4                               uvRect;                                            // 0x08A0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUISpriteFillMethod                           fillMethod;                                        // 0x08B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         fillOrigin;                                        // 0x08B1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          fillDirectionFlip;                                 // 0x08B2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8B3[0x1];                                      // 0x08B3(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         fillAmount;                                        // 0x08B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bTileAutoFit;                                      // 0x08B8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8B9[0x3];                                      // 0x08B9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         clampEdge;                                         // 0x08BC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         tileX;                                             // 0x08C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         tileY;                                             // 0x08C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         offsetX;                                           // 0x08C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         offsetY;                                           // 0x08CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UMaterialInterface*                     HistoryCustomMaterial;                             // 0x08D0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIsFrameAnimate;                                   // 0x08D8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bUseFrameSize;                                     // 0x08D9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8DA[0x2];                                      // 0x08DA(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         FrameAnimateRows;                                  // 0x08DC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         FrameAnimateColumn;                                // 0x08E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         CurFrame;                                          // 0x08E4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              FrameSize;                                         // 0x08E8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UTexture*                               DynamicAtlasTexture;                               // 0x08F0(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8F8[0x18];                                     // 0x08F8(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetCurFrame(float newCurFrame);
-	void SetFillAmount(float newValue);
-	void SetFillDirectionFlip(bool newValue);
-	void SetFillMethod(EUISpriteFillMethod newValue);
-	void SetFillOrigin(uint8 newValue);
-	void SetSpriteData(const struct FLGUISpriteInfo& newSpriteData);
-	void SetTextureData(class ULGUITextureData* NewTextureData);
-	void SetTextureType(EUITextureType newType);
-	void SetUVRect(const struct FVector4& newUVRect);
-
-	float GetFillAmount() const;
-	bool GetFillDirectionFlip() const;
-	EUISpriteFillMethod GetFillMethod() const;
-	uint8 GetFillOrigin() const;
-	struct FLGUISpriteInfo GetSpriteData() const;
-	class ULGUITextureData* GetTextureData() const;
-	EUITextureType GetTextureType() const;
-	struct FVector4 GetUVRect() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UITexture")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UITexture")
-	}
-	static class UUITexture* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUITexture>();
-	}
-};
-DUMPER7_ASSERTS_UUITexture;
-
-// Class LGUI.UISceneView
-// 0x0010 (0x0920 - 0x0910)
-class UUISceneView final : public UUITexture
-{
-public:
-	class ASceneCapture2D*                        SceneCaptureActor;                                 // 0x0910(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bSyncSizeToRT;                                     // 0x0918(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_919[0x7];                                      // 0x0919(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	class USceneCaptureComponent2D* GetSceneCapture() const;
-	void ViewPointToWorld(const struct FVector2D& InViewPoint, struct FVector* OutWorldLocation, struct FVector* OutWorldDirection) const;
-	bool WorldToViewPoint(const struct FVector& InWorldLocation, struct FVector2D* OutViewPoint) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISceneView")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISceneView")
-	}
-	static class UUISceneView* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISceneView>();
-	}
-};
-DUMPER7_ASSERTS_UUISceneView;
-
-// Class LGUI.UIRingActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUIRingActor final : public AUIBaseActor
-{
-public:
-	class UUIRing*                                UIElement;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIRingActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIRingActor")
-	}
-	static class AUIRingActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIRingActor>();
-	}
-};
-DUMPER7_ASSERTS_AUIRingActor;
-
 // Class LGUI.UISpriteBase
 // 0x0010 (0x07D0 - 0x07C0)
 class UUISpriteBase : public UUIBatchGeometryRenderable
@@ -5074,35 +3355,44 @@ public:
 };
 DUMPER7_ASSERTS_UUI2DLineRendererBase;
 
-// Class LGUI.UIPolygonActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUIPolygonActor final : public AUIBaseActor
+// Class LGUI.UILayoutInterface
+// 0x0008 (0x0008 - 0x0000)
+class IUILayoutInterface
 {
 public:
-	class UUIPolygon*                             UIPolygon;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIPolygonActor")
+		STATIC_CLASS_IMPL("UILayoutInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIPolygonActor")
+		STATIC_NAME_IMPL(L"UILayoutInterface")
 	}
-	static class AUIPolygonActor* GetDefaultObj()
+	static class IUILayoutInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<AUIPolygonActor>();
+		return GetDefaultObjImpl<IUILayoutInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_AUIPolygonActor;
+DUMPER7_ASSERTS_IUILayoutInterface;
 
 // Class LGUI.UI2DLineChildrenAsPoints
 // 0x0030 (0x0820 - 0x07F0)
-class UUI2DLineChildrenAsPoints final : public UUI2DLineRendererBase
+class UUI2DLineChildrenAsPoints final : public UUI2DLineRendererBase, public IUILayoutInterface
 {
 public:
-	uint8                                         Pad_7F0[0x10];                                     // 0x07F0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_7F8[0x8];                                      // 0x07F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<struct FVector2D>                      CurrentPointArray;                                 // 0x0800(0x0010)(Edit, ZeroConstructor, Transient, EditConst, Protected, NativeAccessSpecifierProtected)
 	TArray<class UUIItem*>                        SortedItemArray;                                   // 0x0810(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
 
@@ -5121,6 +3411,58 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUI2DLineChildrenAsPoints;
+
+// Class LGUI.UIBaseActor
+// 0x0140 (0x03F0 - 0x02B0)
+class AUIBaseActor : public AActor, public ISequenceCustomGuidGetterInterface
+{
+public:
+	TMap<struct FSoftObjectPath, class ALevelSequenceActor*> CurBindingSeqActors;                    // 0x02B8(0x0050)(Transient, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& sequenceName, const class FString& eventName)> OnSequencePlayEvent; // 0x0308(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	FMulticastSparseDelegateProperty_             OnPreDestroyed;                                    // 0x0330(0x0001)(InstancedReference, BlueprintAssignable, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_331[0x3];                                      // 0x0331(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGuid                                  LGUIGuid;                                          // 0x0334(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_344[0x4];                                      // 0x0344(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<struct FSoftObjectPath, class USequencePlayContext*> AllSequencePlayContexts;               // 0x0348(0x0050)(Transient, NativeAccessSpecifierPrivate)
+	TMap<class FString, class USequencePlayContext*> PlayContextsByKey;                              // 0x0398(0x0050)(Transient, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3E8[0x8];                                      // 0x03E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void ActivateAllChildrenInteraction();
+	void CleanIdleAnimSeqActorCache();
+	void ClearAllSequence();
+	ESequenceLoadState GetLoadStateOfSequenceByKey(const class FString& Key);
+	struct FSequenceInfo GetSeqInfoByKey(const class FString& Key);
+	class USequencePlayContext* GetSequencePlayContextOfKey(const class FString& Key);
+	class ALevelSequenceActor* GetSequencePlayerByKey(const class FString& Name_0);
+	void LoadSequenceAssetAsyncByKey(const class FString& Key, const TDelegate<void(class ULevelSequence* Sequence)>& OnLoaded);
+	void PauseSequenceByKey(const class FString& Name_0);
+	void PlayLevelSequenceByKey(const class FString& Name_0);
+	void ReplaySequenceByKey(const class FString& Name_0);
+	void ResumeSequenceByKey(const class FString& Name_0);
+	void SequenceJumpToEnd(const struct FSoftObjectPath& SoftPath);
+	void SequenceJumpToSecondByKey(const class FString& Name_0, const struct FFrameTime& Time);
+	void SequencePlayReverseByKey(const class FString& Name_0);
+	void StopSequenceByKey(const class FString& Name_0);
+
+	void ExecuteSequencePlayEvent(const class FString& sequenceName, const class FString& eventName) const;
+	class UUIItem* GetUIItem() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIBaseActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIBaseActor")
+	}
+	static class AUIBaseActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUIBaseActor>();
+	}
+};
+DUMPER7_ASSERTS_AUIBaseActor;
 
 // Class LGUI.UI2DLineChildrenAsPointsActor
 // 0x0008 (0x03F8 - 0x03F0)
@@ -5174,45 +3516,6 @@ public:
 };
 DUMPER7_ASSERTS_UUI2DLineRaw;
 
-// Class LGUI.UISizeControlByAspectRatio
-// 0x0028 (0x0198 - 0x0170)
-class UUISizeControlByAspectRatio final : public UUILayoutBase
-{
-public:
-	EUISizeControlByAspectRatioMode               ControlMode;                                       // 0x0170(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_171[0x3];                                      // 0x0171(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         AspectRatio;                                       // 0x0174(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_178[0xC];                                      // 0x0178(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUISizeControlByAspectRatioHelper> HelperComp;                              // 0x0184(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              Pivot;                                             // 0x018C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bChangeChildrenOffset;                             // 0x0194(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bChangeChildrenSize;                               // 0x0195(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bChangeChildrenAlign;                              // 0x0196(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_197[0x1];                                      // 0x0197(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAspectRatio(float value);
-	void SetControlMode(EUISizeControlByAspectRatioMode value);
-
-	float GetAspectRatio() const;
-	EUISizeControlByAspectRatioMode GetControlMode() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISizeControlByAspectRatio")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISizeControlByAspectRatio")
-	}
-	static class UUISizeControlByAspectRatio* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISizeControlByAspectRatio>();
-	}
-};
-DUMPER7_ASSERTS_UUISizeControlByAspectRatio;
-
 // Class LGUI.UI2DLineActor
 // 0x0008 (0x03F8 - 0x03F0)
 class AUI2DLineActor final : public AUIBaseActor
@@ -5264,211 +3567,11 @@ public:
 };
 DUMPER7_ASSERTS_UUIAndroidBackComponent;
 
-// Class LGUI.UISelectableComponent
-// 0x02F8 (0x03F8 - 0x0100)
-class UUISelectableComponent : public ULGUIBehaviour
-{
-public:
-	uint8                                         Pad_100[0x20];                                     // 0x0100(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUIBaseActor>            TransitionActor;                                   // 0x0120(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          AllowEventBubbleUp;                                // 0x0128(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUISelectableTransitionType                   Transition;                                        // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_12A[0x6];                                      // 0x012A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULTweener*                              TransitionTweener;                                 // 0x0130(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 NormalColor;                                       // 0x0138(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 HighlightedColor;                                  // 0x013C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 PressedColor;                                      // 0x0140(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 DisabledColor;                                     // 0x0144(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 SelectedColor;                                     // 0x0148(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         FadeDuration;                                      // 0x014C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULGUISpriteData_BaseObject*             NormalSprite;                                      // 0x0150(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULGUISpriteData_BaseObject*             HighlightedSprite;                                 // 0x0158(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULGUISpriteData_BaseObject*             PressedSprite;                                     // 0x0160(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULGUISpriteData_BaseObject*             DisabledSprite;                                    // 0x0168(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULGUISpriteData_BaseObject*             SelectedSprite;                                    // 0x0170(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            NormalItem;                                        // 0x0178(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            HighlightedItem;                                   // 0x0180(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            PressedItem;                                       // 0x0188(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            DisabledItem;                                      // 0x0190(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            SelectedItem;                                      // 0x0198(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUISelectableSelectionState                   CurrentSelectionState;                             // 0x01A0(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1A1[0x3];                                      // 0x01A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bApplyColorToChildren;                             // 0x01A4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAutoScrollOnSelected;                             // 0x01A5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1A6[0x2];                                      // 0x01A6(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AActor>                  NavigationGroupParentComponentActor;               // 0x01A8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUISelectableComponent>  NavigationGroupParentComponent;                    // 0x01B0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AActor>                  NavigationGroupComponentActor;                     // 0x01B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUINavigationGroupComponent> NavigationGroupComponent;                      // 0x01C0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AActor>                  ScrollViewActor;                                   // 0x01C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIScrollViewWithScrollbarComponent> ScrollViewComponent;                   // 0x01D0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUISelectableTransitionComponent> TransitionComp;                           // 0x01D8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationLeft;                                    // 0x01E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1E1[0x7];                                      // 0x01E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationLeftSpecific;                            // 0x01E8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationRight;                                   // 0x0210(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_211[0x7];                                      // 0x0211(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationRightSpecific;                           // 0x0218(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationUp;                                      // 0x0240(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_241[0x7];                                      // 0x0241(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationUpSpecific;                              // 0x0248(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationDown;                                    // 0x0270(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_271[0x7];                                      // 0x0271(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationDownSpecific;                            // 0x0278(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationNext;                                    // 0x02A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_2A1[0x7];                                      // 0x02A1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationNextSpecific;                            // 0x02A8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUISelectableNavigationMode                   NavigationPrev;                                    // 0x02D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_2D1[0x7];                                      // 0x02D1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIComponentReference                NavigationPrevSpecific;                            // 0x02D8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	TMap<EStateTransferType, struct FAnimationPlayInfo> AnimationConfig;                             // 0x0300(0x0050)(Edit, NativeAccessSpecifierPublic)
-	uint8                                         Pad_350[0x8];                                      // 0x0350(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class ULevelSequence*>                 AllAnims;                                          // 0x0358(0x0010)(Edit, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(bool CurrentSelfInteractive)>  OnSelfInteractiveChanged;                          // 0x0368(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	bool                                          IsSelfInteractive;                                 // 0x0390(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bCanClickWhenDisable;                              // 0x0391(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_392[0x16];                                     // 0x0392(0x0016)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void()>                             FocusListenerDelegate;                             // 0x03A8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void()>                             UnFocusListenerDelegate;                           // 0x03D0(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static void ResetSelectableDelegate();
-	static void SetSelectableDelegate(const TDelegate<void(class UUISelectableComponent* SelectableComponent, bool bCreate)>& Delegate);
-	static void SetShieldMobileHighlight(const bool Value);
-	static void SetShieldPCPress(const bool Value);
-
-	void ApplySelectionState(bool bImmediateSet);
-	bool GetCanClickWhenDisable();
-	EUISelectableSelectionState GetSelectionState();
-	bool GetSelfInteractive();
-	void NotifyFocusListener();
-	void NotifyUnFocusListener();
-	void PlayUIAnimationByPlayInfo(const struct FAnimationPlayInfo& PlayInfo);
-	void SetCanClickWhenDisable(bool CanClickEnbale);
-	void SetHighlightedColor(const struct FColor& NewColor);
-	void SetHighlightedSprite(class ULGUISpriteData_BaseObject* NewSprite);
-	void SetIsCustomAnim(bool bIsCustomAnim);
-	void SetIsCustomTransition(bool bIsCustomTransition);
-	void SetNavigationDown(EUISelectableNavigationMode value);
-	void SetNavigationDownExplicit(class UUISelectableComponent* value);
-	void SetNavigationGroup(class UUINavigationGroupComponent* Component);
-	void SetNavigationGroupParent(class UUISelectableComponent* Component);
-	void SetNavigationLeft(EUISelectableNavigationMode value);
-	void SetNavigationLeftExplicit(class UUISelectableComponent* value);
-	void SetNavigationNext(EUISelectableNavigationMode value);
-	void SetNavigationNextExplicit(class UUISelectableComponent* value);
-	void SetNavigationPrev(EUISelectableNavigationMode value);
-	void SetNavigationPrevExplicit(class UUISelectableComponent* value);
-	void SetNavigationRight(EUISelectableNavigationMode value);
-	void SetNavigationRightExplicit(class UUISelectableComponent* value);
-	void SetNavigationUp(EUISelectableNavigationMode value);
-	void SetNavigationUpExplicit(class UUISelectableComponent* value);
-	void SetNormalColor(const struct FColor& NewColor);
-	void SetNormalSprite(class ULGUISpriteData_BaseObject* NewSprite);
-	void SetPressedColor(const struct FColor& NewColor);
-	void SetPressedSprite(class ULGUISpriteData_BaseObject* NewSprite);
-	void SetScrollView(class UUIScrollViewWithScrollbarComponent* Component);
-	void SetSelectionState(EUISelectableSelectionState NewState);
-	void SetSelfInteractive(bool InteractiveEnable);
-	void SetTransitionTarget(class AUIBaseActor* value);
-
-	class ULGUISpriteData_BaseObject* GetDisabledSprite() const;
-	struct FColor GetHighlightedColor() const;
-	class ULGUISpriteData_BaseObject* GetHighlightedSprite() const;
-	EUISelectableNavigationMode GetNavigationDown() const;
-	class UUISelectableComponent* GetNavigationDownExplicit() const;
-	EUISelectableNavigationMode GetNavigationLeft() const;
-	class UUISelectableComponent* GetNavigationLeftExplicit() const;
-	EUISelectableNavigationMode GetNavigationNext() const;
-	class UUISelectableComponent* GetNavigationNextExplicit() const;
-	EUISelectableNavigationMode GetNavigationPrev() const;
-	class UUISelectableComponent* GetNavigationPrevExplicit() const;
-	EUISelectableNavigationMode GetNavigationRight() const;
-	class UUISelectableComponent* GetNavigationRightExplicit() const;
-	EUISelectableNavigationMode GetNavigationUp() const;
-	class UUISelectableComponent* GetNavigationUpExplicit() const;
-	struct FColor GetNormalColor() const;
-	class ULGUISpriteData_BaseObject* GetNormalSprite() const;
-	struct FColor GetPressedColor() const;
-	class ULGUISpriteData_BaseObject* GetPressedSprite() const;
-	class ULGUISpriteData_BaseObject* GetSelectedSprite() const;
-	class AUIBaseActor* GetTransitionTarget() const;
-	bool IsInteractable() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISelectableComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISelectableComponent")
-	}
-	static class UUISelectableComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISelectableComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUISelectableComponent;
-
-// Class LGUI.UIScrollbarComponent
-// 0x0080 (0x0478 - 0x03F8)
-class UUIScrollbarComponent final : public UUISelectableComponent
-{
-public:
-	uint8                                         Pad_3F8[0x8];                                      // 0x03F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         Value;                                             // 0x0400(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         Size;                                              // 0x0404(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            HandleActor;                                       // 0x0408(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUIScrollbarDirectionType                     DirectionType;                                     // 0x0410(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_411[0x3];                                      // 0x0411(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIItem>                 Handle;                                            // 0x0414(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 HandleArea;                                        // 0x041C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_424[0x1C];                                     // 0x0424(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x0440(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AActor>                  ScrollViewBackgroundActor;                         // 0x0458(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 ScrollViewBackgroundComponent;                     // 0x0460(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          MainScrollbar;                                     // 0x0468(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_469[0x3];                                      // 0x0469(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         ViewId;                                            // 0x046C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_470[0x8];                                      // 0x0470(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static void ResetScrollbarDelegate();
-	static void SetScrollbarDelegate(const TDelegate<void(class UUIScrollbarComponent* ScrollbarComponent, bool ativeOrInactive)>& Delegate);
-
-	void ChangeSchedule(ELGUINavigationDirection InDirection);
-	struct FLGUIDelegateHandleWrapper RegisterSlideEvent(const TDelegate<void(float InFloat)>& InDelegate);
-	void SetSize(float InSize);
-	void SetValue(float InValue, bool FireEvent);
-	void SetValueAndSize(float InValue, float InSize, bool FireEvent);
-	void UnregisterSlideEvent(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-
-	float GetSize() const;
-	float GetValue() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIScrollbarComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIScrollbarComponent")
-	}
-	static class UUIScrollbarComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIScrollbarComponent>();
-	}
-};
-DUMPER7_ASSERTS_UUIScrollbarComponent;
-
 // Class LGUI.UIArtText
 // 0x00B0 (0x0870 - 0x07C0)
-class UUIArtText final : public UUIBatchGeometryRenderable
+class UUIArtText final : public UUIBatchGeometryRenderable, public ILGUITextAnimationTarget
 {
 public:
-	uint8                                         Pad_7B8[0x8];                                      // 0x07B8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class ULGUIArtTextData*                       ArtTextData;                                       // 0x07C0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class FString                                 Text;                                              // 0x07C8(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	float                                         Size;                                              // 0x07D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -5532,33 +3635,6 @@ public:
 };
 DUMPER7_ASSERTS_AUIArtTextActor;
 
-// Class LGUI.LGUICustomDeviceMarginsParam
-// 0x00A0 (0x00D8 - 0x0038)
-class ULGUICustomDeviceMarginsParam final : public UDataAsset
-{
-public:
-	TMap<class FString, struct FDeviceMarginSelection> CustomDeviceMargins;                          // 0x0038(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-	TMap<class FName, struct FMargin>             DeviceMarginsOpthions;                             // 0x0088(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-
-public:
-	TArray<class FString> GetMarginOptionNames() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUICustomDeviceMarginsParam")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUICustomDeviceMarginsParam")
-	}
-	static class ULGUICustomDeviceMarginsParam* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUICustomDeviceMarginsParam>();
-	}
-};
-DUMPER7_ASSERTS_ULGUICustomDeviceMarginsParam;
-
 // Class LGUI.UIAudioDataAsset
 // 0x0050 (0x0088 - 0x0038)
 class UUIAudioDataAsset final : public UDataAsset
@@ -5616,35 +3692,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIAudioManager;
-
-// Class LGUI.UIEffectTextAnimation_PositionWaveProperty
-// 0x0010 (0x0068 - 0x0058)
-class UUIEffectTextAnimation_PositionWaveProperty final : public UUIEffectTextAnimation_PropertyWithWave
-{
-public:
-	struct FVector                                position;                                          // 0x0058(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetPosition(const struct FVector& value);
-
-	struct FVector GetPosition() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_PositionWaveProperty")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PositionWaveProperty")
-	}
-	static class UUIEffectTextAnimation_PositionWaveProperty* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_PositionWaveProperty>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_PositionWaveProperty;
 
 // Class LGUI.UIPostProcessRenderable
 // 0x0050 (0x0610 - 0x05C0)
@@ -5716,40 +3763,6 @@ public:
 };
 DUMPER7_ASSERTS_UUIBackgroundBlur;
 
-// Class LGUI.UISpineSequenceController
-// 0x0030 (0x00F0 - 0x00C0)
-class UUISpineSequenceController final : public UActorComponent
-{
-public:
-	class FString                                 AnimName;                                          // 0x00C0(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         AnimTime;                                          // 0x00D0(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         AnimDuration;                                      // 0x00D4(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         MixDuration;                                       // 0x00D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         MixTime;                                           // 0x00DC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class USpineSkeletonAnimationComponent*       SpineSkeletonAnimationComponent;                   // 0x00E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UTrackEntry*                            TrackEntry;                                        // 0x00E8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	void SetAnimTime(float NewAnimTime);
-
-	float GetAnimTime() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISpineSequenceController")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISpineSequenceController")
-	}
-	static class UUISpineSequenceController* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISpineSequenceController>();
-	}
-};
-DUMPER7_ASSERTS_UUISpineSequenceController;
-
 // Class LGUI.UIPostProcessBaseActor
 // 0x0000 (0x03F0 - 0x03F0)
 class AUIPostProcessBaseActor : public AUIBaseActor
@@ -5792,41 +3805,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_AUIBackgroundBlurActor;
-
-// Class LGUI.UIEffectTextAnimation_RandomSelector
-// 0x0010 (0x0048 - 0x0038)
-class UUIEffectTextAnimation_RandomSelector final : public UUIEffectTextAnimation_Selector
-{
-public:
-	int32                                         seed;                                              // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         start;                                             // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         end;                                               // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetEnd(float value);
-	void SetSeed(int32 value);
-	void SetStart(float value);
-
-	float GetEnd() const;
-	int32 GetSeed() const;
-	float GetStart() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIEffectTextAnimation_RandomSelector")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIEffectTextAnimation_RandomSelector")
-	}
-	static class UUIEffectTextAnimation_RandomSelector* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIEffectTextAnimation_RandomSelector>();
-	}
-};
-DUMPER7_ASSERTS_UUIEffectTextAnimation_RandomSelector;
 
 // Class LGUI.UIBackgroundPixelate
 // 0x0010 (0x0620 - 0x0610)
@@ -5906,36 +3884,6 @@ public:
 };
 DUMPER7_ASSERTS_ULevelSequencePrefabData;
 
-// Class LGUI.UISpineManager
-// 0x0068 (0x0098 - 0x0030)
-class UUISpineManager final : public UObject
-{
-public:
-	TArray<class USpineSkeletonAnimationComponent*> SpineSkeletonAnimationComponents;                // 0x0030(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TMap<class USpineSkeletonAnimationComponent*, float> SpinePlayRates;                             // 0x0040(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_90[0x8];                                       // 0x0090(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetGlobalPlayRate(float NewPlayRate);
-
-	float GetGlobalPlayRate(float NewPlayRate) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISpineManager")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISpineManager")
-	}
-	static class UUISpineManager* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUISpineManager>();
-	}
-};
-DUMPER7_ASSERTS_UUISpineManager;
-
 // Class LGUI.LGUICreateGeometryHelper
 // 0x0010 (0x0040 - 0x0030)
 class ULGUICreateGeometryHelper final : public UObject
@@ -5993,31 +3941,6 @@ public:
 };
 DUMPER7_ASSERTS_ULGUIUpdateGeometryHelper;
 
-// Class LGUI.SpriteTransitionUtil
-// 0x0000 (0x0030 - 0x0030)
-class USpriteTransitionUtil final : public UBlueprintFunctionLibrary
-{
-public:
-	static void SetColorTweener(class UUISprite* Sprite, const struct FSpriteTransitionOfState& Info, class ULTweener** Tweener);
-	static void SetSpriteByTransitionInfo(class UUISprite* Sprite, const struct FSpriteTransitionOfState& Info);
-	static void SetSpriteSize(class UUISprite* Sprite, bool bSnapSize, float Width, float Height);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SpriteTransitionUtil")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SpriteTransitionUtil")
-	}
-	static class USpriteTransitionUtil* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USpriteTransitionUtil>();
-	}
-};
-DUMPER7_ASSERTS_USpriteTransitionUtil;
-
 // Class LGUI.UIBatchGeometryRenderable_BP
 // 0x0010 (0x07D0 - 0x07C0)
 class UUIBatchGeometryRenderable_BP final : public UUIBatchGeometryRenderable
@@ -6050,53 +3973,188 @@ public:
 };
 DUMPER7_ASSERTS_UUIBatchGeometryRenderable_BP;
 
-// Class LGUI.UISpriteActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUISpriteActor final : public AUIBaseActor
+// Class LGUI.UISelectableComponent
+// 0x0300 (0x0400 - 0x0100)
+class UUISelectableComponent : public ULGUIBehaviour, public ILGUIPointerEnterExitInterface, public ILGUIPointerDownUpInterface, public ILGUIPointerSelectDeselectInterface, public ILGUIPointerClickInterface
 {
 public:
-	class UUISprite*                              UISprite;                                          // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TWeakObjectPtr<class AUIBaseActor>            TransitionActor;                                   // 0x0120(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          AllowEventBubbleUp;                                // 0x0128(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUISelectableTransitionType                   Transition;                                        // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_12A[0x6];                                      // 0x012A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULTweener*                              TransitionTweener;                                 // 0x0130(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 NormalColor;                                       // 0x0138(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 HighlightedColor;                                  // 0x013C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 PressedColor;                                      // 0x0140(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 DisabledColor;                                     // 0x0144(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 SelectedColor;                                     // 0x0148(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         FadeDuration;                                      // 0x014C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULGUISpriteData_BaseObject*             NormalSprite;                                      // 0x0150(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULGUISpriteData_BaseObject*             HighlightedSprite;                                 // 0x0158(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULGUISpriteData_BaseObject*             PressedSprite;                                     // 0x0160(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULGUISpriteData_BaseObject*             DisabledSprite;                                    // 0x0168(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULGUISpriteData_BaseObject*             SelectedSprite;                                    // 0x0170(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            NormalItem;                                        // 0x0178(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            HighlightedItem;                                   // 0x0180(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            PressedItem;                                       // 0x0188(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            DisabledItem;                                      // 0x0190(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            SelectedItem;                                      // 0x0198(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUISelectableSelectionState                   CurrentSelectionState;                             // 0x01A0(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1A1[0x3];                                      // 0x01A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bApplyColorToChildren;                             // 0x01A4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAutoScrollOnSelected;                             // 0x01A5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1A6[0x2];                                      // 0x01A6(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AActor>                  NavigationGroupParentComponentActor;               // 0x01A8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUISelectableComponent>  NavigationGroupParentComponent;                    // 0x01B0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AActor>                  NavigationGroupComponentActor;                     // 0x01B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUINavigationGroupComponent> NavigationGroupComponent;                      // 0x01C0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AActor>                  ScrollViewActor;                                   // 0x01C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIScrollViewWithScrollbarComponent> ScrollViewComponent;                   // 0x01D0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUISelectableTransitionComponent> TransitionComp;                           // 0x01D8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationLeft;                                    // 0x01E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1E1[0x7];                                      // 0x01E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationLeftSpecific;                            // 0x01E8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationRight;                                   // 0x0210(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_211[0x7];                                      // 0x0211(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationRightSpecific;                           // 0x0218(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationUp;                                      // 0x0240(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_241[0x7];                                      // 0x0241(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationUpSpecific;                              // 0x0248(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationDown;                                    // 0x0270(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_271[0x7];                                      // 0x0271(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationDownSpecific;                            // 0x0278(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationNext;                                    // 0x02A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_2A1[0x7];                                      // 0x02A1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationNextSpecific;                            // 0x02A8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUISelectableNavigationMode                   NavigationPrev;                                    // 0x02D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_2D1[0x7];                                      // 0x02D1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIComponentReference                NavigationPrevSpecific;                            // 0x02D8(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	TMap<EStateTransferType, struct FAnimationPlayInfo> AnimationConfig;                             // 0x0300(0x0050)(Edit, NativeAccessSpecifierPublic)
+	uint8                                         Pad_350[0x8];                                      // 0x0350(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class ULevelSequence*>                 AllAnims;                                          // 0x0358(0x0010)(Edit, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(bool CurrentSelfInteractive)>  OnSelfInteractiveChanged;                          // 0x0368(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	bool                                          IsSelfInteractive;                                 // 0x0390(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bCanClickWhenDisable;                              // 0x0391(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_392[0x16];                                     // 0x0392(0x0016)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void()>                             FocusListenerDelegate;                             // 0x03A8(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void()>                             UnFocusListenerDelegate;                           // 0x03D0(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	bool                                          bEnterExitIndependentOfChildren;                   // 0x03F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bSheildStateChangeExpression;                      // 0x03F9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3FA[0x6];                                      // 0x03FA(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static void ResetSelectableDelegate();
+	static void SetSelectableDelegate(const TDelegate<void(class UUISelectableComponent* SelectableComponent, bool bCreate)>& Delegate);
+	static void SetShieldMobileHighlight(const bool Value);
+	static void SetShieldPCPress(const bool Value);
+
+	void ApplySelectionState(bool bImmediateSet);
+	bool GetCanClickWhenDisable();
+	EUISelectableSelectionState GetSelectionState();
+	bool GetSelfInteractive();
+	void NotifyFocusListener();
+	void NotifyUnFocusListener();
+	void PlayUIAnimationByPlayInfo(const struct FAnimationPlayInfo& PlayInfo);
+	void SetCanClickWhenDisable(bool CanClickEnbale);
+	void SetHighlightedColor(const struct FColor& NewColor);
+	void SetHighlightedSprite(class ULGUISpriteData_BaseObject* NewSprite);
+	void SetIsCustomAnim(bool bIsCustomAnim);
+	void SetIsCustomTransition(bool bIsCustomTransition);
+	void SetNavigationDown(EUISelectableNavigationMode value);
+	void SetNavigationDownExplicit(class UUISelectableComponent* value);
+	void SetNavigationGroup(class UUINavigationGroupComponent* Component);
+	void SetNavigationGroupParent(class UUISelectableComponent* Component);
+	void SetNavigationLeft(EUISelectableNavigationMode value);
+	void SetNavigationLeftExplicit(class UUISelectableComponent* value);
+	void SetNavigationNext(EUISelectableNavigationMode value);
+	void SetNavigationNextExplicit(class UUISelectableComponent* value);
+	void SetNavigationPrev(EUISelectableNavigationMode value);
+	void SetNavigationPrevExplicit(class UUISelectableComponent* value);
+	void SetNavigationRight(EUISelectableNavigationMode value);
+	void SetNavigationRightExplicit(class UUISelectableComponent* value);
+	void SetNavigationUp(EUISelectableNavigationMode value);
+	void SetNavigationUpExplicit(class UUISelectableComponent* value);
+	void SetNormalColor(const struct FColor& NewColor);
+	void SetNormalSprite(class ULGUISpriteData_BaseObject* NewSprite);
+	void SetPressedColor(const struct FColor& NewColor);
+	void SetPressedSprite(class ULGUISpriteData_BaseObject* NewSprite);
+	void SetScrollView(class UUIScrollViewWithScrollbarComponent* Component);
+	void SetSelectionState(EUISelectableSelectionState NewState);
+	void SetSelfInteractive(bool InteractiveEnable);
+	void SetTransitionTarget(class AUIBaseActor* value);
+
+	class ULGUISpriteData_BaseObject* GetDisabledSprite() const;
+	struct FColor GetHighlightedColor() const;
+	class ULGUISpriteData_BaseObject* GetHighlightedSprite() const;
+	EUISelectableNavigationMode GetNavigationDown() const;
+	class UUISelectableComponent* GetNavigationDownExplicit() const;
+	EUISelectableNavigationMode GetNavigationLeft() const;
+	class UUISelectableComponent* GetNavigationLeftExplicit() const;
+	EUISelectableNavigationMode GetNavigationNext() const;
+	class UUISelectableComponent* GetNavigationNextExplicit() const;
+	EUISelectableNavigationMode GetNavigationPrev() const;
+	class UUISelectableComponent* GetNavigationPrevExplicit() const;
+	EUISelectableNavigationMode GetNavigationRight() const;
+	class UUISelectableComponent* GetNavigationRightExplicit() const;
+	EUISelectableNavigationMode GetNavigationUp() const;
+	class UUISelectableComponent* GetNavigationUpExplicit() const;
+	struct FColor GetNormalColor() const;
+	class ULGUISpriteData_BaseObject* GetNormalSprite() const;
+	struct FColor GetPressedColor() const;
+	class ULGUISpriteData_BaseObject* GetPressedSprite() const;
+	class ULGUISpriteData_BaseObject* GetSelectedSprite() const;
+	class AUIBaseActor* GetTransitionTarget() const;
+	bool IsInteractable() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UISpriteActor")
+		STATIC_CLASS_IMPL("UISelectableComponent")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UISpriteActor")
+		STATIC_NAME_IMPL(L"UISelectableComponent")
 	}
-	static class AUISpriteActor* GetDefaultObj()
+	static class UUISelectableComponent* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<AUISpriteActor>();
+		return GetDefaultObjImpl<UUISelectableComponent>();
 	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+	bool OnPointerDown(class ULGUIPointerEventData* eventData);
+	bool OnPointerUp(class ULGUIPointerEventData* eventData);
+	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
+	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
 };
-DUMPER7_ASSERTS_AUISpriteActor;
+DUMPER7_ASSERTS_UUISelectableComponent;
 
 // Class LGUI.UIButtonComponent
-// 0x0288 (0x0680 - 0x03F8)
-class UUIButtonComponent : public UUISelectableComponent
+// 0x0288 (0x0688 - 0x0400)
+class UUIButtonComponent : public UUISelectableComponent, public ILGUIPointerDragInterface
 {
 public:
-	uint8                                         Pad_3F8[0x8];                                      // 0x03F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnClick;                                           // 0x0400(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_418[0x18];                                     // 0x0418(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bAllowChangeCursorStyleWhenEnter;                  // 0x0430(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_431[0x7];                                      // 0x0431(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void()>                             OnClickCallBack;                                   // 0x0438(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPointDownCallBack;                               // 0x0460(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPointUpCallBack;                                 // 0x0488(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPointCancelCallBack;                             // 0x04B0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPointEnterCallBack;                              // 0x04D8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnPointExitCallBack;                               // 0x0500(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0528(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerDragCallBack;                   // 0x0550(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0578(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	struct FSoftObjectPath                        AkAudioEvent;                                      // 0x05A0(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x05C0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TMap<EButtonAudioStateTransferType, struct FSoftObjectPath> AudioConfig;                         // 0x05E8(0x0050)(Edit, NativeAccessSpecifierPublic)
-	struct FSoftObjectPath                        LongPressAudioEvent;                               // 0x0638(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(EButtonAudioStateTransferType StateTransfer, const class FString& EventName)> OnPostAudioStateEvent; // 0x0658(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	struct FLGUIDrawableEvent                     OnClick;                                           // 0x0408(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_420[0x18];                                     // 0x0420(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bAllowChangeCursorStyleWhenEnter;                  // 0x0438(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_439[0x7];                                      // 0x0439(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void()>                             OnClickCallBack;                                   // 0x0440(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPointDownCallBack;                               // 0x0468(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPointUpCallBack;                                 // 0x0490(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPointCancelCallBack;                             // 0x04B8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPointEnterCallBack;                              // 0x04E0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnPointExitCallBack;                               // 0x0508(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0530(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerDragCallBack;                   // 0x0558(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0580(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	struct FSoftObjectPath                        AkAudioEvent;                                      // 0x05A8(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x05C8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TMap<EButtonAudioStateTransferType, struct FSoftObjectPath> AudioConfig;                         // 0x05F0(0x0050)(Edit, NativeAccessSpecifierPublic)
+	struct FSoftObjectPath                        LongPressAudioEvent;                               // 0x0640(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(EButtonAudioStateTransferType StateTransfer, const class FString& EventName)> OnPostAudioStateEvent; // 0x0660(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
 
 public:
 	bool OnPointerDown_Implementation(class ULGUIPointerEventData* eventData);
@@ -6116,15 +4174,19 @@ public:
 	{
 		return GetDefaultObjImpl<UUIButtonComponent>();
 	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIButtonComponent;
 
 // Class LGUI.UIComboBox
 // 0x0038 (0x00F8 - 0x00C0)
-class UUIComboBox final : public UActorComponent
+class UUIComboBox final : public UActorComponent, public ILGUIPointerSelectDeselectInterface
 {
 public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class AUIBaseActor*                           _RootUIActor;                                      // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class AUIBaseActor*                           _SrcItemActor;                                     // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_D8[0x20];                                      // 0x00D8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
@@ -6145,38 +4207,18 @@ public:
 	{
 		return GetDefaultObjImpl<UUIComboBox>();
 	}
+
+public:
+	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
+	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIComboBox;
 
-// Class LGUI.UISpineActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUISpineActor final : public AUIBaseActor
-{
-public:
-	class UUISpineRenderable*                     UISpine;                                           // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UISpineActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UISpineActor")
-	}
-	static class AUISpineActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUISpineActor>();
-	}
-};
-DUMPER7_ASSERTS_AUISpineActor;
-
 // Class LGUI.UIComboBoxItem
 // 0x0030 (0x00F0 - 0x00C0)
-class UUIComboBoxItem final : public UActorComponent
+class UUIComboBoxItem final : public UActorComponent, public ILGUIPointerClickInterface
 {
 public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class AUIBaseActor*                           _RootUIActor;                                      // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class AUITextActor*                           _TextActor;                                        // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class AUISpriteActor*                         _HighlightSpriteActor;                             // 0x00D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -6195,41 +4237,91 @@ public:
 	{
 		return GetDefaultObjImpl<UUIComboBoxItem>();
 	}
+
+public:
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIComboBoxItem;
 
-// Class LGUI.UISpriteSheetTexturePlayer
-// 0x0018 (0x00F8 - 0x00E0)
-class UUISpriteSheetTexturePlayer final : public ULGUIImageSequencePlayer
+// Class LGUI.UIContainerActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUIContainerActor : public AUIBaseActor
 {
 public:
-	TWeakObjectPtr<class UUITexture>              texture;                                           // 0x00E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         widthCount;                                        // 0x00E8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         heightCount;                                       // 0x00EC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetHeightCount(int32 value);
-	void SetWidthCount(int32 value);
-
-	int32 GetHeightCount() const;
-	int32 GetWidthCount() const;
+	class UUIItem*                                UIItem;                                            // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UISpriteSheetTexturePlayer")
+		STATIC_CLASS_IMPL("UIContainerActor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UISpriteSheetTexturePlayer")
+		STATIC_NAME_IMPL(L"UIContainerActor")
 	}
-	static class UUISpriteSheetTexturePlayer* GetDefaultObj()
+	static class AUIContainerActor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUISpriteSheetTexturePlayer>();
+		return GetDefaultObjImpl<AUIContainerActor>();
 	}
 };
-DUMPER7_ASSERTS_UUISpriteSheetTexturePlayer;
+DUMPER7_ASSERTS_AUIContainerActor;
+
+// Class LGUI.UIGeometryModifierBase
+// 0x0020 (0x00E0 - 0x00C0)
+class UUIGeometryModifierBase : public UActorComponent
+{
+public:
+	int32                                         executeOrder;                                      // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FName                                   componentName;                                     // 0x00C4(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bModifierEnabled;                                  // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_D1[0xF];                                       // 0x00D1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetModifierEnable(bool bNewEnabled);
+
+	bool GetModifierEnable() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIGeometryModifierBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIGeometryModifierBase")
+	}
+	static class UUIGeometryModifierBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIGeometryModifierBase>();
+	}
+};
+DUMPER7_ASSERTS_UUIGeometryModifierBase;
+
+// Class LGUI.UITextAdditionalUVModifier
+// 0x0018 (0x00F8 - 0x00E0)
+class UUITextAdditionalUVModifier final : public UUIGeometryModifierBase
+{
+public:
+	uint8                                         Pad_E0[0x18];                                      // 0x00E0(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAdditionalUV(int32 AdditionalUVChannel, const struct FVector2D& UV);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITextAdditionalUVModifier")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITextAdditionalUVModifier")
+	}
+	static class UUITextAdditionalUVModifier* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITextAdditionalUVModifier>();
+	}
+};
+DUMPER7_ASSERTS_UUITextAdditionalUVModifier;
 
 // Class LGUI.UICustomDepthStencilMask
 // 0x0010 (0x0620 - 0x0610)
@@ -6290,31 +4382,6 @@ public:
 };
 DUMPER7_ASSERTS_AUICustomDepthStencilMaskActor;
 
-// Class LGUI.UITextTransition
-// 0x0070 (0x0340 - 0x02D0)
-class UUITextTransition final : public UUITransitionBase
-{
-public:
-	struct FTextTransitionInfo                    TransitionInfo;                                    // 0x02D0(0x0060)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	class ULTweener*                              FontColorTweener;                                  // 0x0330(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class ULTweener*                              OutlineColorTweener;                               // 0x0338(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UITextTransition")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UITextTransition")
-	}
-	static class UUITextTransition* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUITextTransition>();
-	}
-};
-DUMPER7_ASSERTS_UUITextTransition;
-
 // Class LGUI.UICustomMesh
 // 0x0050 (0x0810 - 0x07C0)
 class UUICustomMesh final : public UUIBatchGeometryRenderable
@@ -6371,29 +4438,6 @@ public:
 };
 DUMPER7_ASSERTS_AUICustomMeshActor;
 
-// Class LGUI.UIStaticMeshActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AUIStaticMeshActor final : public AUIBaseActor
-{
-public:
-	class UUIStaticMesh*                          UIStaticMesh;                                      // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIStaticMeshActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIStaticMeshActor")
-	}
-	static class AUIStaticMeshActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AUIStaticMeshActor>();
-	}
-};
-DUMPER7_ASSERTS_AUIStaticMeshActor;
-
 // Class LGUI.UIDirectMeshRenderable
 // 0x0020 (0x05E0 - 0x05C0)
 #pragma pack(push, 0x1)
@@ -6426,10 +4470,9 @@ DUMPER7_ASSERTS_UUIDirectMeshRenderable;
 
 // Class LGUI.UIDraggableComponent
 // 0x01F0 (0x02F0 - 0x0100)
-class UUIDraggableComponent final : public ULGUIBehaviour
+class UUIDraggableComponent final : public ULGUIBehaviour, public ILGUIPointerDownUpInterface, public ILGUIPointerDragInterface, public ILGUIPointerScrollInterface, public ILGUIPointerEnterExitInterface, public ILGUIPointerInterruptInterface
 {
 public:
-	uint8                                         Pad_100[0x28];                                     // 0x0100(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
 	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerDownCallBack;                   // 0x0128(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
 	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerUpCallBack;                     // 0x0150(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
 	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerCancelCallBack;                 // 0x0178(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
@@ -6462,46 +4505,194 @@ public:
 	{
 		return GetDefaultObjImpl<UUIDraggableComponent>();
 	}
+
+public:
+	bool OnPointerDown(class ULGUIPointerEventData* eventData);
+	bool OnPointerUp(class ULGUIPointerEventData* eventData);
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerScroll(class ULGUIPointerEventData* eventData);
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+	bool NeedInterrupt(class ULGUIBaseEventData* EventData);
 };
 DUMPER7_ASSERTS_UUIDraggableComponent;
 
-// Class LGUI.UISpriteBase_BP
-// 0x0010 (0x07E0 - 0x07D0)
-class UUISpriteBase_BP final : public UUISpriteBase
+// Class LGUI.UIText
+// 0x03F0 (0x0BB0 - 0x07C0)
+class UUIText final : public UUIBatchGeometryRenderable, public MIPad::Pad<0x60, 0x818>, public ILGUITextAnimationTarget
 {
 public:
-	class ULGUICreateGeometryHelper*              createGeometryHelper;                              // 0x07D0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class ULGUIUpdateGeometryHelper*              updateGeometryHelper;                              // 0x07D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class ULGUIFontData_BaseObject*               font;                                              // 0x0820(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FString                                 text;                                              // 0x0828(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         size;                                              // 0x0838(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              spacePercentage;                                   // 0x083C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              space;                                             // 0x0844(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         spacePadding;                                      // 0x084C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         outlineSize;                                       // 0x0850(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 outlineColor;                                      // 0x0854(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int16                                         glowSize;                                          // 0x0858(0x0002)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_85A[0x2];                                      // 0x085A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 glowColor;                                         // 0x085C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUITextParagraphHorizontalAlign               hAlign;                                            // 0x0860(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUITextParagraphVerticalAlign                 vAlign;                                            // 0x0861(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUITextOverflowType                           overflowType;                                      // 0x0862(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          verticalOverflowBestFitSwitch;                     // 0x0863(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         maxWidth;                                          // 0x0864(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         maxHeight;                                         // 0x0868(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bMaxWidthLimited;                                  // 0x086C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bMaxHeightLimited;                                 // 0x086D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          adjustWidth;                                       // 0x086E(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          adjustHeight;                                      // 0x086F(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          NeedCustomerLimitWidth;                            // 0x0870(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_871[0x3];                                      // 0x0871(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         CustomerLimitWidth;                                // 0x0874(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bVerticalText;                                     // 0x0878(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bVerticalRightToLeft;                              // 0x0879(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUITextFontStyle                              fontStyle;                                         // 0x087A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          richText;                                          // 0x087B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bApplyAlphaOnRichText;                             // 0x087C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bFilterAnoRichTag;                                 // 0x087D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bBestFit;                                          // 0x087E(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bRichTextTextureBestFit;                           // 0x087F(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAlignCenter;                                      // 0x0880(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIgnoreWordRules;                                  // 0x0881(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAutoEllipsis;                                     // 0x0882(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAutoEllipsisSplitWord;                            // 0x0883(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_884[0x4];                                      // 0x0884(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         BestFitMinSize;                                    // 0x0888(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bCalculateOutlineSize;                             // 0x088C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_88D[0x3];                                      // 0x088D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class FString>                         hyperlinks;                                        // 0x0890(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	bool                                          bFilterHyperLinks;                                 // 0x08A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8A1[0x3];                                      // 0x08A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         hyperLinksClickAreaRatio;                          // 0x08A4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bEnableHyperLinksHighlight;                        // 0x08A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8A9[0x3];                                      // 0x08A9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 HyperLinksHoverColor;                              // 0x08AC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8B0[0x1];                                      // 0x08B0(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bUseGradientUV2;                                   // 0x08B1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bOutlineAlphaIndependent;                          // 0x08B2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bOutlineUV3SetOriginTextUV;                        // 0x08B3(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUseUV1AsGlyphType;                                // 0x08B4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bGlowAlphaInherit;                                 // 0x08B5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bGlowAlphaIndependent;                             // 0x08B6(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8B7[0x1];                                      // 0x08B7(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(const class FString& HyperLink)> OnHyperLinkClickCallBack;                        // 0x08B8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8E0[0x80];                                     // 0x08E0(0x0080)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bEnableTextRenderSystemV2;                         // 0x0960(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_961[0x16F];                                    // 0x0961(0x016F)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUITextClickComponent*                  ClickComponent;                                    // 0x0AD0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_AD8[0x50];                                     // 0x0AD8(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void()>                             OnSelfLanguageChange;                              // 0x0B28(0x0028)(Edit, ZeroConstructor, DisableEditOnInstance, EditConst, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             OnTextureAsyncLoaded;                              // 0x0B50(0x0028)(Edit, ZeroConstructor, DisableEditOnInstance, EditConst, InstancedReference, NativeAccessSpecifierPublic)
+	uint32                                        TranslateId;                                       // 0x0B78(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_B7C[0x24];                                     // 0x0B7C(0x0024)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bGameRichText;                                     // 0x0BA0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_BA1[0xF];                                      // 0x0BA1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void MarkRebuildGeometry_BP();
-	void MarkVertexChanged_BP();
-	void OnBeforeCreateOrUpdateGeometry_BP();
-	void OnCreateGeometry_BP(class ULGUICreateGeometryHelper* InCreateGeometryHelper, class ULGUISpriteData_BaseObject* InSpriteData);
-	void OnUpdateGeometry_BP(class ULGUIUpdateGeometryHelper* InUpdateGoemetryHelper, class ULGUISpriteData_BaseObject* InSpriteData, bool InVertexPositionChanged, bool InVertexUVChanged, bool InVertexColorChanged);
+	static void OnTsLanguageChange();
+	static void SetGmReplaceFontDelegate(const TDelegate<void(class UUIText* uiText)>& Delegate);
+	static void SetLocalTextDelegate(const TDelegate<void(const class FString& TableName, int32 TextKey, class UUIText* uiText)>& Delegate);
+	static void SetLocalTextNewDelegate(const TDelegate<void(const class FString& TextKey, class UUIText* uiText, const bool isMainText)>& Delegate);
+	static void SetTextTranslateDelegate(const TDelegate<void(class UUIText* uiText)>& Delegate);
+	static void SetTsGameRichTextDelegate(const TDelegate<void(const class FString& RichTextType, const TArray<class FString>& Params_0)>& Delegate);
+
+	void AddFloatArgs(float Value);
+	void AddFormatTableInfo(const class FString& ConfigTableName, int32 Key);
+	void AddFormatTableInfoNew(const class FString& Key);
+	void AddInt64Args(int64 Value);
+	void AddIntArgs(int32 Value);
+	void AddStringArgs(const class FString& Value);
+	void Clear();
+	int32 GetDisplayCharLength();
+	int32 GetRealFontSize();
+	struct FVector2D GetRealSize();
+	int32 GetRenderLineCharNum(int32 index);
+	float GetRenderLineHeight(int32 LineIndex);
+	int32 GetRenderLineNum();
+	void GetTextLineNumArray(TArray<int32>* OutArray);
+	struct FVector2D GetTextRenderSize();
+	void OnTextTextureLoaded(const TArray<struct FDynamicAtlasSlotManagedHandle>& ManagedHandle);
+	void SetAdjustHeight(bool newAdjustHeight);
+	void SetAdjustWidth(bool newAdjustWidth);
+	void SetEnableHyperLinksHighlight(bool bEnabled);
+	void SetFilterAnoRichTag(bool bFilter);
+	void SetFilterHyperLinks(bool bNewFilterHyperLinks);
+	void SetFont(class ULGUIFontData_BaseObject* newFont);
+	void SetFontOutlineColor(const struct FColor& NewOutlineColor);
+	void SetFontSize(float newSize);
+	void SetFontSpace(const struct FVector2D& newSpace);
+	void SetFontSpacePadding(int32 NewSpacePadding);
+	void SetFontSpacePercentage(const struct FVector2D& newSpace);
+	void SetFontStyle(EUITextFontStyle newFontStyle);
+	void SetGameRichText(bool value);
+	void SetHyperLinksHoverSpiteActive(bool bActive);
+	void SetMaxHeight(int32 NewMaxHeight);
+	void SetMaxWidth(int32 NewMaxWidth);
+	void SetOverflowType(EUITextOverflowType newOverflowType);
+	void SetParagraphHorizontalAlignment(EUITextParagraphHorizontalAlign newHAlign);
+	void SetParagraphVerticalAlignment(EUITextParagraphVerticalAlign newVAlign);
+	void SetRichText(bool newRichText);
+	void SetText(const class FString& newText, bool DisableTranslate);
+	void SetVerticalRightToLeft(bool newRightToLeft);
+	void SetVerticalText(bool newVerticalText);
+	void ShowText(const class FString& ConfigTableName, int32 Key);
+	void ShowTextNew(const class FString& Key);
+
+	bool GetAdjustHeight() const;
+	bool GetAdjustWidth() const;
+	bool GetAlignCenter() const;
+	bool GetAutoEllipsis() const;
+	bool GetAutoEllipsisSplitWord() const;
+	class ULGUIFontData_BaseObject* GetFont() const;
+	struct FColor GetFontGlowColor() const;
+	int32 GetFontGlowSize() const;
+	struct FColor GetFontOutlineColor() const;
+	int32 GetFontOutlineSize() const;
+	struct FVector2D GetFontSpace() const;
+	struct FVector2D GetFontSpaceFinal() const;
+	int32 GetFontSpacePadding() const;
+	struct FVector2D GetFontSpacePercentage() const;
+	EUITextFontStyle GetFontStyle() const;
+	TArray<class FString> GetHyperlinks() const;
+	int32 GetMaxHeight() const;
+	int32 GetMaxWidth() const;
+	EUITextOverflowType GetOverflowType() const;
+	bool GetRichText() const;
+	float GetSize() const;
+	class FString GetText() const;
+	bool GetVerticalRightToLeft() const;
+	bool GetVerticalText() const;
+	bool IsEnableHyperLinksHighlight() const;
+	bool IsFilterAnoRichTag() const;
+	bool IsFilterHyperLinks() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UISpriteBase_BP")
+		STATIC_CLASS_IMPL("UIText")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UISpriteBase_BP")
+		STATIC_NAME_IMPL(L"UIText")
 	}
-	static class UUISpriteBase_BP* GetDefaultObj()
+	static class UUIText* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUISpriteBase_BP>();
+		return GetDefaultObjImpl<UUIText>();
 	}
 };
-DUMPER7_ASSERTS_UUISpriteBase_BP;
+DUMPER7_ASSERTS_UUIText;
 
 // Class LGUI.UIDrawcallMesh
-// 0x0010 (0x0640 - 0x0630)
+// 0x0010 (0x0690 - 0x0680)
 class UUIDrawcallMesh final : public ULGUIMeshComponent
 {
 public:
-	uint8                                         Pad_630[0x10];                                     // 0x0630(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_680[0x10];                                     // 0x0680(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -6520,27 +4711,27 @@ public:
 DUMPER7_ASSERTS_UUIDrawcallMesh;
 
 // Class LGUI.UIDropdownComponent
-// 0x0108 (0x0500 - 0x03F8)
+// 0x0108 (0x0508 - 0x0400)
 class UUIDropdownComponent final : public UUISelectableComponent
 {
 public:
-	TWeakObjectPtr<class AUIBaseActor>            ListRoot;                                          // 0x03F8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUITextActor>            CaptionText;                                       // 0x0400(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUITextActor>            SecondCaptionText;                                 // 0x0408(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUISpriteActor>          CaptionSprite;                                     // 0x0410(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FLGUIComponentReference                ItemTemplate;                                      // 0x0418(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-	EUIDropdownVerticalPosition                   VerticalPosition;                                  // 0x0440(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          VerticalOverlap;                                   // 0x0441(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUIDropdownHorizontalPosition                 HorizontalPosition;                                // 0x0442(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_443[0x1];                                      // 0x0443(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         Value;                                             // 0x0444(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<struct FUIDropdownOptionData>          Options;                                           // 0x0448(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_458[0x18];                                     // 0x0458(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<TWeakObjectPtr<class UUIDropdownItemComponent>> CreatedItemArray;                         // 0x0470(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	uint8                                         Pad_480[0x18];                                     // 0x0480(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnSelectionChange;                                 // 0x0498(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(int32 InSelectIndex)>          OnSelectChange;                                    // 0x04B0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(bool IsShow)>                  OnPanelActiveChange;                               // 0x04D8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TWeakObjectPtr<class AUIBaseActor>            ListRoot;                                          // 0x0400(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUITextActor>            CaptionText;                                       // 0x0408(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUITextActor>            SecondCaptionText;                                 // 0x0410(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUISpriteActor>          CaptionSprite;                                     // 0x0418(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUIComponentReference                ItemTemplate;                                      // 0x0420(0x0028)(Edit, NoDestructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	EUIDropdownVerticalPosition                   VerticalPosition;                                  // 0x0448(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          VerticalOverlap;                                   // 0x0449(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUIDropdownHorizontalPosition                 HorizontalPosition;                                // 0x044A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_44B[0x1];                                      // 0x044B(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         Value;                                             // 0x044C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<struct FUIDropdownOptionData>          Options;                                           // 0x0450(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_460[0x18];                                     // 0x0460(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TWeakObjectPtr<class UUIDropdownItemComponent>> CreatedItemArray;                         // 0x0478(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	uint8                                         Pad_488[0x18];                                     // 0x0488(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnSelectionChange;                                 // 0x04A0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(int32 InSelectIndex)>          OnSelectChange;                                    // 0x04B8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(bool IsShow)>                  OnPanelActiveChange;                               // 0x04E0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
 
 public:
 	void AddOptions(const TArray<struct FUIDropdownOptionData>& InOptions);
@@ -6582,38 +4773,35 @@ public:
 };
 DUMPER7_ASSERTS_UUIDropdownComponent;
 
-// Class LGUI.UITextAdditionalUVModifier
-// 0x0018 (0x00F8 - 0x00E0)
-class UUITextAdditionalUVModifier final : public UUIGeometryModifierBase
+// Class LGUI.TextureTransitionUtil
+// 0x0000 (0x0030 - 0x0030)
+class UTextureTransitionUtil final : public UBlueprintFunctionLibrary
 {
 public:
-	uint8                                         Pad_E0[0x18];                                      // 0x00E0(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAdditionalUV(int32 AdditionalUVChannel, const struct FVector2D& UV);
+	static void SetTextureByTransitionInfo(class UUITexture* Texture, const struct FTextureTransitionOfState& Info);
+	static void SetTextureSize(class UUITexture* Texture, bool bIsSnapSize, float Width, float Height);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UITextAdditionalUVModifier")
+		STATIC_CLASS_IMPL("TextureTransitionUtil")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UITextAdditionalUVModifier")
+		STATIC_NAME_IMPL(L"TextureTransitionUtil")
 	}
-	static class UUITextAdditionalUVModifier* GetDefaultObj()
+	static class UTextureTransitionUtil* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUITextAdditionalUVModifier>();
+		return GetDefaultObjImpl<UTextureTransitionUtil>();
 	}
 };
-DUMPER7_ASSERTS_UUITextAdditionalUVModifier;
+DUMPER7_ASSERTS_UTextureTransitionUtil;
 
 // Class LGUI.UIDropdownItemComponent
 // 0x0050 (0x0110 - 0x00C0)
-class UUIDropdownItemComponent final : public UActorComponent
+class UUIDropdownItemComponent final : public UActorComponent, public ILGUIPointerClickInterface
 {
 public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class AUITextActor>            TextActor;                                         // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	TWeakObjectPtr<class AUITextActor>            SecondTextActor;                                   // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	TWeakObjectPtr<class AUISpriteActor>          SpriteActor;                                       // 0x00D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -6633,6 +4821,9 @@ public:
 	{
 		return GetDefaultObjImpl<UUIDropdownItemComponent>();
 	}
+
+public:
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIDropdownItemComponent;
 
@@ -6664,55 +4855,87 @@ public:
 };
 DUMPER7_ASSERTS_UGeometryHandle;
 
-// Class LGUI.UIToggleGroupComponent
-// 0x0080 (0x0140 - 0x00C0)
-class UUIToggleGroupComponent final : public UActorComponent
+// Class LGUI.UISelectableTransitionComponent
+// 0x0010 (0x0110 - 0x0100)
+class UUISelectableTransitionComponent : public ULGUIBehaviour
 {
 public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIToggleComponent>      LastSelect;                                        // 0x00C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<TWeakObjectPtr<class UUIToggleComponent>> ToggleCollection;                               // 0x00D0(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	bool                                          bAllowNoneSelected;                                // 0x00E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_E1[0x1F];                                      // 0x00E1(0x001F)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnToggle;                                          // 0x0100(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	bool                                          AllowEventBubbleUp;                                // 0x0118(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_119[0x3];                                      // 0x0119(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUIToggleComponent>      Selected;                                          // 0x011C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TWeakObjectPtr<class UUIToggleComponent>      Highlighted;                                       // 0x0124(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_12C[0x4];                                      // 0x012C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<TWeakObjectPtr<class UUIToggleComponent>> SelectableComponents;                           // 0x0130(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
+	TArray<class ULTweener*>                      TweenerCollection;                                 // 0x0100(0x0010)(Edit, BlueprintVisible, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
 
 public:
-	void ClearSelection();
-	void OnComponentHighlighted(class UUIToggleComponent* Component);
-	void OnComponentSelected(class UUIToggleComponent* Component);
-	void OnComponentUnhighlighted();
-	void OnComponentUnselected();
-	struct FLGUIDelegateHandleWrapper RegisterToggleEvent(const TDelegate<void(int32 Index_0)>& InDelegate);
-	void SetAllowNoneSelected(bool InBool);
-	void SetSelection(class UUIToggleComponent* Target);
-	void UnregisterToggleEvent(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
-
-	bool GetAllowNoneSelected() const;
-	class UUIToggleComponent* GetSelectedItem() const;
-	class UUIToggleComponent* GetToggleByIndex(int32 InIndex) const;
-	int32 GetToggleIndex(const class UUIToggleComponent* InComp) const;
+	void CollectTweener(class ULTweener* InItem);
+	void CollectTweeners(const TSet<class ULTweener*>& InItems);
+	void OnDisabledBP(bool InImmediateSet);
+	void OnHighlightedBP(bool InImmediateSet);
+	void OnNormalBP(bool InImmediateSet);
+	void OnPressedBP(bool InImmediateSet);
+	void OnStartCustomTransitionBP(class FName InTransitionName, bool InImmediateSet);
+	void StopTransition();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIToggleGroupComponent")
+		STATIC_CLASS_IMPL("UISelectableTransitionComponent")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIToggleGroupComponent")
+		STATIC_NAME_IMPL(L"UISelectableTransitionComponent")
 	}
-	static class UUIToggleGroupComponent* GetDefaultObj()
+	static class UUISelectableTransitionComponent* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUIToggleGroupComponent>();
+		return GetDefaultObjImpl<UUISelectableTransitionComponent>();
 	}
 };
-DUMPER7_ASSERTS_UUIToggleGroupComponent;
+DUMPER7_ASSERTS_UUISelectableTransitionComponent;
+
+// Class LGUI.UITransitionBase
+// 0x01C0 (0x02D0 - 0x0110)
+class UUITransitionBase : public UUISelectableTransitionComponent
+{
+public:
+	struct FWidgetTransitionInfo                  WidgetTransitionInfo;                              // 0x0110(0x0154)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_264[0x6C];                                     // 0x0264(0x006C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITransitionBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITransitionBase")
+	}
+	static class UUITransitionBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITransitionBase>();
+	}
+};
+DUMPER7_ASSERTS_UUITransitionBase;
+
+// Class LGUI.UITextTransition
+// 0x0070 (0x0340 - 0x02D0)
+class UUITextTransition final : public UUITransitionBase
+{
+public:
+	struct FTextTransitionInfo                    TransitionInfo;                                    // 0x02D0(0x0060)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	class ULTweener*                              FontColorTweener;                                  // 0x0330(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULTweener*                              OutlineColorTweener;                               // 0x0338(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITextTransition")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITextTransition")
+	}
+	static class UUITextTransition* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITextTransition>();
+	}
+};
+DUMPER7_ASSERTS_UUITextTransition;
 
 // Class LGUI.UIDynamicBatchMesh
 // 0x01D0 (0x0790 - 0x05C0)
@@ -6776,55 +4999,47 @@ public:
 };
 DUMPER7_ASSERTS_AUIDynamicBatchMeshActor;
 
-// Class LGUI.UITextureBase_BP
-// 0x0010 (0x0810 - 0x0800)
-class UUITextureBase_BP final : public UUITextureBase
+// Class LGUI.UIStaticMeshActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUIStaticMeshActor final : public AUIBaseActor
 {
 public:
-	class ULGUICreateGeometryHelper*              createGeometryHelper;                              // 0x07F8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class ULGUIUpdateGeometryHelper*              updateGeometryHelper;                              // 0x0800(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_808[0x8];                                      // 0x0808(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void MarkRebuildGeometry_BP();
-	void MarkVertexChanged_BP();
-	void OnBeforeCreateOrUpdateGeometry_BP();
-	void OnCreateGeometry_BP(class ULGUICreateGeometryHelper* InCreateGeometryHelper);
-	void OnUpdateGeometry_BP(class ULGUIUpdateGeometryHelper* InUpdateGoemetryHelper, bool InVertexPositionChanged, bool InVertexUVChanged, bool InVertexColorChanged);
+	class UUIStaticMesh*                          UIStaticMesh;                                      // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UITextureBase_BP")
+		STATIC_CLASS_IMPL("UIStaticMeshActor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UITextureBase_BP")
+		STATIC_NAME_IMPL(L"UIStaticMeshActor")
 	}
-	static class UUITextureBase_BP* GetDefaultObj()
+	static class AUIStaticMeshActor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUITextureBase_BP>();
+		return GetDefaultObjImpl<AUIStaticMeshActor>();
 	}
 };
-DUMPER7_ASSERTS_UUITextureBase_BP;
+DUMPER7_ASSERTS_AUIStaticMeshActor;
 
 // Class LGUI.UIDynamicSpriteAtlasMgr
-// 0x03E8 (0x0418 - 0x0030)
+// 0x0438 (0x0468 - 0x0030)
 class UUIDynamicSpriteAtlasMgr final : public UObject
 {
 public:
-	uint8                                         Pad_30[0x18];                                      // 0x0030(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<struct FSoftObjectPath, struct FSpriteCollection> PathSpriteMap;                            // 0x0048(0x0050)(Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TMap<struct FSoftObjectPath, struct FIntPoint> DiffSrcPositions;                                 // 0x0098(0x0050)(Transient, NativeAccessSpecifierPrivate)
-	TMap<struct FSoftObjectPath, class UUIDynSpriteData*> SpriteDatas;                               // 0x00E8(0x0050)(Transient, NativeAccessSpecifierPrivate)
-	TArray<class UUIDynSpriteData*>               SpritePool;                                        // 0x0138(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
-	TMap<class UUISpriteBase*, class UUIDynSpriteDataProxy*> SpriteToDynSpriteProxy;                 // 0x0148(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_198[0x280];                                    // 0x0198(0x0280)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_30[0x68];                                      // 0x0030(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<struct FSoftObjectPath, struct FSpriteCollection> PathSpriteMap;                            // 0x0098(0x0050)(Transient, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TMap<struct FSoftObjectPath, struct FIntPoint> DiffSrcPositions;                                 // 0x00E8(0x0050)(Transient, NativeAccessSpecifierPrivate)
+	TMap<struct FSoftObjectPath, class UUIDynSpriteData*> SpriteDatas;                               // 0x0138(0x0050)(Transient, NativeAccessSpecifierPrivate)
+	TArray<class UUIDynSpriteData*>               SpritePool;                                        // 0x0188(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
+	TMap<class UUISpriteBase*, class UUIDynSpriteDataProxy*> SpriteToDynSpriteProxy;                 // 0x0198(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_1E8[0x280];                                    // 0x01E8(0x0280)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	class UUIDynSpriteData* GetSpriteData(const class FString& SpritePath);
 	void OnDynamicAtlasExpandCallback(const struct FTextureExpandParam& TextureExpandParam);
 	void OnDynamicAtlasSlotBuilt(const TArray<struct FDynamicAtlasSlotManagedHandle>& Handles);
+	void ReleaseExtraSpriteReference(const struct FSoftObjectPath& TexturePath);
 	void TestRebuildAtlas();
 
 public:
@@ -6872,171 +5087,216 @@ public:
 };
 DUMPER7_ASSERTS_UUIDynmaicTextureAtlasMgr;
 
-// Class LGUI.UIText
-// 0x0390 (0x0B50 - 0x07C0)
-class UUIText final : public UUIBatchGeometryRenderable
+// Class LGUI.UITextureBoxActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUITextureBoxActor final : public AUIBaseActor
 {
 public:
-	uint8                                         Pad_7B8[0x68];                                     // 0x07B8(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULGUIFontData_BaseObject*               font;                                              // 0x0820(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FString                                 text;                                              // 0x0828(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         size;                                              // 0x0838(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              spacePercentage;                                   // 0x083C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVector2D                              space;                                             // 0x0844(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         outlineSize;                                       // 0x084C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 outlineColor;                                      // 0x0850(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int16                                         glowSize;                                          // 0x0854(0x0002)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_856[0x2];                                      // 0x0856(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 glowColor;                                         // 0x0858(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUITextParagraphHorizontalAlign               hAlign;                                            // 0x085C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUITextParagraphVerticalAlign                 vAlign;                                            // 0x085D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUITextOverflowType                           overflowType;                                      // 0x085E(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          verticalOverflowBestFitSwitch;                     // 0x085F(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         maxWidth;                                          // 0x0860(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         maxHeight;                                         // 0x0864(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bMaxWidthLimited;                                  // 0x0868(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bMaxHeightLimited;                                 // 0x0869(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          adjustWidth;                                       // 0x086A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          adjustHeight;                                      // 0x086B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          NeedCustomerLimitWidth;                            // 0x086C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_86D[0x3];                                      // 0x086D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         CustomerLimitWidth;                                // 0x0870(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUITextFontStyle                              fontStyle;                                         // 0x0874(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          richText;                                          // 0x0875(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bApplyAlphaOnRichText;                             // 0x0876(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bFilterAnoRichTag;                                 // 0x0877(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bBestFit;                                          // 0x0878(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bRichTextTextureBestFit;                           // 0x0879(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAlignCenter;                                      // 0x087A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIgnoreWordRules;                                  // 0x087B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAutoEllipsis;                                     // 0x087C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAutoEllipsisSplitWord;                            // 0x087D(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_87E[0x2];                                      // 0x087E(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         BestFitMinSize;                                    // 0x0880(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bCalculateOutlineSize;                             // 0x0884(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_885[0x3];                                      // 0x0885(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class FString>                         hyperlinks;                                        // 0x0888(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	bool                                          bFilterHyperLinks;                                 // 0x0898(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_899[0x3];                                      // 0x0899(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         hyperLinksClickAreaRatio;                          // 0x089C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bEnableHyperLinksHighlight;                        // 0x08A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8A1[0x3];                                      // 0x08A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 HyperLinksHoverColor;                              // 0x08A4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8A8[0x1];                                      // 0x08A8(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bUseGradientUV2;                                   // 0x08A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bOutlineAlphaIndependent;                          // 0x08AA(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bOutlineUV3SetOriginTextUV;                        // 0x08AB(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bUseUV1AsGlyphType;                                // 0x08AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bGlowAlphaInherit;                                 // 0x08AD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bGlowAlphaIndependent;                             // 0x08AE(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_8AF[0x1];                                      // 0x08AF(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(const class FString& HyperLink)> OnHyperLinkClickCallBack;                        // 0x08B0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8D8[0x80];                                     // 0x08D8(0x0080)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bEnableTextRenderSystemV2;                         // 0x0958(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_959[0x11F];                                    // 0x0959(0x011F)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUITextClickComponent*                  ClickComponent;                                    // 0x0A78(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_A80[0x50];                                     // 0x0A80(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void()>                             OnSelfLanguageChange;                              // 0x0AD0(0x0028)(Edit, ZeroConstructor, DisableEditOnInstance, EditConst, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             OnTextureAsyncLoaded;                              // 0x0AF8(0x0028)(Edit, ZeroConstructor, DisableEditOnInstance, EditConst, InstancedReference, NativeAccessSpecifierPublic)
-	uint32                                        TranslateId;                                       // 0x0B20(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_B24[0x24];                                     // 0x0B24(0x0024)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bGameRichText;                                     // 0x0B48(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_B49[0x7];                                      // 0x0B49(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static void OnTsLanguageChange();
-	static void SetGmReplaceFontDelegate(const TDelegate<void(class UUIText* uiText)>& Delegate);
-	static void SetLocalTextDelegate(const TDelegate<void(const class FString& TableName, int32 TextKey, class UUIText* uiText)>& Delegate);
-	static void SetLocalTextNewDelegate(const TDelegate<void(const class FString& TextKey, class UUIText* uiText, const bool isMainText)>& Delegate);
-	static void SetTextTranslateDelegate(const TDelegate<void(class UUIText* uiText)>& Delegate);
-	static void SetTsGameRichTextDelegate(const TDelegate<void(const class FString& RichTextType, const TArray<class FString>& Params_0)>& Delegate);
-
-	void AddFloatArgs(float Value);
-	void AddFormatTableInfo(const class FString& ConfigTableName, int32 Key);
-	void AddFormatTableInfoNew(const class FString& Key);
-	void AddInt64Args(int64 Value);
-	void AddIntArgs(int32 Value);
-	void AddStringArgs(const class FString& Value);
-	void Clear();
-	int32 GetDisplayCharLength();
-	int32 GetRealFontSize();
-	struct FVector2D GetRealSize();
-	int32 GetRenderLineCharNum(int32 index);
-	float GetRenderLineHeight(int32 LineIndex);
-	int32 GetRenderLineNum();
-	void GetTextLineNumArray(TArray<int32>* OutArray);
-	struct FVector2D GetTextRenderSize();
-	void OnTextTextureLoaded(const TArray<struct FDynamicAtlasSlotManagedHandle>& ManagedHandle);
-	void SetAdjustHeight(bool newAdjustHeight);
-	void SetAdjustWidth(bool newAdjustWidth);
-	void SetEnableHyperLinksHighlight(bool bEnabled);
-	void SetFilterAnoRichTag(bool bFilter);
-	void SetFilterHyperLinks(bool bNewFilterHyperLinks);
-	void SetFont(class ULGUIFontData_BaseObject* newFont);
-	void SetFontOutlineColor(const struct FColor& NewOutlineColor);
-	void SetFontSize(float newSize);
-	void SetFontSpace(const struct FVector2D& newSpace);
-	void SetFontSpacePercentage(const struct FVector2D& newSpace);
-	void SetFontStyle(EUITextFontStyle newFontStyle);
-	void SetGameRichText(bool value);
-	void SetHyperLinksHoverSpiteActive(bool bActive);
-	void SetMaxHeight(int32 NewMaxHeight);
-	void SetMaxWidth(int32 NewMaxWidth);
-	void SetOverflowType(EUITextOverflowType newOverflowType);
-	void SetParagraphHorizontalAlignment(EUITextParagraphHorizontalAlign newHAlign);
-	void SetParagraphVerticalAlignment(EUITextParagraphVerticalAlign newVAlign);
-	void SetRichText(bool newRichText);
-	void SetText(const class FString& newText, bool DisableTranslate);
-	void ShowText(const class FString& ConfigTableName, int32 Key);
-	void ShowTextNew(const class FString& Key);
-
-	bool GetAdjustHeight() const;
-	bool GetAdjustWidth() const;
-	bool GetAlignCenter() const;
-	bool GetAutoEllipsis() const;
-	bool GetAutoEllipsisSplitWord() const;
-	class ULGUIFontData_BaseObject* GetFont() const;
-	struct FColor GetFontGlowColor() const;
-	int32 GetFontGlowSize() const;
-	struct FColor GetFontOutlineColor() const;
-	int32 GetFontOutlineSize() const;
-	struct FVector2D GetFontSpace() const;
-	struct FVector2D GetFontSpaceFinal() const;
-	struct FVector2D GetFontSpacePercentage() const;
-	EUITextFontStyle GetFontStyle() const;
-	TArray<class FString> GetHyperlinks() const;
-	int32 GetMaxHeight() const;
-	int32 GetMaxWidth() const;
-	EUITextOverflowType GetOverflowType() const;
-	bool GetRichText() const;
-	float GetSize() const;
-	class FString GetText() const;
-	bool IsEnableHyperLinksHighlight() const;
-	bool IsFilterAnoRichTag() const;
-	bool IsFilterHyperLinks() const;
+	class UUITextureBox*                          UITextureBox;                                      // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIText")
+		STATIC_CLASS_IMPL("UITextureBoxActor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIText")
+		STATIC_NAME_IMPL(L"UITextureBoxActor")
 	}
-	static class UUIText* GetDefaultObj()
+	static class AUITextureBoxActor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUIText>();
+		return GetDefaultObjImpl<AUITextureBoxActor>();
 	}
 };
-DUMPER7_ASSERTS_UUIText;
+DUMPER7_ASSERTS_AUITextureBoxActor;
+
+// Class LGUI.UIScrollViewComponent
+// 0x0180 (0x0280 - 0x0100)
+class UUIScrollViewComponent : public ULGUIBehaviour, public ILGUIPointerDragInterface, public ILGUIPointerScrollInterface, public ILGUIPointerDownUpInterface, public ILGUIPointerInterruptInterface
+{
+public:
+	TWeakObjectPtr<class AUIBaseActor>            Content;                                           // 0x0120(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          Horizontal;                                        // 0x0128(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          Vertical;                                          // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_12A[0x2];                                      // 0x012A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         ScrollSensitivity;                                 // 0x012C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          AllowEventBubbleUp;                                // 0x0130(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_131[0x3];                                      // 0x0131(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         DecelerationRate;                                  // 0x0134(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELTweenEase                                   ScrollToEaseType;                                  // 0x0138(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_139[0x3];                                      // 0x0139(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         ScrollToDuration;                                  // 0x013C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         Elasticity;                                        // 0x0140(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         ScrollOutOfRangeModulus;                           // 0x0144(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bCallTweenerCompleteCallbackWhenKill;              // 0x0148(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUnderSizeScrollEnabled;                           // 0x0149(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          CanScroll;                                         // 0x014A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          RayCastTargetForScrollView;                        // 0x014B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_14C[0x4];                                      // 0x014C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0150(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0178(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(class ULGUIPointerEventData* EventData)> OnScrollViewDownUpCallback;              // 0x01A0(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 ContentUIItem;                                     // 0x01C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 ContentParentUIItem;                               // 0x01D0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              Progress;                                          // 0x01D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1E0[0x68];                                     // 0x01E0(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULTweener*                              Tweener;                                           // 0x0248(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_250[0x8];                                      // 0x0250(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(const struct FVector2D& InVector2)> OnScrollValueChange;                          // 0x0258(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+
+public:
+	static float GetDecelerationRateDegbug();
+	static float GetElasticityDegbug();
+	static float GetScrollOutOfRangeModulusDebug();
+	static float GetScrollSensitivityDebug();
+	static bool GetScrollUseDebug();
+	static void SetDecelerationRateDebug(float value);
+	static void SetElasticityDebug(float value);
+	static void SetScrollOutOfRangeModulusDebug(float value);
+	static void SetScrollSensitivityDebug(float value);
+	static void SetScrollUseDebug(bool value);
+
+	void SetCanScroll(bool bCanScroll);
+	void SetHorizontal(bool Value);
+	void SetHorizontalVelocity(float Value);
+	void SetRayCastTargetForScrollView(bool newRayCastTarget);
+	void SetScrollProgress(float Value);
+	void SetScrollProgressIncrement(float Value);
+	void SetScrollValue(const struct FVector2D& Value);
+	void SetUnderSizeScrollEnabled(bool bEnabled);
+	void SetVelocity(float Value);
+	void SetVertical(bool Value);
+	void SetVerticalVelocity(float Value);
+	void StopMovement();
+	void TriggerScrollEventManually(class ULGUIPointerEventData* PointerEventData);
+
+	bool CheckContentUnderSize() const;
+	bool GetCanScroll() const;
+	class AUIBaseActor* GetContent() const;
+	bool GetHorizontal() const;
+	bool GetRayCastTargetForScrollView() const;
+	bool GetUnderSizeScrollEnabled() const;
+	struct FVector2D GetVelocity() const;
+	bool GetVertical() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIScrollViewComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIScrollViewComponent")
+	}
+	static class UUIScrollViewComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIScrollViewComponent>();
+	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerScroll(class ULGUIPointerEventData* eventData);
+	bool OnPointerDown(class ULGUIPointerEventData* eventData);
+	bool OnPointerUp(class ULGUIPointerEventData* eventData);
+	bool NeedInterrupt(class ULGUIBaseEventData* EventData);
+};
+DUMPER7_ASSERTS_UUIScrollViewComponent;
+
+// Class LGUI.UIScrollViewWithScrollbarComponent
+// 0x0048 (0x02C8 - 0x0280)
+class UUIScrollViewWithScrollbarComponent : public UUIScrollViewComponent
+{
+public:
+	TWeakObjectPtr<class AUIBaseActor>            Viewport;                                          // 0x0280(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            HorizontalScrollbar;                               // 0x0288(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EScrollViewScrollbarVisibility                HorizontalScrollbarVisibility;                     // 0x0290(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_291[0x3];                                      // 0x0291(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AUIBaseActor>            VerticalScrollbar;                                 // 0x0294(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EScrollViewScrollbarVisibility                VerticalScrollbarVisibility;                       // 0x029C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_29D[0x3];                                      // 0x029D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUIScrollbarComponent>   HorizontalScrollbarComp;                           // 0x02A0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIScrollbarComponent>   VerticalScrollbarComp;                             // 0x02A8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_2B0[0x2];                                      // 0x02B0(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          IsChangeNavigation;                                // 0x02B2(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_2B3[0x11];                                     // 0x02B3(0x0011)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          AllowScrollEventBubbleUp;                          // 0x02C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C5[0x3];                                      // 0x02C5(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void BindParentUIItem(class UUISelectableComponent* Component);
+	class UUISelectableComponent* FindNavigationComponent(class UUISelectableComponent* Component, const struct FVector& Direction, EUINavigationWrapMode Mode, bool bHasOtherNode);
+	void GetOutOfBottomBoundsType(class UUIItem* UIItem, EOutOfBoundsType* OutOfTopOrBottomType, EOutOfBoundsType* OutOfLeftOrRightType, float ErrorTolerance);
+	void ResetIsChangeNavigation();
+	void ScrollTo(class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToBottom(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToBottomLater(class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToEnd();
+	void ScrollToLeft(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToLeftLater(class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToRight(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToRightLater(class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToSelectableComponent(class UUISelectableComponent* Component);
+	void ScrollToTop(struct FVector2D* NewPosition, class UUIItem* UIItem, bool bTweenAnim);
+	void ScrollToTopLater(class UUIItem* UIItem, bool bTweenAnim);
+	void SetHorizontalScrollbarVisibility(EScrollViewScrollbarVisibility value);
+	void SetVerticalScrollbarVisibility(EScrollViewScrollbarVisibility value);
+	void UnBindParentUIItem(class UUISelectableComponent* Component);
+
+	class AUIBaseActor* GetHorizontalScrollbar() const;
+	EScrollViewScrollbarVisibility GetHorizontalScrollbarVisibility() const;
+	class AUIBaseActor* GetVerticalScrollbar() const;
+	EScrollViewScrollbarVisibility GetVerticalScrollbarVisibility() const;
+	class AUIBaseActor* GetViewport() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIScrollViewWithScrollbarComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIScrollViewWithScrollbarComponent")
+	}
+	static class UUIScrollViewWithScrollbarComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIScrollViewWithScrollbarComponent>();
+	}
+};
+DUMPER7_ASSERTS_UUIScrollViewWithScrollbarComponent;
+
+// Class LGUI.ViewportUITextureActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AViewportUITextureActor final : public AUIBaseActor
+{
+public:
+	class UViewportUITexture*                     UITextureComponent;                                // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	class UViewportUITexture* GetUITexture();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("ViewportUITextureActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"ViewportUITextureActor")
+	}
+	static class AViewportUITextureActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AViewportUITextureActor>();
+	}
+};
+DUMPER7_ASSERTS_AViewportUITextureActor;
 
 // Class LGUI.UIDynScrollViewComponent
 // 0x0280 (0x0548 - 0x02C8)
-class UUIDynScrollViewComponent final : public UUIScrollViewWithScrollbarComponent
+class UUIDynScrollViewComponent final : public UUIScrollViewWithScrollbarComponent, public ILGUIPrefabCheckerInterface, public ILGUIGridAnimationInterface
 {
 public:
-	uint8                                         Pad_2C8[0x10];                                     // 0x02C8(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class AUIBaseActor>            TemplateItem;                                      // 0x02D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	int32                                         TotalItemNum;                                      // 0x02E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	bool                                          ItemDefaultUIActive;                               // 0x02E4(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
@@ -7064,7 +5324,8 @@ public:
 	TMap<int32, EScrollItemState>                 ItemStateMap;                                      // 0x0450(0x0050)(NativeAccessSpecifierPrivate)
 	uint8                                         Pad_4A0[0x79];                                     // 0x04A0(0x0079)(Fixing Size After Last Property [ Dumper-7 ])
 	bool                                          IsNavigateScrollFixedValue;                        // 0x0519(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_51A[0x2E];                                     // 0x051A(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          IsNavigateByHierarchyOrder;                        // 0x051A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_51B[0x2D];                                     // 0x051B(0x002D)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	struct FVector GetItemPositionToContent(class UUIItem* TargetItem);
@@ -7126,6 +5387,87 @@ public:
 };
 DUMPER7_ASSERTS_UUIDynScrollViewComponent;
 
+// Class LGUI.UIDynSpriteData
+// 0x00C0 (0x00F0 - 0x0030)
+class UUIDynSpriteData final : public ULGUISpriteData_BaseObject
+{
+public:
+	class UTexture2D*                             DynAtlasTexture;                                   // 0x0030(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FLGUISpriteInfo                        SpriteInfo;                                        // 0x0038(0x0090)(Edit, EditConst, Protected, NativeAccessSpecifierProtected)
+	struct FSoftObjectPath                        OriginSpritePath;                                  // 0x00C8(0x0020)(Edit, ZeroConstructor, EditConst, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         CustomUVOffsetX;                                   // 0x00E8(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         CustomUVOffsetY;                                   // 0x00EC(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIDynSpriteData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIDynSpriteData")
+	}
+	static class UUIDynSpriteData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIDynSpriteData>();
+	}
+};
+DUMPER7_ASSERTS_UUIDynSpriteData;
+
+// Class LGUI.UIToggleGroupComponent
+// 0x0080 (0x0140 - 0x00C0)
+class UUIToggleGroupComponent final : public UActorComponent, public ILGUIPointerEnterExitInterface
+{
+public:
+	TWeakObjectPtr<class UUIToggleComponent>      LastSelect;                                        // 0x00C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<TWeakObjectPtr<class UUIToggleComponent>> ToggleCollection;                               // 0x00D0(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	bool                                          bAllowNoneSelected;                                // 0x00E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_E1[0x1F];                                      // 0x00E1(0x001F)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnToggle;                                          // 0x0100(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	bool                                          AllowEventBubbleUp;                                // 0x0118(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_119[0x3];                                      // 0x0119(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUIToggleComponent>      Selected;                                          // 0x011C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TWeakObjectPtr<class UUIToggleComponent>      Highlighted;                                       // 0x0124(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_12C[0x4];                                      // 0x012C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TWeakObjectPtr<class UUIToggleComponent>> SelectableComponents;                           // 0x0130(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
+
+public:
+	void ClearSelection();
+	void OnComponentHighlighted(class UUIToggleComponent* Component);
+	void OnComponentSelected(class UUIToggleComponent* Component);
+	void OnComponentUnhighlighted();
+	void OnComponentUnselected();
+	struct FLGUIDelegateHandleWrapper RegisterToggleEvent(const TDelegate<void(int32 Index_0)>& InDelegate);
+	void SetAllowNoneSelected(bool InBool);
+	void SetSelection(class UUIToggleComponent* Target);
+	void UnregisterToggleEvent(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+
+	bool GetAllowNoneSelected() const;
+	class UUIToggleComponent* GetSelectedItem() const;
+	class UUIToggleComponent* GetToggleByIndex(int32 InIndex) const;
+	int32 GetToggleIndex(const class UUIToggleComponent* InComp) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIToggleGroupComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIToggleGroupComponent")
+	}
+	static class UUIToggleGroupComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIToggleGroupComponent>();
+	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+};
+DUMPER7_ASSERTS_UUIToggleGroupComponent;
+
 // Class LGUI.UIDynSpriteDataProxy
 // 0x0028 (0x0058 - 0x0030)
 class UUIDynSpriteDataProxy final : public ULGUISpriteData_BaseObject
@@ -7152,6 +5494,72 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIDynSpriteDataProxy;
+
+// Class LGUI.UITextureBase
+// 0x0040 (0x0800 - 0x07C0)
+#pragma pack(push, 0x1)
+class SDK_ALIGN(0x10) UUITextureBase : public UUIBatchGeometryRenderable
+{
+public:
+	class UTexture*                               texture;                                           // 0x07B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_7C0[0x38];                                     // 0x07C0(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnDynamicAtlasSlotBuilt(const struct FDynamicAtlasSlotManagedHandle& ManagedHandle);
+	void SetDynamicAtlasTextureAsync(const class FString& InAtlasTag, const struct FSoftObjectPath& InSoftObjectPath);
+	void SetSizeFromTexture();
+	void SetTexture(class UTexture* newTexture);
+
+	class UTexture* GetTexture() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITextureBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITextureBase")
+	}
+	static class UUITextureBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITextureBase>();
+	}
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_UUITextureBase;
+
+// Class LGUI.UITextureBase_BP
+// 0x0010 (0x0810 - 0x0800)
+class UUITextureBase_BP final : public UUITextureBase
+{
+public:
+	class ULGUICreateGeometryHelper*              createGeometryHelper;                              // 0x07F8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class ULGUIUpdateGeometryHelper*              updateGeometryHelper;                              // 0x0800(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_808[0x8];                                      // 0x0808(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void MarkRebuildGeometry_BP();
+	void MarkVertexChanged_BP();
+	void OnBeforeCreateOrUpdateGeometry_BP();
+	void OnCreateGeometry_BP(class ULGUICreateGeometryHelper* InCreateGeometryHelper);
+	void OnUpdateGeometry_BP(class ULGUIUpdateGeometryHelper* InUpdateGoemetryHelper, bool InVertexPositionChanged, bool InVertexUVChanged, bool InVertexColorChanged);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITextureBase_BP")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITextureBase_BP")
+	}
+	static class UUITextureBase_BP* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITextureBase_BP>();
+	}
+};
+DUMPER7_ASSERTS_UUITextureBase_BP;
 
 // Class LGUI.UIEffectGradientColor
 // 0x0018 (0x00F8 - 0x00E0)
@@ -7183,6 +5591,142 @@ public:
 };
 DUMPER7_ASSERTS_UUIEffectGradientColor;
 
+// Class LGUI.UIEffectLongShadow
+// 0x0020 (0x0100 - 0x00E0)
+class UUIEffectLongShadow final : public UUIGeometryModifierBase
+{
+public:
+	struct FColor                                 shadowColor;                                       // 0x00E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector                                shadowSize;                                        // 0x00E4(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         shadowSegment;                                     // 0x00F0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          useGradientColor;                                  // 0x00F1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F2[0x2];                                       // 0x00F2(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 gradientColor;                                     // 0x00F4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          multiplySourceAlpha;                               // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetGradientColor(const struct FColor& newColor);
+	void SetShadowColor(const struct FColor& newColor);
+	void SetShadowSegment(uint8 newSegment);
+	void SetShadowSize(const struct FVector& newSize);
+	void SetUseGradientColor(bool newBool);
+
+	struct FColor GetGradientColor() const;
+	struct FColor GetShadowColor() const;
+	uint8 GetShadowSegments() const;
+	struct FVector GetShadowSize() const;
+	bool GetUseGradientColor() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectLongShadow")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectLongShadow")
+	}
+	static class UUIEffectLongShadow* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectLongShadow>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectLongShadow;
+
+// Class LGUI.LGUIMapTilesSyncer
+// 0x0008 (0x0108 - 0x0100)
+class ULGUIMapTilesSyncer final : public ULGUIBehaviour
+{
+public:
+	class AActor*                                 TilesRoot;                                         // 0x0100(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUIMapTilesSyncer")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUIMapTilesSyncer")
+	}
+	static class ULGUIMapTilesSyncer* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUIMapTilesSyncer>();
+	}
+};
+DUMPER7_ASSERTS_ULGUIMapTilesSyncer;
+
+// Class LGUI.UIGeometryModifierWithRenderableBase
+// 0x0020 (0x0100 - 0x00E0)
+class UUIGeometryModifierWithRenderableBase : public UUIGeometryModifierBase
+{
+public:
+	bool                                          bUseCustomMaterial;                                // 0x00E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_E1[0x7];                                       // 0x00E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UMaterialInterface*                     customMaterial;                                    // 0x00E8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUIEffectRenderable*                    effectRenderable;                                  // 0x00F0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F8[0x8];                                       // 0x00F8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetCustomMaterial(class UMaterialInterface* newMaterial);
+	void SetUseCustomMaterial(bool newValue);
+
+	class UMaterialInterface* GetCustomMaterial() const;
+	bool GetUseCustomMaterial() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIGeometryModifierWithRenderableBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIGeometryModifierWithRenderableBase")
+	}
+	static class UUIGeometryModifierWithRenderableBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIGeometryModifierWithRenderableBase>();
+	}
+};
+DUMPER7_ASSERTS_UUIGeometryModifierWithRenderableBase;
+
+// Class LGUI.UIEffectOutline
+// 0x0010 (0x0110 - 0x0100)
+class UUIEffectOutline final : public UUIGeometryModifierWithRenderableBase
+{
+public:
+	struct FColor                                 outlineColor;                                      // 0x0100(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              outlineSize;                                       // 0x0104(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          multiplySourceAlpha;                               // 0x010C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          use8Direction;                                     // 0x010D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_10E[0x2];                                      // 0x010E(0x0002)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetOutlineColor(const struct FColor& newColor);
+	void SetOutlineSize(const struct FVector2D& newSize);
+	void SetUse8Direction(bool newValue);
+
+	struct FColor GetOutlineColor() const;
+	struct FVector2D GetOutlineSize() const;
+	bool GetUse8Direction() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectOutline")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectOutline")
+	}
+	static class UUIEffectOutline* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectOutline>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectOutline;
+
 // Class LGUI.UIEffectPositionAsUV
 // 0x0008 (0x00E8 - 0x00E0)
 class UUIEffectPositionAsUV final : public UUIGeometryModifierBase
@@ -7206,6 +5750,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIEffectPositionAsUV;
+
+// Class LGUI.UIEffectRenderable
+// 0x0000 (0x07C0 - 0x07C0)
+class UUIEffectRenderable final : public UUIBatchGeometryRenderable
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectRenderable")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectRenderable")
+	}
+	static class UUIEffectRenderable* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectRenderable>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectRenderable;
 
 // Class LGUI.UIEffectShadow
 // 0x0010 (0x0110 - 0x0100)
@@ -7239,6 +5803,152 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIEffectShadow;
+
+// Class LGUI.UIEffectTextAnimation_Selector
+// 0x0008 (0x0038 - 0x0030)
+class UUIEffectTextAnimation_Selector : public UObject
+{
+public:
+	float                                         offset;                                            // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_34[0x4];                                       // 0x0034(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetOffset(float value);
+
+	float GetOffset() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_Selector")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_Selector")
+	}
+	static class UUIEffectTextAnimation_Selector* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_Selector>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_Selector;
+
+// Class LGUI.UIViewAudioEffectComponent
+// 0x0010 (0x00D0 - 0x00C0)
+class UUIViewAudioEffectComponent final : public UActorComponent
+{
+public:
+	bool                                          bAudioCoverEnable;                                 // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C1[0x3];                                       // 0x00C1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         AudioUiAlpha;                                      // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         AudioUiCover;                                      // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_CC[0x4];                                       // 0x00CC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIViewAudioEffectComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIViewAudioEffectComponent")
+	}
+	static class UUIViewAudioEffectComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIViewAudioEffectComponent>();
+	}
+};
+DUMPER7_ASSERTS_UUIViewAudioEffectComponent;
+
+// Class LGUI.UIEffectTextAnimation_Property
+// 0x0000 (0x0030 - 0x0030)
+class UUIEffectTextAnimation_Property : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_Property")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_Property")
+	}
+	static class UUIEffectTextAnimation_Property* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_Property>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_Property;
+
+// Class LGUI.UIEffectTextAnimation
+// 0x0048 (0x0128 - 0x00E0)
+class UUIEffectTextAnimation final : public UUIGeometryModifierBase
+{
+public:
+	class UUIEffectTextAnimation_Selector*        selector;                                          // 0x00E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, Protected, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class UUIEffectTextAnimation_Property*> properties;                                       // 0x00E8(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	class UUIItem*                                textTargetObject;                                  // 0x00F8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_100[0x28];                                     // 0x0100(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetProperties(const TArray<class UUIEffectTextAnimation_Property*>& value);
+	void SetProperty(int32 index, class UUIEffectTextAnimation_Property* value);
+	void SetSelector(class UUIEffectTextAnimation_Selector* value);
+	void SetSelectorOffset(float value);
+
+	const TArray<class UUIEffectTextAnimation_Property*> GetProperties() const;
+	class UUIEffectTextAnimation_Property* GetProperty(int32 index) const;
+	class UUIEffectTextAnimation_Selector* GetSelector() const;
+	float GetSelectorOffset() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation")
+	}
+	static class UUIEffectTextAnimation* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation;
+
+// Class LGUI.UIEffectTextAnimation_PropertyWithEase
+// 0x0020 (0x0050 - 0x0030)
+class UUIEffectTextAnimation_PropertyWithEase : public UUIEffectTextAnimation_Property
+{
+public:
+	ELTweenEase                                   easeType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCurveFloat*                            easeCurve;                                         // 0x0038(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_40[0x10];                                      // 0x0040(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetEaseCurve(class UCurveFloat* value);
+	void SetEaseType(ELTweenEase value);
+
+	class UCurveFloat* GetCurveFloat() const;
+	ELTweenEase GetEaseType() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_PropertyWithEase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PropertyWithEase")
+	}
+	static class UUIEffectTextAnimation_PropertyWithEase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_PropertyWithEase>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_PropertyWithEase;
 
 // Class LGUI.UIEffectTextAnimation_PositionProperty
 // 0x0020 (0x0070 - 0x0050)
@@ -7306,6 +6016,35 @@ public:
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_PositionRandomProperty;
 
+// Class LGUI.UIEffectTextAnimation_RotationProperty
+// 0x0010 (0x0060 - 0x0050)
+class UUIEffectTextAnimation_RotationProperty final : public UUIEffectTextAnimation_PropertyWithEase
+{
+public:
+	struct FRotator                               rotator;                                           // 0x0050(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetRotator(const struct FRotator& value);
+
+	struct FRotator GetRotator() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_RotationProperty")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_RotationProperty")
+	}
+	static class UUIEffectTextAnimation_RotationProperty* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_RotationProperty>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_RotationProperty;
+
 // Class LGUI.UIEffectTextAnimation_RotationRandomProperty
 // 0x0020 (0x0070 - 0x0050)
 class UUIEffectTextAnimation_RotationRandomProperty final : public UUIEffectTextAnimation_PropertyWithEase
@@ -7340,6 +6079,35 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_RotationRandomProperty;
+
+// Class LGUI.UIEffectTextAnimation_ScaleProperty
+// 0x0018 (0x0068 - 0x0050)
+class UUIEffectTextAnimation_ScaleProperty final : public UUIEffectTextAnimation_PropertyWithEase
+{
+public:
+	struct FVector                                scale;                                             // 0x0050(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FVector                                initialScale;                                      // 0x005C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	void SetScale(const struct FVector& value);
+
+	struct FVector GetScale() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_ScaleProperty")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_ScaleProperty")
+	}
+	static class UUIEffectTextAnimation_ScaleProperty* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_ScaleProperty>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_ScaleProperty;
 
 // Class LGUI.UIEffectTextAnimation_ScaleRandomProperty
 // 0x0020 (0x0070 - 0x0050)
@@ -7477,6 +6245,68 @@ public:
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_ColorRandomProperty;
 
+// Class LGUI.UIEffectTextAnimation_PropertyWithWave
+// 0x0028 (0x0058 - 0x0030)
+class UUIEffectTextAnimation_PropertyWithWave : public UUIEffectTextAnimation_Property
+{
+public:
+	float                                         frequency;                                         // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         speed;                                             // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          flipDirection;                                     // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_39[0xF];                                       // 0x0039(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUIItem*                                targetObject;                                      // 0x0048(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_50[0x8];                                       // 0x0050(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetFrequency(float value);
+
+	float GetFrequency() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_PropertyWithWave")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PropertyWithWave")
+	}
+	static class UUIEffectTextAnimation_PropertyWithWave* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_PropertyWithWave>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_PropertyWithWave;
+
+// Class LGUI.UIEffectTextAnimation_PositionWaveProperty
+// 0x0010 (0x0068 - 0x0058)
+class UUIEffectTextAnimation_PositionWaveProperty final : public UUIEffectTextAnimation_PropertyWithWave
+{
+public:
+	struct FVector                                position;                                          // 0x0058(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetPosition(const struct FVector& value);
+
+	struct FVector GetPosition() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_PositionWaveProperty")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_PositionWaveProperty")
+	}
+	static class UUIEffectTextAnimation_PositionWaveProperty* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_PositionWaveProperty>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_PositionWaveProperty;
+
 // Class LGUI.UIEffectTextAnimation_RotationWaveProperty
 // 0x0010 (0x0068 - 0x0058)
 class UUIEffectTextAnimation_RotationWaveProperty final : public UUIEffectTextAnimation_PropertyWithWave
@@ -7505,6 +6335,35 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_RotationWaveProperty;
+
+// Class LGUI.UIEffectTextAnimation_ScaleWaveProperty
+// 0x0010 (0x0068 - 0x0058)
+class UUIEffectTextAnimation_ScaleWaveProperty final : public UUIEffectTextAnimation_PropertyWithWave
+{
+public:
+	struct FVector                                scale;                                             // 0x0058(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetScale(const struct FVector& value);
+
+	struct FVector GetScale() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_ScaleWaveProperty")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_ScaleWaveProperty")
+	}
+	static class UUIEffectTextAnimation_ScaleWaveProperty* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_ScaleWaveProperty>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_ScaleWaveProperty;
 
 // Class LGUI.UIEffectTextAnimation_RangeSelector
 // 0x0028 (0x0060 - 0x0038)
@@ -7546,6 +6405,41 @@ public:
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_RangeSelector;
 
+// Class LGUI.UIEffectTextAnimation_RandomSelector
+// 0x0010 (0x0048 - 0x0038)
+class UUIEffectTextAnimation_RandomSelector final : public UUIEffectTextAnimation_Selector
+{
+public:
+	int32                                         seed;                                              // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         start;                                             // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         end;                                               // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetEnd(float value);
+	void SetSeed(int32 value);
+	void SetStart(float value);
+
+	float GetEnd() const;
+	int32 GetSeed() const;
+	float GetStart() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEffectTextAnimation_RandomSelector")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEffectTextAnimation_RandomSelector")
+	}
+	static class UUIEffectTextAnimation_RandomSelector* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEffectTextAnimation_RandomSelector>();
+	}
+};
+DUMPER7_ASSERTS_UUIEffectTextAnimation_RandomSelector;
+
 // Class LGUI.UIEffectTextAnimation_RichTextTagSelector
 // 0x0018 (0x0050 - 0x0038)
 class UUIEffectTextAnimation_RichTextTagSelector final : public UUIEffectTextAnimation_Selector
@@ -7581,12 +6475,34 @@ public:
 };
 DUMPER7_ASSERTS_UUIEffectTextAnimation_RichTextTagSelector;
 
-// Class LGUI.UIEventBlockerComponent
-// 0x0040 (0x0100 - 0x00C0)
-class UUIEventBlockerComponent final : public UActorComponent
+// Class LGUI.UIEventBlocker
+// 0x0010 (0x0408 - 0x03F8)
+class AUIEventBlocker final : public AUIContainerActor
 {
 public:
-	uint8                                         Pad_C0[0x38];                                      // 0x00C0(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_3F8[0x10];                                     // 0x03F8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEventBlocker")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEventBlocker")
+	}
+	static class AUIEventBlocker* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUIEventBlocker>();
+	}
+};
+DUMPER7_ASSERTS_AUIEventBlocker;
+
+// Class LGUI.UIEventBlockerComponent
+// 0x0040 (0x0100 - 0x00C0)
+class UUIEventBlockerComponent final : public UActorComponent, public ILGUIPointerEnterExitInterface, public ILGUIPointerDownUpInterface, public ILGUIPointerClickInterface, public ILGUIPointerDragInterface, public ILGUIPointerDragDropInterface, public ILGUIPointerScrollInterface, public ILGUIPointerSelectDeselectInterface
+{
+public:
 	bool                                          AllowEventBubbleUp;                                // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -7603,16 +6519,104 @@ public:
 	{
 		return GetDefaultObjImpl<UUIEventBlockerComponent>();
 	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+	bool OnPointerDown(class ULGUIPointerEventData* eventData);
+	bool OnPointerUp(class ULGUIPointerEventData* eventData);
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDragDrop(class ULGUIPointerEventData* eventData);
+	bool OnPointerScroll(class ULGUIPointerEventData* eventData);
+	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
+	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIEventBlockerComponent;
 
+// Class LGUI.UIEventTriggerComponent
+// 0x02C8 (0x0388 - 0x00C0)
+class UUIEventTriggerComponent final : public UActorComponent, public ILGUIPointerEnterExitInterface, public ILGUIPointerDownUpInterface, public ILGUIPointerClickInterface, public ILGUIPointerDragInterface, public ILGUIPointerDragDropInterface, public ILGUIPointerScrollInterface, public ILGUIPointerSelectDeselectInterface
+{
+public:
+	bool                                          AllowEventBubbleUp;                                // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnPointerEnter;                                    // 0x0100(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerExit;                                     // 0x0118(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDown;                                     // 0x0130(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerUp;                                       // 0x0148(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerCancel;                                   // 0x0160(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerClick;                                    // 0x0178(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerBeginDrag;                                // 0x0190(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDrag;                                     // 0x01A8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerEndDrag;                                  // 0x01C0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDragEnter;                                // 0x01D8(0x0018)(Deprecated, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDragExit;                                 // 0x01F0(0x0018)(Deprecated, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDragDrop;                                 // 0x0208(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerScroll;                                   // 0x0220(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerSelect;                                   // 0x0238(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FLGUIDrawableEvent                     OnPointerDeselect;                                 // 0x0250(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_268[0x120];                                    // 0x0268(0x0120)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerBeginDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerClick(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDeselect(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDown(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragDrop(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragEnter(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerDragExit(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerEndDrag(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerEnter(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerExit(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerScroll(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerSelect(const TDelegate<void(class ULGUIBaseEventData* eventData)>& InDelegate);
+	struct FLGUIDelegateHandleWrapper RegisterOnPointerUp(const TDelegate<void(class ULGUIPointerEventData* pointerEventData)>& InDelegate);
+	void UnregisterOnPointerBeginDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerClick(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDeselect(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDown(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDragDrop(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDragEnter(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerDragExit(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerEndDrag(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerEnter(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerExit(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerScroll(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerSelect(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+	void UnregisterOnPointerUp(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIEventTriggerComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIEventTriggerComponent")
+	}
+	static class UUIEventTriggerComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIEventTriggerComponent>();
+	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+};
+DUMPER7_ASSERTS_UUIEventTriggerComponent;
+
 // Class LGUI.UIExtendButtonComponent
-// 0x0008 (0x0688 - 0x0680)
+// 0x0008 (0x0690 - 0x0688)
 class UUIExtendButtonComponent final : public UUIButtonComponent
 {
 public:
-	int32                                         HelpGroupId;                                       // 0x0680(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_684[0x4];                                      // 0x0684(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	int32                                         HelpGroupId;                                       // 0x0688(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_68C[0x4];                                      // 0x068C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static void SetDelegateForHelpClick(const TDelegate<void(int32 helpGroupId)>& delegateObj);
@@ -7633,44 +6637,67 @@ public:
 };
 DUMPER7_ASSERTS_UUIExtendButtonComponent;
 
-// Class LGUI.UIExtendToggle
-// 0x04C8 (0x08C0 - 0x03F8)
-class UUIExtendToggle final : public UUISelectableComponent
+// Class LGUI.UIExtendToggleTransitionBase
+// 0x0058 (0x0158 - 0x0100)
+class UUIExtendToggleTransitionBase : public ULGUIBehaviour
 {
 public:
-	uint8                                         Pad_3F8[0x10];                                     // 0x03F8(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(EToggleState State)> OnStateChange;                                // 0x0408(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_418[0x10];                                     // 0x0418(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void()>                             CanExecuteChange;                                  // 0x0428(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnHover;                                           // 0x0450(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnUnHover;                                         // 0x0460(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnUndeterminedClicked;                             // 0x0470(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x0480(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TMap<EToggleAudioTransitionState, struct FSoftObjectPath> AudioConfig;                           // 0x04A8(0x0050)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bIgnoreSelectedHover;                              // 0x04F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4F9[0x7];                                      // 0x04F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSoftObjectPath                        LongPressAudioEvent;                               // 0x0500(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleAudioTransitionState State, const class FString& EventName)> OnPostAudioStateEvent; // 0x0520(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State)>           OnPointEnterCallBack;                              // 0x0548(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State)>           OnPointExitCallBack;                               // 0x0570(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State)>           OnPointDownCallBack;                               // 0x0598(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State)>           OnPointUpCallBack;                                 // 0x05C0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State, class ULGUIPointerEventData* eventData)> OnPointUpCallBackWithEventData; // 0x05E8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(EToggleState State)>           OnPointCancelCallBack;                             // 0x0610(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0638(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerDragCallBack;                   // 0x0660(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0688(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	EToggleState                                  ToggleState;                                       // 0x06B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_6B1[0x3];                                      // 0x06B1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AActor>                  ToggleGroupActor;                                  // 0x06B4(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bToggleOnSelect;                                   // 0x06BC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bLockStateOnSelect;                                // 0x06BD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bCheckToggleSelected;                              // 0x06BE(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_6BF[0x1];                                      // 0x06BF(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<EToggleAnimationType, struct FToggleAnimationPlayInfo> ToggleAnimations;                    // 0x06C0(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	TMap<EUISelectableInteractionState, struct FToggleStateAnimation> InteractiveAnimations;         // 0x0710(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	TMap<EToggleStateSwitch, struct FToggleAnimationPlayInfo> StateSwitchAnimations;                 // 0x0760(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_7B0[0x110];                                    // 0x07B0(0x0110)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FUIWidget                              UnCkeckUnHoverWidget;                              // 0x0100(0x0054)(NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_154[0x4];                                      // 0x0154(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIExtendToggleTransitionBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIExtendToggleTransitionBase")
+	}
+	static class UUIExtendToggleTransitionBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIExtendToggleTransitionBase>();
+	}
+};
+DUMPER7_ASSERTS_UUIExtendToggleTransitionBase;
+
+// Class LGUI.UIExtendToggle
+// 0x04C8 (0x08C8 - 0x0400)
+class UUIExtendToggle final : public UUISelectableComponent, public ISequenceCustomGuidGetterInterface, public ILGUIPointerDragInterface
+{
+public:
+	TMulticastInlineDelegate<void(EToggleState State)> OnStateChange;                                // 0x0410(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_420[0x10];                                     // 0x0420(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void()>                             CanExecuteChange;                                  // 0x0430(0x0028)(ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnHover;                                           // 0x0458(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnUnHover;                                         // 0x0468(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnUndeterminedClicked;                             // 0x0478(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& eventName)> OnPostAudioEvent;                                // 0x0488(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TMap<EToggleAudioTransitionState, struct FSoftObjectPath> AudioConfig;                           // 0x04B0(0x0050)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bIgnoreSelectedHover;                              // 0x0500(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_501[0x7];                                      // 0x0501(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSoftObjectPath                        LongPressAudioEvent;                               // 0x0508(0x0020)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleAudioTransitionState State, const class FString& EventName)> OnPostAudioStateEvent; // 0x0528(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State)>           OnPointEnterCallBack;                              // 0x0550(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State)>           OnPointExitCallBack;                               // 0x0578(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State)>           OnPointDownCallBack;                               // 0x05A0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State)>           OnPointUpCallBack;                                 // 0x05C8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State, class ULGUIPointerEventData* eventData)> OnPointUpCallBackWithEventData; // 0x05F0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(EToggleState State)>           OnPointCancelCallBack;                             // 0x0618(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerBeginDragCallBack;              // 0x0640(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerDragCallBack;                   // 0x0668(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointerEndDragCallBack;                // 0x0690(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	EToggleState                                  ToggleState;                                       // 0x06B8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_6B9[0x3];                                      // 0x06B9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AActor>                  ToggleGroupActor;                                  // 0x06BC(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bToggleOnSelect;                                   // 0x06C4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bLockStateOnSelect;                                // 0x06C5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bCheckToggleSelected;                              // 0x06C6(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_6C7[0x1];                                      // 0x06C7(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<EToggleAnimationType, struct FToggleAnimationPlayInfo> ToggleAnimations;                    // 0x06C8(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	TMap<EUISelectableInteractionState, struct FToggleStateAnimation> InteractiveAnimations;         // 0x0718(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	TMap<EToggleStateSwitch, struct FToggleAnimationPlayInfo> StateSwitchAnimations;                 // 0x0768(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_7B8[0x110];                                    // 0x07B8(0x0110)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void SetAllTransitionsEnable(bool bIsEnable);
@@ -7694,8 +6721,57 @@ public:
 	{
 		return GetDefaultObjImpl<UUIExtendToggle>();
 	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIExtendToggle;
+
+// Class LGUI.UIExtendToggleGroup
+// 0x0048 (0x0108 - 0x00C0)
+class UUIExtendToggleGroup final : public UActorComponent, public ILGUIPointerEnterExitInterface
+{
+public:
+	TMulticastInlineDelegate<void(class UUIExtendToggle* Toggle)> OnToggleGroupActivationChanged;    // 0x00C8(0x0010)(Edit, ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	bool                                          bGroupToggleOnSelect;                              // 0x00D8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D9[0xF];                                       // 0x00D9(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TWeakObjectPtr<class UUIExtendToggle>> ToggleCollection;                                  // 0x00E8(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	bool                                          bAllowNoneSelect;                                  // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bEnable;                                           // 0x00F9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_FA[0xE];                                       // 0x00FA(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static void BindOnExtendToggleGroupActive(const TDelegate<void(class UUIExtendToggleGroup* ExtendToggleGroup, bool bCreate)>& Delegate);
+	static void UnBindOnExtendToggleGroupActive();
+
+	bool GetAllowNoneSelect();
+	void SetAllowNoneSelect(bool bAllowNoneSelection);
+	void SetGroupEnable(bool bInEnable);
+
+	class UUIExtendToggle* GetCurSelection() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIExtendToggleGroup")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIExtendToggleGroup")
+	}
+	static class UUIExtendToggleGroup* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIExtendToggleGroup>();
+	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+};
+DUMPER7_ASSERTS_UUIExtendToggleGroup;
 
 // Class LGUI.UIExtendToggleSpriteTransition
 // 0x01B0 (0x0308 - 0x0158)
@@ -7730,6 +6806,32 @@ public:
 };
 DUMPER7_ASSERTS_UUIExtendToggleSpriteTransition;
 
+// Class LGUI.UIExtendToggleTextTransition
+// 0x00F0 (0x0248 - 0x0158)
+class UUIExtendToggleTextTransition final : public UUIExtendToggleTransitionBase
+{
+public:
+	struct FExtendToggleTextTransitionState       TransitionState;                                   // 0x0158(0x00DC)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_234[0x4];                                      // 0x0234(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULTweener*                              ColorTweener;                                      // 0x0238(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class ULTweener*                              OutlineColorTweener;                               // 0x0240(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIExtendToggleTextTransition")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIExtendToggleTextTransition")
+	}
+	static class UUIExtendToggleTextTransition* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIExtendToggleTextTransition>();
+	}
+};
+DUMPER7_ASSERTS_UUIExtendToggleTextTransition;
+
 // Class LGUI.UIExtendToggleTextureTransition
 // 0x01F0 (0x0348 - 0x0158)
 class UUIExtendToggleTextureTransition final : public UUIExtendToggleTransitionBase
@@ -7762,12 +6864,44 @@ public:
 };
 DUMPER7_ASSERTS_UUIExtendToggleTextureTransition;
 
-// Class LGUI.UIFlyoutMenuItem
-// 0x0030 (0x00F0 - 0x00C0)
-class UUIFlyoutMenuItem final : public UActorComponent
+// Class LGUI.UIFlyoutMenu
+// 0x0038 (0x00F8 - 0x00C0)
+class UUIFlyoutMenu final : public UActorComponent, public ILGUIPointerSelectDeselectInterface
 {
 public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class AUIBaseActor*                           _RootUIActor;                                      // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class AUIBaseActor*                           _SrcItemActor;                                     // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class UUIFlyoutMenuItem*>              _CreatedItemArray;                                 // 0x00D8(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_E8[0x10];                                      // 0x00E8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UUIFlyoutMenu* CreateFlyoutMenuFromArray(const TArray<class FString>& InItemNameArray, const TDelegate<void(int32 InSelectIndex, const class FString& InSelectItem)>& InCallback, class AUIBaseActor* InParentActor, int32 InWidth, EFlyoutMenuVerticalPosition InVerticalPosition, EFlyoutMenuHorizontalAlignment InHorizontalAlign);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIFlyoutMenu")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIFlyoutMenu")
+	}
+	static class UUIFlyoutMenu* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIFlyoutMenu>();
+	}
+
+public:
+	bool OnPointerDeselect(class ULGUIBaseEventData* eventData);
+	bool OnPointerSelect(class ULGUIBaseEventData* eventData);
+};
+DUMPER7_ASSERTS_UUIFlyoutMenu;
+
+// Class LGUI.UIFlyoutMenuItem
+// 0x0030 (0x00F0 - 0x00C0)
+class UUIFlyoutMenuItem final : public UActorComponent, public ILGUIPointerClickInterface
+{
+public:
 	class AUIBaseActor*                           _RootUIActor;                                      // 0x00C8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class AUITextActor*                           _TextActor;                                        // 0x00D0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class AUISpriteActor*                         _HighlightSpriteActor;                             // 0x00D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -7786,8 +6920,54 @@ public:
 	{
 		return GetDefaultObjImpl<UUIFlyoutMenuItem>();
 	}
+
+public:
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUIFlyoutMenuItem;
+
+// Class LGUI.UIForcesCursor
+// 0x00F0 (0x0310 - 0x0220)
+class UUIForcesCursor final : public USceneComponent
+{
+public:
+	bool                                          IsOrthographic;                                    // 0x0218(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_219[0x3];                                      // 0x0219(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         ScreenSizeX;                                       // 0x021C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ScreenSizeY;                                       // 0x0220(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FRotator                               RotatorInfo;                                       // 0x0224(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FVector                                MoveVector;                                        // 0x0230(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                OriginPos;                                         // 0x023C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         FrameStepping;                                     // 0x0248(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxAngleX;                                         // 0x024C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxAngleY;                                         // 0x0250(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MouseX;                                            // 0x0254(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MouseY;                                            // 0x0258(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                OffsetVector;                                      // 0x025C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                AroundPoint;                                       // 0x0268(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GamepadRightX;                                     // 0x0274(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GamepadRightY;                                     // 0x0278(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                Tilt;                                              // 0x027C(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                Gravity;                                           // 0x0288(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                RotationRate;                                      // 0x0294(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                Acceleration;                                      // 0x02A0(0x000C)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2AC[0x64];                                     // 0x02AC(0x0064)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIForcesCursor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIForcesCursor")
+	}
+	static class UUIForcesCursor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIForcesCursor>();
+	}
+};
+DUMPER7_ASSERTS_UUIForcesCursor;
 
 // Class LGUI.UIFrameAnimController
 // 0x0030 (0x0130 - 0x0100)
@@ -7823,6 +7003,149 @@ public:
 };
 DUMPER7_ASSERTS_UUIFrameAnimController;
 
+// Class LGUI.UILayoutBase
+// 0x0070 (0x0170 - 0x0100)
+class UUILayoutBase : public ULGUIBehaviour, public ILGUIGridAnimationInterface, public ILGUIPrefabCheckerInterface, public IUILayoutInterface
+{
+public:
+	uint8                                         Pad_118[0x8];                                      // 0x0118(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         GridAnimationStartTime;                            // 0x0120(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         GridAnimationInterval;                             // 0x0124(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          IsInAnimation;                                     // 0x0128(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsScaleCalculated;                                // 0x0129(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUseOriginalChildrenOrder;                         // 0x012A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_12B[0x1D];                                     // 0x012B(0x001D)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(class UUILayoutBase* Layout)>  OnRebuildLayoutDelegate;                           // 0x0148(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+
+public:
+	void SetGridAnimationInterval(float value);
+	void SetGridAnimationStartTime(float value);
+	void SetInAnimation(bool state);
+
+	float GetGridAnimationInterval() const;
+	float GetGridAnimationStartTime() const;
+	bool GetInAnimation() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UILayoutBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UILayoutBase")
+	}
+	static class UUILayoutBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUILayoutBase>();
+	}
+};
+DUMPER7_ASSERTS_UUILayoutBase;
+
+// Class LGUI.UILayoutWithAnimation
+// 0x0020 (0x0190 - 0x0170)
+class UUILayoutWithAnimation : public UUILayoutBase
+{
+public:
+	EUILayoutChangePositionAnimationType          AnimationType;                                     // 0x0170(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_171[0x3];                                      // 0x0171(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         AnimationDuration;                                 // 0x0174(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class ULTweener*>                      TweenerArray;                                      // 0x0178(0x0010)(ZeroConstructor, Transient, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_188[0x8];                                      // 0x0188(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void CancelAnimation(bool callComplete);
+	void SetAnimationDuration(float value);
+	void SetAnimationType(EUILayoutChangePositionAnimationType value);
+
+	float GetAnimationDuration() const;
+	EUILayoutChangePositionAnimationType GetAnimationType() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UILayoutWithAnimation")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UILayoutWithAnimation")
+	}
+	static class UUILayoutWithAnimation* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUILayoutWithAnimation>();
+	}
+};
+DUMPER7_ASSERTS_UUILayoutWithAnimation;
+
+// Class LGUI.UIGridLayout
+// 0x0048 (0x01D8 - 0x0190)
+class UUIGridLayout final : public UUILayoutWithAnimation
+{
+public:
+	struct FMargin                                Padding;                                           // 0x0190(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FVector2D                              Spacing;                                           // 0x01A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUILayoutAlignmentType                      Align;                                             // 0x01A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          LastLineCanAlign;                                  // 0x01A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          HorizontalOrVertical;                              // 0x01AA(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUIGridLayoutStartCorner                      StartCorner;                                       // 0x01AB(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          DependOnSizeOrCount;                               // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          ExpendChildSize;                                   // 0x01AD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1AE[0x2];                                      // 0x01AE(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector2D                              CellSize;                                          // 0x01B0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint32                                        LineCount;                                         // 0x01B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          WidthFitToChildren;                                // 0x01BC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          HeightFitToChildren;                               // 0x01BD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EGridFitType                                  FitType;                                           // 0x01BE(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1BF[0x1];                                      // 0x01BF(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector2D                              CellScale;                                         // 0x01C0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bForceSyncChildScale;                              // 0x01C8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1C9[0xF];                                      // 0x01C9(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAlign(ELGUILayoutAlignmentType value);
+	void SetCellScale(const struct FVector2D& value);
+	void SetCellSize(const struct FVector2D& value);
+	void SetDependOnSizeOrCount(bool value);
+	void SetExpendChildSize(bool value);
+	void SetHeightFitToChildren(bool value);
+	void SetHorizontalOrVertical(bool value, EUIGridLayoutStartCorner startCorner);
+	void SetLastLineCanAlign(bool value);
+	void SetLineCount(int32 value);
+	void SetMaxItemCountInOneLine(int32 value);
+	void SetPadding(const struct FMargin& value);
+	void SetSpacing(const struct FVector2D& value);
+	void SetWidthFitToChildren(bool value);
+
+	struct FVector2D GetActuralRange() const;
+	ELGUILayoutAlignmentType GetAlign() const;
+	struct FVector2D GetCellSize() const;
+	bool GetDependOnSizeOrCount() const;
+	bool GetExpendChildSize() const;
+	bool GetHeightFitToChildren() const;
+	bool GetHorizontalOrVertical() const;
+	bool GetLastLineCanAlign() const;
+	int32 GetLineCount() const;
+	int32 GetMaxItemCountInOneLine() const;
+	struct FMargin GetPadding() const;
+	struct FVector2D GetSpacing() const;
+	bool GetWidthFitToChildren() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIGridLayout")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIGridLayout")
+	}
+	static class UUIGridLayout* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIGridLayout>();
+	}
+};
+DUMPER7_ASSERTS_UUIGridLayout;
+
 // Class LGUI.UIGuideMarkComponent
 // 0x0088 (0x0148 - 0x00C0)
 class UUIGuideMarkComponent final : public UActorComponent
@@ -7850,6 +7173,58 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIGuideMarkComponent;
+
+// Class LGUI.UIHorizontalLayout
+// 0x0040 (0x01D0 - 0x0190)
+class UUIHorizontalLayout final : public UUILayoutWithAnimation
+{
+public:
+	struct FMargin                                Padding;                                           // 0x0190(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	float                                         Spacing;                                           // 0x01A0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAutoSpacing;                                      // 0x01A4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUILayoutAlignmentType                      Align;                                             // 0x01A5(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          ExpendChildrenWidth;                               // 0x01A6(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bControlWidthCalculatedScale;                      // 0x01A7(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bExcludeWidthZeroSpace;                            // 0x01A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          ExpendChildrenHeight;                              // 0x01A9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bControlHeightCalculatedScale;                     // 0x01AA(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          WidthFitToChildren;                                // 0x01AB(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          HeightFitToChildren;                               // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1AD[0x23];                                     // 0x01AD(0x0023)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAlign(ELGUILayoutAlignmentType value);
+	void SetExpendChildrenHeight(bool value);
+	void SetExpendChildrenWidth(bool value);
+	void SetHeightFitToChildren(bool value);
+	void SetPadding(const struct FMargin& value);
+	void SetSpacing(float value);
+	void SetWidthFitToChildren(bool value);
+
+	float GetActuralRange() const;
+	ELGUILayoutAlignmentType GetAlign() const;
+	bool GetExpendChildrenHeight() const;
+	bool GetExpendChildrenWidth() const;
+	bool GetHeightFitToChildren() const;
+	struct FMargin GetPadding() const;
+	float GetSpacing() const;
+	bool GetWidthFitToChildren() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIHorizontalLayout")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIHorizontalLayout")
+	}
+	static class UUIHorizontalLayout* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIHorizontalLayout>();
+	}
+};
+DUMPER7_ASSERTS_UUIHorizontalLayout;
 
 // Class LGUI.UIInputAdaptZone
 // 0x0030 (0x0130 - 0x0100)
@@ -7882,6 +7257,41 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIInputAdaptZone;
+
+// Class LGUI.UIInteractionGroup
+// 0x0010 (0x00D0 - 0x00C0)
+class UUIInteractionGroup final : public UActorComponent
+{
+public:
+	bool                                          bInteractable;                                     // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIgnoreParentGroup;                                // 0x00C1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bGroupEnabled;                                     // 0x00C2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C3[0x5];                                       // 0x00C3(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUIItem*                                CacheUIItem;                                       // 0x00C8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	void SetIgnoreParentGroup(bool value);
+	void SetInteractable(bool value);
+
+	bool GetIgnoreParentGroup() const;
+	bool GetInteractable() const;
+	bool IsGroupEnabled() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIInteractionGroup")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIInteractionGroup")
+	}
+	static class UUIInteractionGroup* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIInteractionGroup>();
+	}
+};
+DUMPER7_ASSERTS_UUIInteractionGroup;
 
 // Class LGUI.UIInturnAnimController
 // 0x0088 (0x0148 - 0x00C0)
@@ -7929,6 +7339,31 @@ public:
 };
 DUMPER7_ASSERTS_UUIInturnAnimController;
 
+// Class LGUI.UIItemEditorHelperComp
+// 0x0010 (0x05F0 - 0x05E0)
+class UUIItemEditorHelperComp final : public UPrimitiveComponent
+{
+public:
+	class UUIItem*                                Parent;                                            // 0x05D8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UBodySetup*                             BodySetup;                                         // 0x05E0(0x0008)(ZeroConstructor, Transient, DuplicateTransient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5E8[0x8];                                      // 0x05E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIItemEditorHelperComp")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIItemEditorHelperComp")
+	}
+	static class UUIItemEditorHelperComp* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIItemEditorHelperComp>();
+	}
+};
+DUMPER7_ASSERTS_UUIItemEditorHelperComp;
+
 // Class LGUI.UILangTexture
 // 0x0020 (0x0120 - 0x0100)
 class UUILangTexture final : public ULGUIBehaviour
@@ -7962,6 +7397,35 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUILangTexture;
+
+// Class LGUI.UILangToPrefabComp
+// 0x0060 (0x0120 - 0x00C0)
+class UUILangToPrefabComp final : public UActorComponent
+{
+public:
+	TMap<EUILanguageType, struct FSoftObjectPath> CultureToPrefabAssets;                             // 0x00C0(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	bool                                          bCopyComponentsRegistry;                           // 0x0110(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_111[0x7];                                      // 0x0111(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUIItem*                                RootItem;                                          // 0x0118(0x0008)(Edit, ExportObject, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	class UUIItem* GetRootItem() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UILangToPrefabComp")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UILangToPrefabComp")
+	}
+	static class UUILangToPrefabComp* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUILangToPrefabComp>();
+	}
+};
+DUMPER7_ASSERTS_UUILangToPrefabComp;
 
 // Class LGUI.UILayoutElement
 // 0x0018 (0x0118 - 0x0100)
@@ -8007,10 +7471,10 @@ DUMPER7_ASSERTS_UUILayoutElement;
 
 // Class LGUI.UILoopScrollViewComponent
 // 0x01B8 (0x0480 - 0x02C8)
-class UUILoopScrollViewComponent final : public UUIScrollViewWithScrollbarComponent
+class UUILoopScrollViewComponent final : public UUIScrollViewWithScrollbarComponent, public ILGUIPrefabCheckerInterface, public ILGUIGridAnimationInterface
 {
 public:
-	uint8                                         Pad_2C8[0x38];                                     // 0x02C8(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_2D8[0x28];                                     // 0x02D8(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<TWeakObjectPtr<class AUIBaseActor>>    GridArray;                                         // 0x0300(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_310[0x50];                                     // 0x0310(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class AUIBaseActor>            TemplateGrid;                                      // 0x0360(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
@@ -8069,6 +7533,52 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUILoopScrollViewComponent;
+
+// Class LGUI.UIMultiTemplateLayout
+// 0x0040 (0x01D0 - 0x0190)
+class UUIMultiTemplateLayout final : public UUILayoutWithAnimation
+{
+public:
+	ELGUILayoutDirectionType                      DirectionType;                                     // 0x0190(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUIMultiTemplateHorizontalAlignment         HorizontalAlignment;                               // 0x0191(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUIMultiTemplateVerticalAlignment           VerticalAlignment;                                 // 0x0192(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_193[0x1];                                      // 0x0193(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMargin                                Padding;                                           // 0x0194(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FVector2D                              Spacing;                                           // 0x01A4(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          SizeFitToChildren;                                 // 0x01AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAutoAdjustScale;                                  // 0x01AD(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1AE[0x22];                                     // 0x01AE(0x0022)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAutoAdjustScale(bool Value);
+	void SetDirectionType(ELGUILayoutDirectionType NewDirectionType);
+	void SetHorizontalAlignment(ELGUIMultiTemplateHorizontalAlignment NewHorizontalAlignment);
+	void SetPadding(const struct FMargin& value);
+	void SetSizeFitToChildren(bool Value);
+	void SetSpacing(const struct FVector2D& value);
+	void SetVerticalAlignment(ELGUIMultiTemplateVerticalAlignment NewVerticalAlignment);
+
+	bool GetAutoAdjustScale() const;
+	ELGUILayoutDirectionType GetDirectionType() const;
+	struct FMargin GetPadding() const;
+	bool GetSizeFitToChildren() const;
+	struct FVector2D GetSpacing() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIMultiTemplateLayout")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIMultiTemplateLayout")
+	}
+	static class UUIMultiTemplateLayout* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIMultiTemplateLayout>();
+	}
+};
+DUMPER7_ASSERTS_UUIMultiTemplateLayout;
 
 // Class LGUI.UIMultiTemplateScrollViewComponent
 // 0x01D8 (0x04A0 - 0x02C8)
@@ -8133,6 +7643,38 @@ public:
 };
 DUMPER7_ASSERTS_UUIMultiTemplateScrollViewComponent;
 
+// Class LGUI.UINavigationBehaviour
+// 0x0008 (0x0108 - 0x0100)
+class UUINavigationBehaviour : public ULGUIBehaviour
+{
+public:
+	int32                                         LoopScrollViewGridIndex;                           // 0x0100(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_104[0x4];                                      // 0x0104(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool OnCheckCanSetNavigationBP();
+	bool OnCheckLoopScrollChangeNavigationBP();
+	void OnNotifyInteractiveBP();
+	void OnNotifyNavigationEnterBP(class ULGUIPointerEventData* eventData);
+	void OnNotifyNavigationSelectBP(class ULGUIPointerEventData* eventData);
+	void OnNotifyNotInteractiveBP();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UINavigationBehaviour")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UINavigationBehaviour")
+	}
+	static class UUINavigationBehaviour* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUINavigationBehaviour>();
+	}
+};
+DUMPER7_ASSERTS_UUINavigationBehaviour;
+
 // Class LGUI.UINavigationGroupComponent
 // 0x0108 (0x0208 - 0x0100)
 class UUINavigationGroupComponent final : public ULGUIBehaviour
@@ -8186,8 +7728,34 @@ public:
 };
 DUMPER7_ASSERTS_UUINavigationGroupComponent;
 
+// Class LGUI.UINavigationTextChangeListener
+// 0x0008 (0x0108 - 0x0100)
+class UUINavigationTextChangeListener : public ULGUIBehaviour
+{
+public:
+	class AActor*                                 TextActor;                                         // 0x0100(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	void OnNotifyTextChangeBP(const class FString& NotifyText);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UINavigationTextChangeListener")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UINavigationTextChangeListener")
+	}
+	static class UUINavigationTextChangeListener* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUINavigationTextChangeListener>();
+	}
+};
+DUMPER7_ASSERTS_UUINavigationTextChangeListener;
+
 // Class LGUI.UINiagara
-// 0x08D0 (0x0E90 - 0x05C0)
+// 0x08E0 (0x0EA0 - 0x05C0)
 class UUINiagara final : public UUIBaseRenderable
 {
 public:
@@ -8220,7 +7788,7 @@ public:
 	bool                                          bCanInterupt;                                      // 0x0E80(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_E81[0x3];                                      // 0x0E81(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
 	int32                                         FadeOutMs;                                         // 0x0E84(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_E88[0x8];                                      // 0x0E88(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_E88[0x18];                                     // 0x0E88(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void ActivateSystem(bool Reset);
@@ -8262,6 +7830,36 @@ public:
 };
 DUMPER7_ASSERTS_UUINiagara;
 
+// Class LGUI.UINiagaraActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUINiagaraActor final : public AUIBaseActor
+{
+public:
+	class UUINiagara*                             UINiagara;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	void ActivateSystem();
+	void DeactivateSystem();
+	void SwitchToStop();
+
+	class UUINiagara* GetUINiagara() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UINiagaraActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UINiagaraActor")
+	}
+	static class AUINiagaraActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUINiagaraActor>();
+	}
+};
+DUMPER7_ASSERTS_AUINiagaraActor;
+
 // Class LGUI.UINiagaraTransition
 // 0x0068 (0x0338 - 0x02D0)
 class UUINiagaraTransition final : public UUITransitionBase
@@ -8289,6 +7887,44 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUINiagaraTransition;
+
+// Class LGUI.UINumberLerpComponent
+// 0x0038 (0x00F8 - 0x00C0)
+class UUINumberLerpComponent final : public UActorComponent
+{
+public:
+	float                                         Value;                                             // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_C4[0x4];                                       // 0x00C4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 PrefixContent;                                     // 0x00C8(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FString                                 PostfixContent;                                    // 0x00D8(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ENumberShowType                               NumberShowType;                                    // 0x00E8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_E9[0x7];                                       // 0x00E9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUIText*                                UIText;                                            // 0x00F0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	void SetNumberShowType(ENumberShowType InNumberShowType);
+	void SetPostfixContent(const class FString& InPostfixContent);
+	void SetPrefixContent(const class FString& InPrefixContent);
+	void SetValue(float InValue);
+
+	ENumberShowType GetNumberShowType() const;
+	float GetValue() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UINumberLerpComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UINumberLerpComponent")
+	}
+	static class UUINumberLerpComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUINumberLerpComponent>();
+	}
+};
+DUMPER7_ASSERTS_UUINumberLerpComponent;
 
 // Class LGUI.UIPolygon
 // 0x0030 (0x0800 - 0x07D0)
@@ -8336,6 +7972,29 @@ public:
 };
 DUMPER7_ASSERTS_UUIPolygon;
 
+// Class LGUI.UIPolygonActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUIPolygonActor final : public AUIBaseActor
+{
+public:
+	class UUIPolygon*                             UIPolygon;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIPolygonActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIPolygonActor")
+	}
+	static class AUIPolygonActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUIPolygonActor>();
+	}
+};
+DUMPER7_ASSERTS_AUIPolygonActor;
+
 // Class LGUI.UIPolygonLine
 // 0x0030 (0x0820 - 0x07F0)
 class UUIPolygonLine final : public UUI2DLineRendererBase
@@ -8378,6 +8037,29 @@ public:
 };
 DUMPER7_ASSERTS_UUIPolygonLine;
 
+// Class LGUI.UIPolygonLineActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUIPolygonLineActor final : public AUIBaseActor
+{
+public:
+	class UUIPolygonLine*                         UIPolygonLine;                                     // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIPolygonLineActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIPolygonLineActor")
+	}
+	static class AUIPolygonLineActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUIPolygonLineActor>();
+	}
+};
+DUMPER7_ASSERTS_AUIPolygonLineActor;
+
 // Class LGUI.UIRaycastRangeComponent
 // 0x0020 (0x0120 - 0x0100)
 class UUIRaycastRangeComponent final : public ULGUIBehaviour
@@ -8406,6 +8088,50 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUIRaycastRangeComponent;
+
+// Class LGUI.UIRenderableMask
+// 0x0080 (0x0180 - 0x0100)
+class UUIRenderableMask final : public ULGUIBehaviour
+{
+public:
+	ELGUICanvasClipType                           ClipType;                                          // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_101[0x3];                                      // 0x0101(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMargin                                ClipFeatherNew;                                    // 0x0104(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FMargin                                ClipRectOffset;                                    // 0x0114(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_124[0x4];                                      // 0x0124(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTexture*                               ClipTexture;                                       // 0x0128(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         ClipTextureAlpha;                                  // 0x0130(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bInheritRectClip;                                  // 0x0134(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bInheritRectClipFull;                              // 0x0135(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bFlipClipArea;                                     // 0x0136(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bEnableSliceBorder;                                // 0x0137(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_138[0x8];                                      // 0x0138(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector4                               SliceBorder;                                       // 0x0140(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bScreenSpaceRectClip;                              // 0x0150(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bEnableRotationClip;                               // 0x0151(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_152[0x2E];                                     // 0x0152(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetClipTexture(class UTexture* NewClipTexture);
+
+	class UTexture* GetClipTexture() const;
+	ELGUICanvasClipType GetClipType() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIRenderableMask")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIRenderableMask")
+	}
+	static class UUIRenderableMask* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIRenderableMask>();
+	}
+};
+DUMPER7_ASSERTS_UUIRenderableMask;
 
 // Class LGUI.UIRing
 // 0x0020 (0x0810 - 0x07F0)
@@ -8445,6 +8171,29 @@ public:
 };
 DUMPER7_ASSERTS_UUIRing;
 
+// Class LGUI.UIRingActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUIRingActor final : public AUIBaseActor
+{
+public:
+	class UUIRing*                                UIElement;                                         // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIRingActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIRingActor")
+	}
+	static class AUIRingActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUIRingActor>();
+	}
+};
+DUMPER7_ASSERTS_AUIRingActor;
+
 // Class LGUI.UIRoundedLayout
 // 0x0010 (0x0180 - 0x0170)
 class UUIRoundedLayout final : public UUILayoutBase
@@ -8472,23 +8221,51 @@ public:
 };
 DUMPER7_ASSERTS_UUIRoundedLayout;
 
+// Class LGUI.LGUICustomDeviceMarginsParam
+// 0x00A0 (0x00D8 - 0x0038)
+class ULGUICustomDeviceMarginsParam final : public UDataAsset
+{
+public:
+	TMap<class FString, struct FDeviceMarginSelection> CustomDeviceMargins;                          // 0x0038(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+	TMap<class FName, struct FMargin>             DeviceMarginsOpthions;                             // 0x0088(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+
+public:
+	TArray<class FString> GetMarginOptionNames() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LGUICustomDeviceMarginsParam")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LGUICustomDeviceMarginsParam")
+	}
+	static class ULGUICustomDeviceMarginsParam* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULGUICustomDeviceMarginsParam>();
+	}
+};
+DUMPER7_ASSERTS_ULGUICustomDeviceMarginsParam;
+
 // Class LGUI.UISafeZone
-// 0x0118 (0x0218 - 0x0100)
+// 0x0128 (0x0228 - 0x0100)
 class UUISafeZone final : public ULGUIBehaviour
 {
 public:
-	ESafeZoneAdaptionStrategy                     AdaptionStrategy;                                  // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_101[0x3];                                      // 0x0101(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMargin                                Padding;                                           // 0x0104(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_114[0x10];                                     // 0x0114(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMargin                                DefaultMargin;                                     // 0x0124(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FMargin                                PadMargin;                                         // 0x0134(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FMargin                                DefFoldableSquareMargin;                           // 0x0144(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_154[0x4];                                      // 0x0154(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<class FString, struct FMargin>           CustomDeviceMargins;                               // 0x0158(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	class ULGUICustomDeviceMarginsParam*          CustomDeviceMarginsParam;                          // 0x01A8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TMap<class FString, struct FFoldableMargins>  FoldableDeviceMargins;                             // 0x01B0(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_200[0x18];                                     // 0x0200(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_100[0x11];                                     // 0x0100(0x0011)(Fixing Size After Last Property [ Dumper-7 ])
+	ESafeZoneAdaptionStrategy                     AdaptionStrategy;                                  // 0x0111(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_112[0x2];                                      // 0x0112(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMargin                                Padding;                                           // 0x0114(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_124[0x10];                                     // 0x0124(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMargin                                DefaultMargin;                                     // 0x0134(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FMargin                                PadMargin;                                         // 0x0144(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FMargin                                DefFoldableSquareMargin;                           // 0x0154(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_164[0x4];                                      // 0x0164(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<class FString, struct FMargin>           CustomDeviceMargins;                               // 0x0168(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	class ULGUICustomDeviceMarginsParam*          CustomDeviceMarginsParam;                          // 0x01B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TMap<class FString, struct FFoldableMargins>  FoldableDeviceMargins;                             // 0x01C0(0x0050)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_210[0x18];                                     // 0x0210(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void ForceApplyScreenAdaptation();
@@ -8509,6 +8286,107 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUISafeZone;
+
+// Class LGUI.UITexture
+// 0x0110 (0x0910 - 0x0800)
+class UUITexture : public UUITextureBase
+{
+public:
+	EUITextureType                                type;                                              // 0x07F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_7F9[0x7];                                      // 0x07F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUISpriteInfo                        spriteData;                                        // 0x0800(0x0090)(Edit, Protected, NativeAccessSpecifierProtected)
+	class ULGUITextureData*                       textureData;                                       // 0x0890(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_898[0x8];                                      // 0x0898(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector4                               uvRect;                                            // 0x08A0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUISpriteFillMethod                           fillMethod;                                        // 0x08B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         fillOrigin;                                        // 0x08B1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          fillDirectionFlip;                                 // 0x08B2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8B3[0x1];                                      // 0x08B3(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         fillAmount;                                        // 0x08B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bTileAutoFit;                                      // 0x08B8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8B9[0x3];                                      // 0x08B9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         clampEdge;                                         // 0x08BC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         tileX;                                             // 0x08C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         tileY;                                             // 0x08C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         offsetX;                                           // 0x08C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         offsetY;                                           // 0x08CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UMaterialInterface*                     HistoryCustomMaterial;                             // 0x08D0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsFrameAnimate;                                   // 0x08D8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUseFrameSize;                                     // 0x08D9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8DA[0x2];                                      // 0x08DA(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         FrameAnimateRows;                                  // 0x08DC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         FrameAnimateColumn;                                // 0x08E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         CurFrame;                                          // 0x08E4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              FrameSize;                                         // 0x08E8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UTexture*                               DynamicAtlasTexture;                               // 0x08F0(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_8F8[0x18];                                     // 0x08F8(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetCurFrame(float newCurFrame);
+	void SetFillAmount(float newValue);
+	void SetFillDirectionFlip(bool newValue);
+	void SetFillMethod(EUISpriteFillMethod newValue);
+	void SetFillOrigin(uint8 newValue);
+	void SetSpriteData(const struct FLGUISpriteInfo& newSpriteData);
+	void SetTextureData(class ULGUITextureData* NewTextureData);
+	void SetTextureType(EUITextureType newType);
+	void SetUVRect(const struct FVector4& newUVRect);
+
+	float GetFillAmount() const;
+	bool GetFillDirectionFlip() const;
+	EUISpriteFillMethod GetFillMethod() const;
+	uint8 GetFillOrigin() const;
+	struct FLGUISpriteInfo GetSpriteData() const;
+	class ULGUITextureData* GetTextureData() const;
+	EUITextureType GetTextureType() const;
+	struct FVector4 GetUVRect() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UITexture")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UITexture")
+	}
+	static class UUITexture* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUITexture>();
+	}
+};
+DUMPER7_ASSERTS_UUITexture;
+
+// Class LGUI.UISceneView
+// 0x0010 (0x0920 - 0x0910)
+class UUISceneView final : public UUITexture
+{
+public:
+	class ASceneCapture2D*                        SceneCaptureActor;                                 // 0x0910(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bSyncSizeToRT;                                     // 0x0918(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_919[0x3];                                      // 0x0919(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         ScreenPercentage;                                  // 0x091C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	class USceneCaptureComponent2D* GetSceneCapture() const;
+	void ViewPointToWorld(const struct FVector2D& InViewPoint, struct FVector* OutWorldLocation, struct FVector* OutWorldDirection) const;
+	bool WorldToViewPoint(const struct FVector& InWorldLocation, struct FVector2D* OutViewPoint) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISceneView")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISceneView")
+	}
+	static class UUISceneView* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISceneView>();
+	}
+};
+DUMPER7_ASSERTS_UUISceneView;
 
 // Class LGUI.UISceneViewActor
 // 0x0008 (0x03F8 - 0x03F0)
@@ -8536,6 +8414,62 @@ public:
 };
 DUMPER7_ASSERTS_AUISceneViewActor;
 
+// Class LGUI.UIScrollbarComponent
+// 0x0080 (0x0480 - 0x0400)
+class UUIScrollbarComponent final : public UUISelectableComponent, public ILGUIPointerDragInterface
+{
+public:
+	float                                         Value;                                             // 0x0408(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         Size;                                              // 0x040C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            HandleActor;                                       // 0x0410(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUIScrollbarDirectionType                     DirectionType;                                     // 0x0418(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_419[0x3];                                      // 0x0419(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUIItem>                 Handle;                                            // 0x041C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 HandleArea;                                        // 0x0424(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_42C[0x1C];                                     // 0x042C(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x0448(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AActor>                  ScrollViewBackgroundActor;                         // 0x0460(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 ScrollViewBackgroundComponent;                     // 0x0468(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          MainScrollbar;                                     // 0x0470(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_471[0x3];                                      // 0x0471(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         ViewId;                                            // 0x0474(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_478[0x8];                                      // 0x0478(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static void ResetScrollbarDelegate();
+	static void SetScrollbarDelegate(const TDelegate<void(class UUIScrollbarComponent* ScrollbarComponent, bool ativeOrInactive)>& Delegate);
+
+	void ChangeSchedule(ELGUINavigationDirection InDirection);
+	struct FLGUIDelegateHandleWrapper RegisterSlideEvent(const TDelegate<void(float InFloat)>& InDelegate);
+	void SetSize(float InSize);
+	void SetValue(float InValue, bool FireEvent);
+	void SetValueAndSize(float InValue, float InSize, bool FireEvent);
+	void UnregisterSlideEvent(const struct FLGUIDelegateHandleWrapper& InDelegateHandle);
+
+	float GetSize() const;
+	float GetValue() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIScrollbarComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIScrollbarComponent")
+	}
+	static class UUIScrollbarComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIScrollbarComponent>();
+	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
+};
+DUMPER7_ASSERTS_UUIScrollbarComponent;
+
 // Class LGUI.UIScrollViewHelper
 // 0x0008 (0x0108 - 0x0100)
 class UUIScrollViewHelper final : public ULGUIBehaviour
@@ -8560,11 +8494,11 @@ public:
 DUMPER7_ASSERTS_UUIScrollViewHelper;
 
 // Class LGUI.UISelectableButtonComponent
-// 0x0008 (0x0688 - 0x0680)
+// 0x0008 (0x0690 - 0x0688)
 class UUISelectableButtonComponent final : public UUIButtonComponent
 {
 public:
-	uint8                                         Pad_680[0x8];                                      // 0x0680(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_688[0x8];                                      // 0x0688(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void SetForceSelect(bool forceSelect);
@@ -8587,10 +8521,9 @@ DUMPER7_ASSERTS_UUISelectableButtonComponent;
 
 // Class LGUI.UISelectableGroupComponent
 // 0x0030 (0x0130 - 0x0100)
-class UUISelectableGroupComponent final : public ULGUIBehaviour
+class UUISelectableGroupComponent final : public ULGUIBehaviour, public ILGUIPointerEnterExitInterface
 {
 public:
-	uint8                                         Pad_100[0x8];                                      // 0x0100(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	bool                                          AllowEventBubbleUp;                                // 0x0108(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_109[0x3];                                      // 0x0109(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class UUISelectableComponent>  Selected;                                          // 0x010C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
@@ -8617,6 +8550,11 @@ public:
 	{
 		return GetDefaultObjImpl<UUISelectableGroupComponent>();
 	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUISelectableGroupComponent;
 
@@ -8670,6 +8608,45 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUISizeControlByAspectRatioHelper;
+
+// Class LGUI.UISizeControlByAspectRatio
+// 0x0028 (0x0198 - 0x0170)
+class UUISizeControlByAspectRatio final : public UUILayoutBase
+{
+public:
+	EUISizeControlByAspectRatioMode               ControlMode;                                       // 0x0170(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_171[0x3];                                      // 0x0171(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         AspectRatio;                                       // 0x0174(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_178[0xC];                                      // 0x0178(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUISizeControlByAspectRatioHelper> HelperComp;                              // 0x0184(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVector2D                              Pivot;                                             // 0x018C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bChangeChildrenOffset;                             // 0x0194(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bChangeChildrenSize;                               // 0x0195(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bChangeChildrenAlign;                              // 0x0196(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_197[0x1];                                      // 0x0197(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAspectRatio(float value);
+	void SetControlMode(EUISizeControlByAspectRatioMode value);
+
+	float GetAspectRatio() const;
+	EUISizeControlByAspectRatioMode GetControlMode() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISizeControlByAspectRatio")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISizeControlByAspectRatio")
+	}
+	static class UUISizeControlByAspectRatio* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISizeControlByAspectRatio>();
+	}
+};
+DUMPER7_ASSERTS_UUISizeControlByAspectRatio;
 
 // Class LGUI.UISizeControlByOtherHelper
 // 0x0008 (0x0108 - 0x0100)
@@ -8745,34 +8722,33 @@ public:
 DUMPER7_ASSERTS_UUISizeControlByOther;
 
 // Class LGUI.UISliderComponent
-// 0x0120 (0x0518 - 0x03F8)
-class UUISliderComponent final : public UUISelectableComponent
+// 0x0120 (0x0520 - 0x0400)
+class UUISliderComponent final : public UUISelectableComponent, public ILGUIPointerDragInterface
 {
 public:
-	uint8                                         Pad_3F8[0x8];                                      // 0x03F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         Value;                                             // 0x0400(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         MinValue;                                          // 0x0404(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         MaxValue;                                          // 0x0408(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          WholeNumbers;                                      // 0x040C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_40D[0x3];                                      // 0x040D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUIBaseActor>            FillActor;                                         // 0x0410(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            HandleActor;                                       // 0x0418(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUISliderDirectionType                        DirectionType;                                     // 0x0420(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_421[0x7];                                      // 0x0421(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(float InFloat)>                OnValueChangeCb;                                   // 0x0428(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void()>                             OnEndDragCb;                                       // 0x0450(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointUpCallBack;                       // 0x0478(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	class UAkAudioEvent*                          DragBeginAudioEvent;                               // 0x04A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UAkAudioEvent*                          DragEndAudioEvent;                                 // 0x04A8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UAkAudioEvent*                          DraggingAudioEvent;                                // 0x04B0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         DraggingAudioEventInterval;                        // 0x04B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 Fill;                                              // 0x04BC(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 FillArea;                                          // 0x04C4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 Handle;                                            // 0x04CC(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIItem>                 HandleArea;                                        // 0x04D4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4DC[0x1C];                                     // 0x04DC(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x04F8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_510[0x8];                                      // 0x0510(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	float                                         Value;                                             // 0x0408(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         MinValue;                                          // 0x040C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         MaxValue;                                          // 0x0410(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          WholeNumbers;                                      // 0x0414(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_415[0x3];                                      // 0x0415(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AUIBaseActor>            FillActor;                                         // 0x0418(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            HandleActor;                                       // 0x0420(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUISliderDirectionType                        DirectionType;                                     // 0x0428(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_429[0x7];                                      // 0x0429(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(float InFloat)>                OnValueChangeCb;                                   // 0x0430(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void()>                             OnEndDragCb;                                       // 0x0458(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(class ULGUIPointerEventData* eventData)> OnPointUpCallBack;                       // 0x0480(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	class UAkAudioEvent*                          DragBeginAudioEvent;                               // 0x04A8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UAkAudioEvent*                          DragEndAudioEvent;                                 // 0x04B0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UAkAudioEvent*                          DraggingAudioEvent;                                // 0x04B8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         DraggingAudioEventInterval;                        // 0x04C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 Fill;                                              // 0x04C4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 FillArea;                                          // 0x04CC(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 Handle;                                            // 0x04D4(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIItem>                 HandleArea;                                        // 0x04DC(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4E4[0x1C];                                     // 0x04E4(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x0500(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_518[0x8];                                      // 0x0518(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	struct FLGUIDelegateHandleWrapper RegisterSlideEvent(const TDelegate<void(float InFloat)>& InDelegate);
@@ -8800,8 +8776,36 @@ public:
 	{
 		return GetDefaultObjImpl<UUISliderComponent>();
 	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUISliderComponent;
+
+// Class LGUI.UISpineActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUISpineActor final : public AUIBaseActor
+{
+public:
+	class UUISpineRenderable*                     UISpine;                                           // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpineActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpineActor")
+	}
+	static class AUISpineActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUISpineActor>();
+	}
+};
+DUMPER7_ASSERTS_AUISpineActor;
 
 // Class LGUI.UISpineBoneAnchor
 // 0x0070 (0x0170 - 0x0100)
@@ -8828,6 +8832,36 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUISpineBoneAnchor;
+
+// Class LGUI.UISpineManager
+// 0x0068 (0x0098 - 0x0030)
+class UUISpineManager final : public UObject
+{
+public:
+	TArray<class USpineSkeletonAnimationComponent*> SpineSkeletonAnimationComponents;                // 0x0030(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TMap<class USpineSkeletonAnimationComponent*, float> SpinePlayRates;                             // 0x0040(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_90[0x8];                                       // 0x0090(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetGlobalPlayRate(float NewPlayRate);
+
+	float GetGlobalPlayRate(float NewPlayRate) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpineManager")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpineManager")
+	}
+	static class UUISpineManager* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISpineManager>();
+	}
+};
+DUMPER7_ASSERTS_UUISpineManager;
 
 // Class LGUI.UISpineRenderable
 // 0x0430 (0x09F0 - 0x05C0)
@@ -8881,6 +8915,40 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUISpineRenderable;
+
+// Class LGUI.UISpineSequenceController
+// 0x0030 (0x00F0 - 0x00C0)
+class UUISpineSequenceController final : public UActorComponent
+{
+public:
+	class FString                                 AnimName;                                          // 0x00C0(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         AnimTime;                                          // 0x00D0(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         AnimDuration;                                      // 0x00D4(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         MixDuration;                                       // 0x00D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         MixTime;                                           // 0x00DC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class USpineSkeletonAnimationComponent*       SpineSkeletonAnimationComponent;                   // 0x00E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UTrackEntry*                            TrackEntry;                                        // 0x00E8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	void SetAnimTime(float NewAnimTime);
+
+	float GetAnimTime() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpineSequenceController")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpineSequenceController")
+	}
+	static class UUISpineSequenceController* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISpineSequenceController>();
+	}
+};
+DUMPER7_ASSERTS_UUISpineSequenceController;
 
 // Class LGUI.UISprite
 // 0x0040 (0x0810 - 0x07D0)
@@ -8937,6 +9005,29 @@ public:
 };
 DUMPER7_ASSERTS_UUISprite;
 
+// Class LGUI.UISpriteActor
+// 0x0008 (0x03F8 - 0x03F0)
+class AUISpriteActor final : public AUIBaseActor
+{
+public:
+	class UUISprite*                              UISprite;                                          // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpriteActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpriteActor")
+	}
+	static class AUISpriteActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AUISpriteActor>();
+	}
+};
+DUMPER7_ASSERTS_AUISpriteActor;
+
 // Class LGUI.UISpriteAnimator
 // 0x0028 (0x0128 - 0x0100)
 class UUISpriteAnimator final : public ULGUIBehaviour
@@ -8970,6 +9061,37 @@ public:
 };
 DUMPER7_ASSERTS_UUISpriteAnimator;
 
+// Class LGUI.UISpriteBase_BP
+// 0x0010 (0x07E0 - 0x07D0)
+class UUISpriteBase_BP final : public UUISpriteBase
+{
+public:
+	class ULGUICreateGeometryHelper*              createGeometryHelper;                              // 0x07D0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class ULGUIUpdateGeometryHelper*              updateGeometryHelper;                              // 0x07D8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	void MarkRebuildGeometry_BP();
+	void MarkVertexChanged_BP();
+	void OnBeforeCreateOrUpdateGeometry_BP();
+	void OnCreateGeometry_BP(class ULGUICreateGeometryHelper* InCreateGeometryHelper, class ULGUISpriteData_BaseObject* InSpriteData);
+	void OnUpdateGeometry_BP(class ULGUIUpdateGeometryHelper* InUpdateGoemetryHelper, class ULGUISpriteData_BaseObject* InSpriteData, bool InVertexPositionChanged, bool InVertexUVChanged, bool InVertexColorChanged);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpriteBase_BP")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpriteBase_BP")
+	}
+	static class UUISpriteBase_BP* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISpriteBase_BP>();
+	}
+};
+DUMPER7_ASSERTS_UUISpriteBase_BP;
+
 // Class LGUI.UISpriteSequencePlayer
 // 0x0018 (0x00F8 - 0x00E0)
 class UUISpriteSequencePlayer final : public ULGUIImageSequencePlayer
@@ -8999,6 +9121,39 @@ public:
 };
 DUMPER7_ASSERTS_UUISpriteSequencePlayer;
 
+// Class LGUI.UISpriteSheetTexturePlayer
+// 0x0018 (0x00F8 - 0x00E0)
+class UUISpriteSheetTexturePlayer final : public ULGUIImageSequencePlayer
+{
+public:
+	TWeakObjectPtr<class UUITexture>              texture;                                           // 0x00E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         widthCount;                                        // 0x00E8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         heightCount;                                       // 0x00EC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetHeightCount(int32 value);
+	void SetWidthCount(int32 value);
+
+	int32 GetHeightCount() const;
+	int32 GetWidthCount() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UISpriteSheetTexturePlayer")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UISpriteSheetTexturePlayer")
+	}
+	static class UUISpriteSheetTexturePlayer* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUISpriteSheetTexturePlayer>();
+	}
+};
+DUMPER7_ASSERTS_UUISpriteSheetTexturePlayer;
+
 // Class LGUI.UISpriteTransition
 // 0x0088 (0x0358 - 0x02D0)
 class UUISpriteTransition final : public UUITransitionBase
@@ -9026,6 +9181,31 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUISpriteTransition;
+
+// Class LGUI.SpriteTransitionUtil
+// 0x0000 (0x0030 - 0x0030)
+class USpriteTransitionUtil final : public UBlueprintFunctionLibrary
+{
+public:
+	static void SetColorTweener(class UUISprite* Sprite, const struct FSpriteTransitionOfState& Info, class ULTweener** Tweener);
+	static void SetSpriteByTransitionInfo(class UUISprite* Sprite, const struct FSpriteTransitionOfState& Info);
+	static void SetSpriteSize(class UUISprite* Sprite, bool bSnapSize, float Width, float Height);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SpriteTransitionUtil")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SpriteTransitionUtil")
+	}
+	static class USpriteTransitionUtil* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USpriteTransitionUtil>();
+	}
+};
+DUMPER7_ASSERTS_USpriteTransitionUtil;
 
 // Class LGUI.UIStaticMesh
 // 0x0070 (0x0650 - 0x05E0)
@@ -9065,10 +9245,9 @@ DUMPER7_ASSERTS_UUIStaticMesh;
 
 // Class LGUI.UITextClickComponent
 // 0x0060 (0x0160 - 0x0100)
-class UUITextClickComponent final : public ULGUIBehaviour
+class UUITextClickComponent final : public ULGUIBehaviour, public ILGUIPointerEnterExitInterface, public ILGUIPointerClickInterface
 {
 public:
-	uint8                                         Pad_100[0x10];                                     // 0x0100(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class UUIText>                 Target;                                            // 0x0110(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_118[0x48];                                     // 0x0118(0x0048)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -9085,6 +9264,12 @@ public:
 	{
 		return GetDefaultObjImpl<UUITextClickComponent>();
 	}
+
+public:
+	bool IndependentOfChildren(class ULGUIPointerEventData* eventData);
+	bool OnPointerEnter(class ULGUIPointerEventData* eventData);
+	bool OnPointerExit(class ULGUIPointerEventData* eventData);
+	bool OnPointerClick(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUITextClickComponent;
 
@@ -9112,46 +9297,46 @@ public:
 DUMPER7_ASSERTS_AUITextActor;
 
 // Class LGUI.UITextInputComponent
-// 0x0308 (0x0700 - 0x03F8)
-class UUITextInputComponent final : public UUISelectableComponent
+// 0x0308 (0x0708 - 0x0400)
+class UUITextInputComponent final : public UUISelectableComponent, public ILGUIPointerDragInterface
 {
 public:
-	uint8                                         Pad_3F8[0x10];                                     // 0x03F8(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUITextActor>            TextActor;                                         // 0x0408(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FString                                 Text;                                              // 0x0410(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ELGUITextInputType                            InputType;                                         // 0x0420(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_421[0x7];                                      // 0x0421(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 PasswordChar;                                      // 0x0428(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bAllowMultiLine;                                   // 0x0438(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_439[0x3];                                      // 0x0439(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AUIBaseActor>            PlaceHolderActor;                                  // 0x043C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         CaretBlinkRate;                                    // 0x0444(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         CaretWidth;                                        // 0x0448(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          IsShowDefaultText;                                 // 0x044C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_44D[0x3];                                      // 0x044D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 CaretColor;                                        // 0x0450(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 SelectionColor;                                    // 0x0454(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FVirtualKeyboardOptions                VirtualKeyboradOptions;                            // 0x0458(0x0001)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_459[0x7];                                      // 0x0459(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FKey>                           IgnoreKeys;                                        // 0x0460(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_470[0x18];                                     // 0x0470(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x0488(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4A0[0x18];                                     // 0x04A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnSubmit;                                          // 0x04B8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4D0[0x18];                                     // 0x04D0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnInputActivate;                                   // 0x04E8(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(const class FString& InString)> OnCheckTextInputDelegate;                         // 0x0500(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
-	uint32                                        MaxInput;                                          // 0x0528(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_52C[0x8C];                                     // 0x052C(0x008C)(Fixing Size After Last Property [ Dumper-7 ])
-	class APlayerController*                      PlayerController;                                  // 0x05B8(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_5C0[0x18];                                     // 0x05C0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUISprite>               CaretObject;                                       // 0x05D8(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TArray<TWeakObjectPtr<class UUISprite>>       SelectionMaskObjectArray;                          // 0x05E0(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_5F0[0x70];                                     // 0x05F0(0x0070)(Fixing Size After Last Property [ Dumper-7 ])
-	TDelegate<void(const class FString& InString)> OnTextChange;                                     // 0x0660(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& InString)> OnTextSubmit;                                     // 0x0688(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(const class FString& InString)> OnTextClip;                                       // 0x06B0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
-	TDelegate<void(bool InActivate)>              OnInputActivateDelegate;                           // 0x06D8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_408[0x8];                                      // 0x0408(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AUITextActor>            TextActor;                                         // 0x0410(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FString                                 Text;                                              // 0x0418(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ELGUITextInputType                            InputType;                                         // 0x0428(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_429[0x7];                                      // 0x0429(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 PasswordChar;                                      // 0x0430(0x0010)(Edit, ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bAllowMultiLine;                                   // 0x0440(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_441[0x3];                                      // 0x0441(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AUIBaseActor>            PlaceHolderActor;                                  // 0x0444(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         CaretBlinkRate;                                    // 0x044C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         CaretWidth;                                        // 0x0450(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          IsShowDefaultText;                                 // 0x0454(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_455[0x3];                                      // 0x0455(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 CaretColor;                                        // 0x0458(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 SelectionColor;                                    // 0x045C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FVirtualKeyboardOptions                VirtualKeyboradOptions;                            // 0x0460(0x0001)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_461[0x7];                                      // 0x0461(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FKey>                           IgnoreKeys;                                        // 0x0468(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_478[0x18];                                     // 0x0478(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnValueChange;                                     // 0x0490(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4A8[0x18];                                     // 0x04A8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnSubmit;                                          // 0x04C0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4D8[0x18];                                     // 0x04D8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnInputActivate;                                   // 0x04F0(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(const class FString& InString)> OnCheckTextInputDelegate;                         // 0x0508(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	uint32                                        MaxInput;                                          // 0x0530(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_534[0x8C];                                     // 0x0534(0x008C)(Fixing Size After Last Property [ Dumper-7 ])
+	class APlayerController*                      PlayerController;                                  // 0x05C0(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_5C8[0x18];                                     // 0x05C8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUISprite>               CaretObject;                                       // 0x05E0(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<TWeakObjectPtr<class UUISprite>>       SelectionMaskObjectArray;                          // 0x05E8(0x0010)(ExportObject, ZeroConstructor, Transient, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_5F8[0x70];                                     // 0x05F8(0x0070)(Fixing Size After Last Property [ Dumper-7 ])
+	TDelegate<void(const class FString& InString)> OnTextChange;                                     // 0x0668(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& InString)> OnTextSubmit;                                     // 0x0690(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(const class FString& InString)> OnTextClip;                                       // 0x06B8(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
+	TDelegate<void(bool InActivate)>              OnInputActivateDelegate;                           // 0x06E0(0x0028)(Edit, ZeroConstructor, InstancedReference, NativeAccessSpecifierPublic)
 
 public:
 	static void SetShowKeyboardDelegate(const TDelegate<void(bool state)>& InDelegate);
@@ -9187,6 +9372,11 @@ public:
 	{
 		return GetDefaultObjImpl<UUITextInputComponent>();
 	}
+
+public:
+	bool OnPointerBeginDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerDrag(class ULGUIPointerEventData* eventData);
+	bool OnPointerEndDrag(class ULGUIPointerEventData* eventData);
 };
 DUMPER7_ASSERTS_UUITextInputComponent;
 
@@ -9268,33 +9458,33 @@ public:
 DUMPER7_ASSERTS_UUITextureTransitionComponent;
 
 // Class LGUI.UIToggleComponent
-// 0x00C8 (0x04C0 - 0x03F8)
+// 0x00C8 (0x04C8 - 0x0400)
 class UUIToggleComponent final : public UUISelectableComponent
 {
 public:
-	TWeakObjectPtr<class AUIBaseActor>            ToggleActor;                                       // 0x03F8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EUIToggleTransitionType                       ToggleTransition;                                  // 0x0400(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_401[0x3];                                      // 0x0401(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class UUISelectableTransitionComponent> ToggleTransitionComp;                     // 0x0404(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_40C[0x4];                                      // 0x040C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULTweener*                              ToggleTransitionTweener;                           // 0x0410(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         OnAlpha;                                           // 0x0418(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         OffAlpha;                                          // 0x041C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 OnColor;                                           // 0x0420(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FColor                                 OffColor;                                          // 0x0424(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         ToggleDuration;                                    // 0x0428(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FName                                   OnTransitionName;                                  // 0x042C(0x000C)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FName                                   OffTransitionName;                                 // 0x0438(0x000C)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            OnActor;                                           // 0x0444(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AUIBaseActor>            OffActor;                                          // 0x044C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          IsOn;                                              // 0x0454(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bToggleOnSelect;                                   // 0x0455(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_456[0x2];                                      // 0x0456(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	TWeakObjectPtr<class AActor>                  UIToggleGroupActor;                                // 0x0458(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class UUIToggleGroupComponent> GroupComp;                                         // 0x0460(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_468[0x18];                                     // 0x0468(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLGUIDrawableEvent                     OnToggle;                                          // 0x0480(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
-	TDelegate<void(bool InBool)>                  OnToggleEvent;                                     // 0x0498(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            ToggleActor;                                       // 0x0400(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EUIToggleTransitionType                       ToggleTransition;                                  // 0x0408(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_409[0x3];                                      // 0x0409(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class UUISelectableTransitionComponent> ToggleTransitionComp;                     // 0x040C(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_414[0x4];                                      // 0x0414(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULTweener*                              ToggleTransitionTweener;                           // 0x0418(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         OnAlpha;                                           // 0x0420(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         OffAlpha;                                          // 0x0424(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 OnColor;                                           // 0x0428(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FColor                                 OffColor;                                          // 0x042C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         ToggleDuration;                                    // 0x0430(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FName                                   OnTransitionName;                                  // 0x0434(0x000C)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FName                                   OffTransitionName;                                 // 0x0440(0x000C)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            OnActor;                                           // 0x044C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AUIBaseActor>            OffActor;                                          // 0x0454(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          IsOn;                                              // 0x045C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bToggleOnSelect;                                   // 0x045D(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_45E[0x2];                                      // 0x045E(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	TWeakObjectPtr<class AActor>                  UIToggleGroupActor;                                // 0x0460(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class UUIToggleGroupComponent> GroupComp;                                         // 0x0468(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, IsPlainOldData, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_470[0x18];                                     // 0x0470(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLGUIDrawableEvent                     OnToggle;                                          // 0x0488(0x0018)(Edit, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void(bool InBool)>                  OnToggleEvent;                                     // 0x04A0(0x0028)(Edit, ZeroConstructor, InstancedReference, Protected, NativeAccessSpecifierProtected)
 
 public:
 	struct FLGUIDelegateHandleWrapper RegisterToggleEvent(const TDelegate<void(bool InBool)>& InDelegate);
@@ -9409,29 +9599,6 @@ public:
 };
 DUMPER7_ASSERTS_UUIViewTweenParams;
 
-// Class LGUI.LGUIMapTilesSyncer
-// 0x0008 (0x0108 - 0x0100)
-class ULGUIMapTilesSyncer final : public ULGUIBehaviour
-{
-public:
-	class AActor*                                 TilesRoot;                                         // 0x0100(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LGUIMapTilesSyncer")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LGUIMapTilesSyncer")
-	}
-	static class ULGUIMapTilesSyncer* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULGUIMapTilesSyncer>();
-	}
-};
-DUMPER7_ASSERTS_ULGUIMapTilesSyncer;
-
 // Class LGUI.ViewportUITexture
 // 0x0010 (0x0920 - 0x0910)
 class UViewportUITexture final : public UUITexture
@@ -9461,32 +9628,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UViewportUITexture;
-
-// Class LGUI.ViewportUITextureActor
-// 0x0008 (0x03F8 - 0x03F0)
-class AViewportUITextureActor final : public AUIBaseActor
-{
-public:
-	class UViewportUITexture*                     UITextureComponent;                                // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	class UViewportUITexture* GetUITexture();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("ViewportUITextureActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"ViewportUITextureActor")
-	}
-	static class AViewportUITextureActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<AViewportUITextureActor>();
-	}
-};
-DUMPER7_ASSERTS_AViewportUITextureActor;
 
 // Class LGUI.WwiseAudioComponent
 // 0x0008 (0x00C8 - 0x00C0)

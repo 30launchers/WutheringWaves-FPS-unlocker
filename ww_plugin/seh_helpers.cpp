@@ -170,7 +170,7 @@ extern "C" {
                 if (VirtualQuery(manager, &mbi, sizeof(mbi)) == 0) return;
                 if ((mbi.State != MEM_COMMIT) || !(mbi.Protect & readable_flags) || (mbi.Protect & PAGE_GUARD)) return;
 
-                TArray<TWeakObjectPtr<UUIItem>> allUIItems = manager->AllUIItem;
+                TArray<TWeakObjectPtr<UUIItem>> allUIItems = manager->AllRaycastTarget;
 
                 char countBuf[128];
                 sprintf_s(countBuf, "AllUIItems count: %d\n", allUIItems.Num());
